@@ -37,39 +37,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;box-shadow:0 0 0 
 .m-btn:hover{text-decoration:none;filter:brightness(1.12)}
 .m-card{transition:transform 240ms cubic-bezier(.7,0,.2,1)}
 .m-card:hover{text-decoration:none;transform:translate(-4px,-4px)}
-.m-sweep{background-image:linear-gradient(114.6deg,transparent 42%,currentColor 50%,transparent 58%);background-size:300% 100%;background-repeat:no-repeat;-webkit-mask-image:radial-gradient(circle,#000 1.6px,transparent 2.2px);mask-image:radial-gradient(circle,#000 1.6px,transparent 2.2px);-webkit-mask-size:22px 22px;mask-size:22px 22px;animation:m-sweep 8s linear infinite}
-@keyframes m-sweep{
-0%{background-position:82% 0}
-72%,100%{background-position:16% 0}
-}
 .m-blink{animation:m-blink 1.4s steps(1) infinite}
 @keyframes m-blink{
 50%{opacity:0.25}
-}
-.m-march{animation:m-march 0.9s linear infinite}
-@keyframes m-march{
-to{background-position:13.2px 0}
-}
-.m-pz{transform-box:fill-box;transform-origin:center;animation:m-asm 9s cubic-bezier(.7,0,.2,1) infinite}
-.m-pz1{--tx:-70px;--ty:-70px;--r:-14deg}
-.m-pz2{--tx:10px;--ty:-88px;--r:8deg}
-.m-pz3{--tx:84px;--ty:-62px;--r:17deg}
-.m-pz4{--tx:-88px;--ty:4px;--r:9deg}
-.m-pz5{--tx:16px;--ty:-8px;--r:-21deg}
-.m-pz6{--tx:92px;--ty:12px;--r:-11deg}
-.m-pz7{--tx:-62px;--ty:78px;--r:12deg}
-.m-pz8{--tx:-8px;--ty:92px;--r:-9deg}
-.m-pz9{--tx:72px;--ty:70px;--r:15deg}
-@keyframes m-asm{
-0%,10%{transform:translate(var(--tx),var(--ty)) rotate(var(--r))}
-34%,88%{transform:translate(0px,0px) rotate(0deg)}
-100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r))}
-}
-.m-fuse{animation:m-fuse 9s linear infinite}
-@keyframes m-fuse{
-0%,52%{opacity:0}
-60%,84%{opacity:1}
-90%,100%{opacity:0}
 }
 .m-flow{stroke-dasharray:4 8;animation:m-dash 1.2s linear infinite}
 @keyframes m-dash{
@@ -96,29 +66,6 @@ to{stroke-dashoffset:-12}
 15%,85%{opacity:1}
 100%{transform:translateX(160px);opacity:0}
 }
-.m-scan{animation:m-scan 2.6s cubic-bezier(.7,0,.2,1) infinite}
-@keyframes m-scan{
-0%{transform:translateY(0px)}
-100%{transform:translateY(38px)}
-}
-.m-lock{animation:m-lock 3s cubic-bezier(.7,0,.2,1) infinite}
-@keyframes m-lock{
-0%,30%{transform:translateY(-3px)}
-40%,90%{transform:translateY(0px)}
-100%{transform:translateY(-3px)}
-}
-.m-drop{animation:m-drop 3s cubic-bezier(.7,0,.2,1) infinite}
-@keyframes m-drop{
-0%,20%{transform:translate(4px,-8px)}
-45%,85%{transform:translate(0px,0px)}
-100%{transform:translate(4px,-8px)}
-}
-.m-tick{stroke-dasharray:18;animation:m-tick 3s cubic-bezier(.7,0,.2,1) infinite}
-@keyframes m-tick{
-0%,20%{stroke-dashoffset:18}
-50%,90%{stroke-dashoffset:0}
-100%{stroke-dashoffset:18}
-}
 .m-on{animation:m-on 11s linear infinite}
 .m-o1{animation-delay:0s}
 .m-o2{animation-delay:1s}
@@ -141,86 +88,12 @@ to{transform:translateX(-50%)}
 0%{transform:scale(0.15);opacity:1}
 100%{transform:scale(1);opacity:0}
 }
-.m-stream{background-image:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 22px);animation:m-stream 1.1s linear infinite}
-@keyframes m-stream{
-to{background-position:22px 0}
-}
-.m-flag{background-image:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 286px);animation:m-flag 14.3s linear infinite}
-@keyframes m-flag{
-to{background-position:286px 0}
-}
 .m-in{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 0;border:0;border-bottom:2px solid #F4F3F0;border-radius:0;background:transparent;font:inherit;font-size:18px;line-height:1.3;color:#F4F3F0;-webkit-appearance:none;appearance:none}
 .m-in option{color:#0B0908}
 .m-in:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px}
 .m-menu{display:none}
 .m-sk{fill:#0B0C0D}
-.m-fall{position:absolute;left:calc(50% - 3px);top:0;width:6px;height:6px;animation:m-fall 1.4s linear infinite}
-.m-fs{animation-name:m-falls}
-@keyframes m-falls{
-0%{transform:translateY(0px);opacity:0}
-15%,80%{opacity:1}
-100%{transform:translateY(22px);opacity:0}
-}
-.m-f1{animation-delay:-0.35s}
-.m-f2{animation-delay:-0.7s}
-.m-f3{animation-delay:-1.05s}
-@keyframes m-fall{
-0%{transform:translateY(0px);opacity:0}
-15%,80%{opacity:1}
-100%{transform:translateY(50px);opacity:0}
-}
-.m-sw{animation:m-sw 11s cubic-bezier(.7,0,.2,1) infinite}
 .m-w1{animation-delay:0s}
-.m-w2{animation-delay:1s}
-.m-w3{animation-delay:2s}
-.m-w4{animation-delay:3s}
-.m-w5{animation-delay:4s}
-.m-w6{animation-delay:5s}
-.m-w7{animation-delay:6s}
-@keyframes m-sw{
-0%,6%{transform:translateX(0px);opacity:0.4}
-10%,76%{transform:translateX(22px);opacity:1}
-82%,100%{transform:translateX(0px);opacity:0.4}
-}
-.m-tl{animation:m-tl 6s cubic-bezier(.7,0,.2,1) infinite}
-.m-tr{animation:m-tr 6s cubic-bezier(.7,0,.2,1) infinite}
-.m-bond{transform-box:fill-box;transform-origin:center;animation:m-bond 6s cubic-bezier(.7,0,.2,1) infinite}
-@keyframes m-tl{
-0%,12%{transform:translateX(-26px)}
-34%,88%{transform:translateX(0px)}
-100%{transform:translateX(-26px)}
-}
-@keyframes m-tr{
-0%,12%{transform:translateX(26px)}
-34%,88%{transform:translateX(0px)}
-100%{transform:translateX(26px)}
-}
-@keyframes m-bond{
-0%,36%{transform:scaleX(0)}
-48%,86%{transform:scaleX(1)}
-92%,100%{transform:scaleX(0)}
-}
-.m-rfa{animation:m-rfa 1.1s linear infinite}
-.m-rfb{animation:m-rfb 3.2s linear infinite}
-.m-rfc{animation:m-rfc 0.7s linear infinite}
-@keyframes m-rfa{
-to{transform:translateX(48px)}
-}
-@keyframes m-rfb{
-to{transform:translateX(-96px)}
-}
-@keyframes m-rfc{
-to{transform:translateX(32px)}
-}
-.m-src{grid-template-columns:repeat(4,minmax(0,1fr))}
-.m-feeds{grid-template-columns:repeat(7,minmax(0,1fr))}
-@media (max-width:1100px){
-.m-feeds{grid-template-columns:repeat(4,minmax(0,1fr))}
-.m-f7{grid-column:span 2}
-}
-@media (max-width:520px){
-.m-src,.m-feeds{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 .m-k2{animation-delay:-0.2s}
 .m-k3{animation-delay:-0.9s}
 .m-k4{animation-delay:-0.5s}
@@ -228,10 +101,6 @@ to{transform:translateX(32px)}
 .m-k6{animation-delay:-0.35s}
 .m-k7{animation-delay:-0.75s}
 .m-k8{animation-delay:-1.25s}
-.m-down{animation:m-down 0.8s linear infinite}
-@keyframes m-down{
-to{background-position:0 10px}
-}
 .m-needle{left:16.66%;transition:left 600ms cubic-bezier(.7,0,.2,1)}
 .m-c1 .m-needle{left:50%}
 .m-c2 .m-needle{left:83.33%}
@@ -267,30 +136,6 @@ to{transform:translateY(0);opacity:1}
 from{transform:scaleY(0)}
 to{transform:scaleY(1)}
 }
-.m-scanx{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:0 transparent;background-size:300% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;animation:m-scanx 4.5s cubic-bezier(.7,0,.2,1) 1.2s infinite}
-@keyframes m-scanx{
-0%{background-position:85% 0}
-60%,100%{background-position:15% 0}
-}
-.m-bar{display:block;height:100%;transform-origin:0 50%;animation:m-bar 2.6s ease-in-out infinite}
-.m-b2{animation-duration:3.3s;animation-delay:-1.1s}
-.m-b3{animation-duration:2.9s;animation-delay:-0.6s}
-.m-b4{animation-duration:3.7s;animation-delay:-2s}
-.m-b5{animation-duration:2.3s;animation-delay:-1.5s}
-.m-b6{animation-duration:3.1s;animation-delay:-0.3s}
-@keyframes m-bar{
-0%{transform:scaleX(0.2)}
-18%{transform:scaleX(0.78)}
-34%{transform:scaleX(0.36)}
-55%{transform:scaleX(0.92)}
-72%{transform:scaleX(0.28)}
-88%{transform:scaleX(0.64)}
-100%{transform:scaleX(0.2)}
-}
-.m-hold{animation:m-hold 2.4s ease-in-out infinite}
-@keyframes m-hold{
-50%{opacity:0.8}
-}
 @media (max-width:960px){
 .m-nav{display:none !important}
 .m-nav.m-open{display:flex !important;position:absolute;top:72px;left:0;right:0;z-index:20;flex-direction:column;gap:0 !important;padding:4px clamp(20px,3.9vw,56px) 20px;background:#0B0C0D;border-bottom:4px solid #F4F3F0}
@@ -303,32 +148,163 @@ to{transform:scaleY(1)}
 @media (prefers-reduced-motion:reduce){
 *{animation:none !important;transition:none !important}
 }
+/* 03 · The platform: one orange band, four equal panels (2026-12-03) */
+.m-jobs{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.m-job-art{position:relative;height:112px;background:#EC6A23;clip-path:polygon(0 0,calc(100% - 37px) 0,100% 80px,100% 100%,0 100%)}
+.m-job-art>span{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;background:#F4F3F0;outline:12px solid #EC6A23}
+.m-job-art::after{content:'';position:absolute;top:0;left:100%;width:16px;height:100%;background:#EC6A23;display:none}
+@media (min-width:600px){.m-jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.m-jobs>div:nth-child(odd) .m-job-art{clip-path:none}.m-jobs>div:nth-child(odd) .m-job-art::after{display:block}}
+@media (min-width:1180px){.m-jobs{grid-template-columns:repeat(4,minmax(0,1fr))}.m-jobs>div:nth-child(n) .m-job-art{clip-path:none}.m-jobs>div:nth-child(n) .m-job-art::after{display:block}.m-jobs>div:nth-child(4n) .m-job-art{clip-path:polygon(0 0,calc(100% - 37px) 0,100% 80px,100% 100%,0 100%)}.m-jobs>div:nth-child(4n) .m-job-art::after{display:none}}
+/* Light sections: every fourth, 04 Modules and 08 Customers (2026-12-03) */
+.m-light{background-color:#F4F3F0;background-image:var(--t-dots);background-size:22px 22px;background-position:0 100%;color:#0B0C0D}
+.m-light .m-out{-webkit-text-stroke-color:#0B0C0D}
+.m-light .m-chb{color:#0B0C0D}
+.m-light .m-car:not(.m-c1):not(.m-c2) .m-ch0,.m-light .m-c1 .m-ch1,.m-light .m-c2 .m-ch2{border-top-color:#0B0C0D}
+/* 05 Industries: the lede at the headline's top right, on the caps of its first line, where the two sit side by side */
+@media (min-width:960px){.m-ind-lede{margin-top:31px !important}}
+/* 06 Accountability: YOU | the ASCII globe | K7, the claim on a closing bar (2026-12-03) */
+.m-acc{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px) minmax(0,1fr);align-items:center;gap:32px 40px}
+.m-acc-side{display:flex;flex-direction:column;gap:14px}
+.m-acc-side.m-you{align-items:flex-end;text-align:right}
+.m-acc-side p{margin:0;max-width:19em;font-size:18px;line-height:1.5;text-wrap:pretty}
+.m-acc-who{font-size:clamp(56px,6vw,96px);line-height:0.8}
+.m-k7 .m-acc-who{color:#EC6A23}
+.m-acc-cap{margin-top:16px;text-align:center}
+.m-acc-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-top:24px;border-top:4px solid #F4F3F0}
+.m-acc-foot p{margin:0;max-width:17em;font-weight:800;font-size:clamp(32px,3.1vw,44px);line-height:0.98}
+@media (max-width:899px){.m-acc{grid-template-columns:minmax(0,1fr)}.m-acc-stage{order:-1;width:100%;max-width:540px;margin:0 auto}.m-acc-side.m-you{align-items:flex-start;text-align:left}}
+.a-chain{max-width:400px;margin:0 auto}.a-chain pre{line-height:0}.a-chain svg{display:block;width:100%;height:auto}
+/* Lego + ASCII (2026-12-03): every moving drawing in monospace characters on one clock; the engine is ascii.ts, bundled below */
+.a-art pre{margin:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:500;line-height:1;letter-spacing:0;font-variant-ligatures:none;white-space:pre}
+.a-art.is-fluid{container-type:inline-size}
+.a-art.is-fluid pre{font-size:calc(100cqw / var(--w) / 0.6)}
+.a-art .a-d{opacity:0.45}
+.a-art .a-o{color:#EC6A23}
+.a-art .a-p{color:#F4F3F0}
+/* the feeds and the sources as ASCII tables, the sieve on their 10px character grid (2026-12-03) */
+.a-feeds{margin-top:24px;container-type:inline-size}
+.a-src{container-type:inline-size}
+.a-src .a-art{display:none}
+@container (min-width:400px){.a-src .is-4{display:block}}
+@container (max-width:399.98px){.a-src .is-2{display:block}}
+.a-cubes pre{line-height:0}.a-cubes svg{display:block;width:100%;height:auto}
+.a-march{height:40px;display:flex;align-items:center;overflow:hidden;background:#1B1D20;color:#F4F3F0}
+.a-march pre{font-size:16px}
+.a-funnel{margin:4px 0 2px}
+.a-drip{position:absolute;left:calc(50% - 3.6px);top:0}
+.a-switch pre{line-height:0}.a-switch svg{display:block}
+.a-wire{height:56px;display:flex;align-items:center;overflow:hidden;background:#0B0C0D;color:#F4F3F0}
+.a-wire pre{font-size:14px;line-height:16px}
+.a-tuner{overflow:hidden}.a-tuner pre{line-height:0}.a-tuner svg{display:block;width:100%;height:auto}
+/* 07 K7 Labs: the headline, lede and award beside the still ASCII sample plate (2026-12-03) */
+.m-labs-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);grid-template-areas:'head plate' 'body plate';gap:24px 72px;align-items:start}
+.m-labs-head{grid-area:head}
+.m-labs-body{grid-area:body;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.m-labs-plate{grid-area:plate;align-self:center;width:100%;max-width:600px;margin:0}
+.m-labs-plate .m-mono{margin-top:14px;text-align:center}
+@media (max-width:959px){.m-labs-top{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'plate' 'body'}}
+/* the ruler and the halftone in characters, still (2026-12-03) */
+.a-ruler{height:28px;display:flex;align-items:flex-end;overflow:hidden;background:#0B0C0D;color:#F4F3F0}
+.a-ruler pre{line-height:12px;padding-bottom:2px}
+.a-halftone{overflow:hidden;background:#1B1D20;color:#FF945A}
+.a-halftone pre{font-size:14px;line-height:14px;font-weight:700}
+/* 03 the band's textures typed, whole tokens centred with a gap at the pixel (2026-12-03) */
+.a-tex{position:absolute;inset:0;overflow:hidden}
+.a-tex pre{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:16px;font-weight:700;line-height:28px;color:#0B0C0D}
+/* the patterns and dividers typed (2026-12-03): tiles of monospace characters, + for the grids, slashes for the hatches */
+:root{--t-dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='10' font-weight='500' fill='%230B0C0D' fill-opacity='0.18' text-anchor='middle'%3E%3Ctext x='11' y='14.3'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.t-grid{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='10' font-weight='500' fill='%23F4F3F0' fill-opacity='0.2' text-anchor='middle'%3E%3Ctext x='11' y='14.3'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:22px 22px}
+.t-foot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='10' font-weight='500' fill='%23F4F3F0' fill-opacity='0.13' text-anchor='middle'%3E%3Ctext x='11' y='14.3'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:22px 22px}
+.t-dots{background-image:var(--t-dots);background-size:22px 22px}
+.t-bands{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76.8' height='128' viewBox='0 0 76.8 128'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='16' font-weight='700' fill='%230B0C0D' fill-opacity='0.15' text-anchor='middle'%3E%3Ctext x='4.8' y='12.48'%3E/%3C/text%3E%3Ctext x='14.4' y='12.48'%3E/%3C/text%3E%3Ctext x='24' y='12.48'%3E/%3C/text%3E%3Ctext x='33.6' y='12.48'%3E/%3C/text%3E%3Ctext x='72' y='28.48'%3E/%3C/text%3E%3Ctext x='4.8' y='28.48'%3E/%3C/text%3E%3Ctext x='14.4' y='28.48'%3E/%3C/text%3E%3Ctext x='24' y='28.48'%3E/%3C/text%3E%3Ctext x='62.4' y='44.48'%3E/%3C/text%3E%3Ctext x='72' y='44.48'%3E/%3C/text%3E%3Ctext x='4.8' y='44.48'%3E/%3C/text%3E%3Ctext x='14.4' y='44.48'%3E/%3C/text%3E%3Ctext x='52.8' y='60.48'%3E/%3C/text%3E%3Ctext x='62.4' y='60.48'%3E/%3C/text%3E%3Ctext x='72' y='60.48'%3E/%3C/text%3E%3Ctext x='4.8' y='60.48'%3E/%3C/text%3E%3Ctext x='43.2' y='76.48'%3E/%3C/text%3E%3Ctext x='52.8' y='76.48'%3E/%3C/text%3E%3Ctext x='62.4' y='76.48'%3E/%3C/text%3E%3Ctext x='72' y='76.48'%3E/%3C/text%3E%3Ctext x='33.6' y='92.48'%3E/%3C/text%3E%3Ctext x='43.2' y='92.48'%3E/%3C/text%3E%3Ctext x='52.8' y='92.48'%3E/%3C/text%3E%3Ctext x='62.4' y='92.48'%3E/%3C/text%3E%3Ctext x='24' y='108.48'%3E/%3C/text%3E%3Ctext x='33.6' y='108.48'%3E/%3C/text%3E%3Ctext x='43.2' y='108.48'%3E/%3C/text%3E%3Ctext x='52.8' y='108.48'%3E/%3C/text%3E%3Ctext x='14.4' y='124.48'%3E/%3C/text%3E%3Ctext x='24' y='124.48'%3E/%3C/text%3E%3Ctext x='33.6' y='124.48'%3E/%3C/text%3E%3Ctext x='43.2' y='124.48'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:76.8px 128px}
+.t-contact{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21.6' height='36' viewBox='0 0 21.6 36'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='500' fill='%230B0908' fill-opacity='0.18' text-anchor='middle'%3E%3Ctext x='3.6' y='9.36'%3E/%3C/text%3E%3Ctext x='18' y='21.36'%3E/%3C/text%3E%3Ctext x='10.8' y='33.36'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:21.6px 36px}
+.t-hatch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76.8' height='128' viewBox='0 0 76.8 128'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='16' font-weight='700' fill='%230B0C0D' fill-opacity='1' text-anchor='middle'%3E%3Ctext x='4.8' y='12.48'%3E/%3C/text%3E%3Ctext x='14.4' y='12.48'%3E/%3C/text%3E%3Ctext x='24' y='12.48'%3E/%3C/text%3E%3Ctext x='33.6' y='12.48'%3E/%3C/text%3E%3Ctext x='72' y='28.48'%3E/%3C/text%3E%3Ctext x='4.8' y='28.48'%3E/%3C/text%3E%3Ctext x='14.4' y='28.48'%3E/%3C/text%3E%3Ctext x='24' y='28.48'%3E/%3C/text%3E%3Ctext x='62.4' y='44.48'%3E/%3C/text%3E%3Ctext x='72' y='44.48'%3E/%3C/text%3E%3Ctext x='4.8' y='44.48'%3E/%3C/text%3E%3Ctext x='14.4' y='44.48'%3E/%3C/text%3E%3Ctext x='52.8' y='60.48'%3E/%3C/text%3E%3Ctext x='62.4' y='60.48'%3E/%3C/text%3E%3Ctext x='72' y='60.48'%3E/%3C/text%3E%3Ctext x='4.8' y='60.48'%3E/%3C/text%3E%3Ctext x='43.2' y='76.48'%3E/%3C/text%3E%3Ctext x='52.8' y='76.48'%3E/%3C/text%3E%3Ctext x='62.4' y='76.48'%3E/%3C/text%3E%3Ctext x='72' y='76.48'%3E/%3C/text%3E%3Ctext x='33.6' y='92.48'%3E/%3C/text%3E%3Ctext x='43.2' y='92.48'%3E/%3C/text%3E%3Ctext x='52.8' y='92.48'%3E/%3C/text%3E%3Ctext x='62.4' y='92.48'%3E/%3C/text%3E%3Ctext x='24' y='108.48'%3E/%3C/text%3E%3Ctext x='33.6' y='108.48'%3E/%3C/text%3E%3Ctext x='43.2' y='108.48'%3E/%3C/text%3E%3Ctext x='52.8' y='108.48'%3E/%3C/text%3E%3Ctext x='14.4' y='124.48'%3E/%3C/text%3E%3Ctext x='24' y='124.48'%3E/%3C/text%3E%3Ctext x='33.6' y='124.48'%3E/%3C/text%3E%3Ctext x='43.2' y='124.48'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:76.8px 128px}
+.t-hatch-back{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76.8' height='128' viewBox='0 0 76.8 128'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='16' font-weight='700' fill='%230B0C0D' fill-opacity='1' text-anchor='middle'%3E%3Ctext x='4.8' y='12.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='12.48'%3E%5C%3C/text%3E%3Ctext x='24' y='12.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='12.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='28.48'%3E%5C%3C/text%3E%3Ctext x='24' y='28.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='28.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='28.48'%3E%5C%3C/text%3E%3Ctext x='24' y='44.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='44.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='44.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='44.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='60.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='60.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='60.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='60.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='76.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='76.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='76.48'%3E%5C%3C/text%3E%3Ctext x='72' y='76.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='92.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='92.48'%3E%5C%3C/text%3E%3Ctext x='72' y='92.48'%3E%5C%3C/text%3E%3Ctext x='4.8' y='92.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='108.48'%3E%5C%3C/text%3E%3Ctext x='72' y='108.48'%3E%5C%3C/text%3E%3Ctext x='4.8' y='108.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='108.48'%3E%5C%3C/text%3E%3Ctext x='72' y='124.48'%3E%5C%3C/text%3E%3Ctext x='4.8' y='124.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='124.48'%3E%5C%3C/text%3E%3Ctext x='24' y='124.48'%3E%5C%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:76.8px 128px}
+.t-hatch-end{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57.6' height='96' viewBox='0 0 57.6 96'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%230B0C0D' fill-opacity='1' text-anchor='middle'%3E%3Ctext x='3.6' y='9.36'%3E/%3C/text%3E%3Ctext x='10.8' y='9.36'%3E/%3C/text%3E%3Ctext x='18' y='9.36'%3E/%3C/text%3E%3Ctext x='25.2' y='9.36'%3E/%3C/text%3E%3Ctext x='54' y='21.36'%3E/%3C/text%3E%3Ctext x='3.6' y='21.36'%3E/%3C/text%3E%3Ctext x='10.8' y='21.36'%3E/%3C/text%3E%3Ctext x='18' y='21.36'%3E/%3C/text%3E%3Ctext x='46.8' y='33.36'%3E/%3C/text%3E%3Ctext x='54' y='33.36'%3E/%3C/text%3E%3Ctext x='3.6' y='33.36'%3E/%3C/text%3E%3Ctext x='10.8' y='33.36'%3E/%3C/text%3E%3Ctext x='39.6' y='45.36'%3E/%3C/text%3E%3Ctext x='46.8' y='45.36'%3E/%3C/text%3E%3Ctext x='54' y='45.36'%3E/%3C/text%3E%3Ctext x='3.6' y='45.36'%3E/%3C/text%3E%3Ctext x='32.4' y='57.36'%3E/%3C/text%3E%3Ctext x='39.6' y='57.36'%3E/%3C/text%3E%3Ctext x='46.8' y='57.36'%3E/%3C/text%3E%3Ctext x='54' y='57.36'%3E/%3C/text%3E%3Ctext x='25.2' y='69.36'%3E/%3C/text%3E%3Ctext x='32.4' y='69.36'%3E/%3C/text%3E%3Ctext x='39.6' y='69.36'%3E/%3C/text%3E%3Ctext x='46.8' y='69.36'%3E/%3C/text%3E%3Ctext x='18' y='81.36'%3E/%3C/text%3E%3Ctext x='25.2' y='81.36'%3E/%3C/text%3E%3Ctext x='32.4' y='81.36'%3E/%3C/text%3E%3Ctext x='39.6' y='81.36'%3E/%3C/text%3E%3Ctext x='10.8' y='93.36'%3E/%3C/text%3E%3Ctext x='18' y='93.36'%3E/%3C/text%3E%3Ctext x='25.2' y='93.36'%3E/%3C/text%3E%3Ctext x='32.4' y='93.36'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:57.6px 96px}
+/* 07 the dotted globe behind the stats (2026-12-03) */
+.a-dotglobe{position:absolute;right:-8%;bottom:-64%;width:min(920px,78%);pointer-events:none}.a-dotglobe pre{line-height:0}.a-dotglobe svg{display:block;width:100%;height:auto}
+@media (max-width:759px){.a-dotglobe{right:-30%;bottom:-30%;width:130%}}
+/* 02 every box a shaded block like the puzzle's cubes: a hatched top and side skewed from the front (2026-12-03) */
+:root{--b-hv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1.5' width='1' height='4' fill='%230B0C0D'/%3E%3C/svg%3E");--b-hh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect y='1' width='3' height='1' fill='%230B0C0D'/%3E%3C/svg%3E");--b-hhp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect y='1' width='3' height='1' fill='%23F4F3F0' fill-opacity='0.55'/%3E%3C/svg%3E")}
+.b-block{--d:12px;--edge:#0B0C0D;--face:#F4F3F0;position:relative;box-sizing:border-box;margin:var(--d) var(--d) 0 0;background:var(--face);color:#0B0C0D;border:1.4px solid var(--edge)}
+.b-block::before{content:'';position:absolute;left:-1.4px;right:-1.4px;bottom:calc(100% + 1.4px);height:var(--d);box-sizing:border-box;border:1.4px solid var(--edge);border-bottom:0;background:var(--top,var(--face)) var(--b-hv);transform:skewX(-45deg);transform-origin:0 100%}
+.b-block::after{content:'';position:absolute;top:-1.4px;bottom:-1.4px;left:calc(100% + 1.4px);width:var(--d);box-sizing:border-box;border:1.4px solid var(--edge);border-left:0;background:var(--side,var(--face)) var(--b-hh);transform:skewY(-45deg);transform-origin:0 0}
+/* 00 the feeds as dark shaded blocks with towers of cubes (2026-12-03) */
+:root{--b-hvp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1.5' width='1' height='4' fill='%23F4F3F0' fill-opacity='0.45'/%3E%3C/svg%3E")}
+.f-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.b-block.f-feed{--d:8px;--face:#F4F3F0;--edge:#0B0C0D;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;min-height:70px;padding:8px 10px 6px;color:#0B0C0D}
+.f-feed .m-mono{align-self:flex-start;font-size:10px;min-width:0}.b-block.f-feed.is-seventh{--face:#0B0C0D;--edge:#F4F3F0;--top:#EC6A23;--side:#1B1D20;color:#F4F3F0}.b-block.f-feed.is-seventh::before,.b-block.f-feed.is-seventh::after{background-image:none}.f-feed.is-seventh .m-mono{color:#EC6A23}
+.f-tower{flex:none}.f-tower pre{line-height:0}.f-tower svg{display:block}
+@container (max-width:1179.98px){.f-list{grid-template-columns:repeat(4,minmax(0,1fr))}.f-feed.is-seventh{grid-column:span 2}}
+@container (max-width:639.98px){.f-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 02 How it works: a bowling rack in reverse, in cubes, with its legend (2026-12-03) */
+.r-rack{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.r-art{max-width:680px;align-self:start;position:sticky;top:96px}.r-art pre{line-height:0}.r-art svg{display:block;width:100%;height:auto}
+@media (max-width:959px){.r-rack{grid-template-columns:minmax(0,1fr)}.r-art{position:static}}
+/* 02 the legend as three panels in white with typed patterns, each its own shade (2026-12-03) */
+:root{--p-dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%230B0C0D' fill-opacity='0.45' text-anchor='middle'%3E%3Ctext x='6' y='8'%3E.%3C/text%3E%3C/g%3E%3C/svg%3E");--p-cols:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='18'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%230B0C0D' fill-opacity='0.3' text-anchor='middle'%3E%3Ctext x='7' y='13'%3E:%3C/text%3E%3C/g%3E%3C/svg%3E");--p-slash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.13' text-anchor='middle'%3E%3Ctext x='4' y='12'%3E/%3C/text%3E%3Ctext x='12' y='12'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.r-key{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.r-layer{padding:14px 18px 18px;background-color:var(--shade);background-image:var(--pat);color:#0B0C0D}
+.r-layer.is-in{--shade:#e9e6df;--pat:var(--p-dots)}.r-layer.is-read{--shade:#d9d5cc;--pat:var(--p-cols)}.r-layer.is-out{--shade:#0B0C0D;--pat:var(--p-slash);color:#F4F3F0}
+.r-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid currentColor}
+.r-n{font-size:52px;line-height:0.8}.r-layer.is-out .r-n{color:#EC6A23}.r-head .m-mono{background:var(--shade);padding:0 4px}.r-head .r-mark{margin-left:auto}
+.r-mark{flex:none}.r-mark pre{font-size:16px;font-weight:700}
+.r-names{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.r-names li{padding:5px 8px;background:#F4F3F0;font-size:11px;font-weight:700}
+.r-stages{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.r-stages>li{display:flex;gap:12px;align-items:baseline;padding:10px 14px 12px;background:#F4F3F0}
+.r-stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.r-stage-head .m-d{font-weight:800;font-size:26px;line-height:1}.r-hand{margin-left:auto;opacity:0.6}
+.r-stages p{margin:6px 0 0;font-size:15px;line-height:1.45}.r-verdict{margin:0;font-weight:800;font-size:clamp(36px,3.6vw,52px);line-height:0.95;color:#EC6A23}
+@media (max-width:480px){.r-names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* The menu and the footer in the page's language (2026-12-03): a typed rule under the bar, a typed + after each item, the Menu
+   button a shaded block; the footer's rows on typed rules with counts and > markers, the 7 of seven cubes, the wordmark filled */
+:root{--t-rule:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.4' text-anchor='middle'%3E%3Ctext x='4' y='7.5'%3E-%3C/text%3E%3C/g%3E%3C/svg%3E");--t-slash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.28' text-anchor='middle'%3E%3Ctext x='6' y='10'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.t-head{background-image:var(--t-rule);background-position:left bottom;background-size:8px 6px;background-repeat:repeat-x}
+.t-plus::before{content:'+';margin-left:6px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-style:normal;font-size:13px;font-weight:700;opacity:0.55}
+.b-block.t-menu{--d:6px;--face:#1B1D20;--edge:rgba(244,243,240,0.5);color:#F4F3F0;border:1.4px solid var(--edge) !important}
+.b-block.t-menu::before{background-image:var(--b-hvp)}.b-block.t-menu::after{background-image:var(--b-hhp)}
+.t-foot-row{border-top:0 !important;background:var(--t-rule) left top/8px 6px repeat-x}
+.t-foot-row.is-first{border-top:4px solid #F4F3F0 !important;background:none}
+.t-foot-row.is-last{background-image:var(--t-rule),var(--t-rule);background-position:left top,left bottom;background-size:8px 6px;background-repeat:repeat-x}
+.t-foot-n{font-size:11px;font-weight:700;color:rgba(244,243,240,0.55)}
+.t-foot-links a::before{content:'>';display:inline-block;margin-right:8px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;font-weight:700;color:rgba(244,243,240,0.4)}
+.t-foot-links a:hover::before{color:#EC6A23}
+.t-foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 56px;align-items:center}
+.t-foot-art{width:clamp(132px,12vw,176px)}.t-foot-art pre{line-height:0}.t-foot-art svg{display:block;width:100%;height:auto}
+@media (max-width:639px){.t-foot-grid{grid-template-columns:minmax(0,1fr)}.t-foot-art{display:none}}
+.m-out.t-fill{color:transparent;-webkit-text-fill-color:transparent;background:var(--t-slash) 0 0/12px 12px;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-width:3px}
+/* Calls to action in every section (2026-12-03): the orange cut and the line buttons, the typed link after an orange > */
+.c-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+.c-sig{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 44px 0 22px;background:#EC6A23;color:#0B0908;font-weight:700;font-size:15px;letter-spacing:0.05em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,0 100%)}
+.c-line{display:inline-flex;align-items:center;height:52px;padding:0 22px;box-sizing:border-box;border:2px solid currentColor;font-weight:700;font-size:15px;letter-spacing:0.05em;text-transform:uppercase}
+.c-go{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:700}.c-go::before{content:'>';color:#EC6A23}.c-golist{display:flex;flex-wrap:wrap;gap:0 24px}
+.c-foot{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+div:has(> .m-job-art){display:flex;flex-direction:column}
+/* The bar's items lie on typed / when hovered (2026-12-03; on the site each opens a dropdown of cube-marked options) */
+.m-nav a{position:relative}.m-nav a::before{content:'';position:absolute;inset:-14px -10px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.3' text-anchor='middle'%3E%3Ctext x='4' y='10'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/8px 12px;opacity:0}.m-nav a:hover::before{opacity:1}
 </style>
 </head>
 <body>
 <div style="background: #1B1D20; color: #F4F3F0; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; line-height: 1.55; display: flex; flex-direction: column; overflow-x: clip">
 
-<header style="position: relative; background: #0B0C0D">
+<header class="t-head" style="position: relative; background-color: #0B0C0D">
 <div class="m-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px">
 <a href="#top" style="display: flex; align-items: center"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUyIDUyIDUzMiAxMzQiPgogIAogIDxnPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTI4MS42NCw3MS4wNGMtMy4yOS0yLjM3LTcuMTktMy41Mi0xMS42My0zLjUyLTkuNzEsMC0xNi42Nyw2Ljg4LTE2LjY3LDE2LjQ0LDAsMTAuODYsNy4xOSwxNy45NywxOC4yLDE3Ljk3LDMuNTksMCw2LjU4LS42MSwxMS4wOS0yLjM3bDEuNzYsOC4xMWMtMy4yMSwxLjQ1LTQuNTEsMS45MS02LjgxLDIuNDUtMi40NS41NC01LjEyLjg0LTguMTEuODQtNy44OCwwLTEzLjU0LTEuOTktMTguMjgtNi4yNy01LjM1LTQuODItOC40OS0xMi4zMS04LjQ5LTIwLjE5LDAtNy4zNCwyLjc1LTE0LDcuNzItMTguODksNS4wNS00Ljk3LDEwLjcxLTcuMDQsMTkuMDQtNy4wNCw2LjQyLDAsMTEuNDcsMS41MywxNS44Myw0LjgybC0zLjY3LDcuNjVaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMzEyLjIzLDg4LjMydjIxLjY1aC05LjY0di0yMS42NWwtMTUuMzctMjguODNoMTAuNTVsMTAuMSwxOS43MywxMC42My0xOS43M2gxMC41NWwtMTYuODMsMjguODNaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMzU2LjEyLDEwOS45NmgtMjAuNTd2LTUwLjQ4aDE4LjI4YzYuNTgsMCw5Ljg3Ljg0LDEyLjYyLDMuMzcsMi40NSwyLjE0LDMuOTgsNS43NCwzLjk4LDkuMDIsMCwyLjgzLTEuMDcsNS44MS0yLjkxLDcuOTUtMi4yMiwyLjUyLTQuMjgsMy40NC04LjI2LDMuNjcsNy42NS4xNSwxMi40Nyw1LjEzLDEyLjQ3LDEzLDAsOC43Mi01LjUxLDEzLjQ2LTE1LjYsMTMuNDZaTTM1MS45Miw2Ny4xM2gtNi4yN3YxM2g1Ljc0YzUuNDMsMCw4LjM0LTIuMjksOC4zNC02LjU4LDAtNC4wNS0yLjkxLTYuNDItNy44LTYuNDJaTTM1MS45Miw4OC4zMmgtNi4yN3YxMy45Mmg2LjI3YzIuOTgsMCw0LjM2LS4yMyw1LjgxLS45MiwyLjE0LTEuMDcsMy40NC0zLjI5LDMuNDQtNS44OSwwLTQuNTktMy4yOS03LjExLTkuMjUtNy4xMVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0zODEuMjEsMTA5Ljk2di01MC40OGgzMC43NXY4LjE5aC0yMS4xMXYxMi40N2gxNy4yOXY4LjE4aC0xNy4yOXYxMy40NmgyMi4xdjguMThoLTMxLjc0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTQ0OC40MywxMDkuOTZsLTExLjU1LTIwLjE5aC00LjgydjIwLjE5aC05LjY0di01MC40OGgxNi44M2M3LjM0LDAsMTAuNzEuOTIsMTMuNjksMy43NSwyLjc1LDIuNTIsNC4xMyw2LjE5LDQuMTMsMTAuOTQsMCwzLjktLjkyLDcuMDQtMi43NSw5LjQ4LTEuOTEsMi40NS0zLjY3LDMuNTItNy44OCw0LjY2bDEyLjU0LDIxLjY1aC0xMC41NVpNNDM4LjMzLDY3LjY3aC02LjI3djEzLjkyaDYuMjdjNi4xMiwwLDguOC0yLjE0LDguOC03LjE5cy0yLjUyLTYuNzMtOC44LTYuNzNaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMjc1LjYsMTM1Ljg2Yy01LjM1LTIuMzctOS43MS0zLjYtMTMuMDgtMy42LTQuNTEsMC03LjQyLDEuODQtNy40Miw0LjY3LDAsMi4xNCwxLjIyLDMuNDQsNC44Miw1LjM1LDcuNzIsNC4xMywxMi43Nyw3LjM0LDE1LjE0LDkuNzEsMi4xNCwyLjE0LDMuNDQsNS41MSwzLjQ0LDkuMDIsMCw5LjAzLTYuNTgsMTQuMy0xNy43NCwxNC4zLTEuNTMsMC0zLjA2LS4wOC00LjUxLS4zMS0zLjU5LS40Ni01LjI4LTEuMDctMTAuNTUtMy41Mi0uNjktLjMxLTEuODQtLjg0LTMuMjktMS41M2w0LjA1LTguODdjMy42NywxLjk5LDUuMiwyLjc1LDcuMTksMy41MiwyLjUyLjkyLDUuMjgsMS40NSw3LjI3LDEuNDUsNC40NCwwLDcuMzQtMS45OSw3LjM0LTUuMDUsMC0yLjE0LTEuMTUtMy41OS00LjQ0LTUuNDNsLTcuOC00LjQ0Yy04Ljk1LTUuMTMtMTEuNy04LjQ5LTExLjctMTQsMC0yLjUyLjc2LTUuMTIsMS45OS03LjA0Ljg0LTEuMywyLjE0LTIuNiwzLjc1LTMuNzUsMy42Ny0yLjUyLDYuODEtMy4zNiwxMi43LTMuMzYsMy4zNiwwLDYuMzUuMzgsOS40OCwxLjMsMi40NS43NywzLjgyLDEuMyw3LjE5LDIuOTFsLTMuODIsOC42NFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0yODguNTIsMTc0LjMzdi01MC40OGgzMC43NXY4LjE5aC0yMS4xMXYxMi40N2gxNy4yOXY4LjE4aC0xNy4yOXYxMy40NmgyMi4xdjguMThoLTMxLjc0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTM2My43LDEzNS40Yy0zLjI5LTIuMzctNy4xOS0zLjUyLTExLjYzLTMuNTItOS43MSwwLTE2LjY3LDYuODgtMTYuNjcsMTYuNDQsMCwxMC44Niw3LjE5LDE3Ljk3LDE4LjIsMTcuOTcsMy41OSwwLDYuNTgtLjYxLDExLjA5LTIuMzdsMS43Niw4LjExYy0zLjIxLDEuNDUtNC41MSwxLjkxLTYuODEsMi40NS0yLjQ1LjU0LTUuMTIuODQtOC4xMS44NC03Ljg4LDAtMTMuNTQtMS45OS0xOC4yOC02LjI3LTUuMzUtNC44Mi04LjQ5LTEyLjMxLTguNDktMjAuMTksMC03LjM0LDIuNzUtMTQsNy43Mi0xOC44OSw1LjA1LTQuOTcsMTAuNzEtNy4wNCwxOS4wNC03LjA0LDYuNDIsMCwxMS40NywxLjUzLDE1LjgzLDQuODJsLTMuNjcsNy42NVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik00MTAuMTIsMTcxLjY2Yy0zLjY3LDIuNTItNy45NSwzLjY3LTE0LjIzLDMuNjdzLTEwLjQ4LTEuMDctMTQuMy0zLjY3Yy01LjItMy42LTYuODgtNy44LTYuODgtMTcuMDZ2LTMwLjc1aDkuNTZ2MzEuMjhjMCw3LjUsMy45LDExLjI1LDExLjkzLDExLjI1LDcuMzQsMCwxMS4yNC0zLjk4LDExLjI0LTExLjI1di0zMS4yOGg5LjY0djMwLjc1YzAsOS4yNS0xLjY4LDEzLjM4LTYuOTYsMTcuMDZaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNDU1LjU0LDE3NC4zM2wtMTEuNTUtMjAuMTloLTQuODJ2MjAuMTloLTkuNjR2LTUwLjQ4aDE2LjgzYzcuMzQsMCwxMC43MS45MiwxMy42OSwzLjc1LDIuNzUsMi41Miw0LjEzLDYuMTksNC4xMywxMC45NCwwLDMuOS0uOTIsNy4wNC0yLjc1LDkuNDgtMS45MSwyLjQ1LTMuNjcsMy41Mi03Ljg4LDQuNjZsMTIuNTQsMjEuNjVoLTEwLjU1Wk00NDUuNDUsMTMyLjA0aC02LjI3djEzLjkyaDYuMjdjNi4xMiwwLDguOC0yLjE0LDguOC03LjE5cy0yLjUyLTYuNzMtOC44LTYuNzNaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNDczLjk3LDE3NC4zM3YtNTAuNDhoOS42NHY1MC40OGgtOS42NFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik01MTUuNjUsMTMyLjA0djQyLjI5aC05LjY0di00Mi4yOWgtMTUuMTR2LTguMTloMzkuOTJ2OC4xOWgtMTUuMTRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNTU2LjY0LDE1Mi42OXYyMS42NWgtOS42NHYtMjEuNjVsLTE1LjM3LTI4LjgzaDEwLjU1bDEwLjEsMTkuNzMsMTAuNjMtMTkuNzNoMTAuNTVsLTE2LjgzLDI4LjgzWiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxwb2x5Z29uIGZpbGw9IiNFQzZBMjMiIHBvaW50cz0iMTQ5Ljc2IDg1LjI1IDE2Ny45NiA1Ny45NCAyMzQuNjcgNTcuOTUgMTc4LjYgMTgwLjM4IDE1OS4wMiAxNTEuOTcgMTg5LjMzIDg1LjA0IDE0OS43NiA4NS4yNSI+PC9wb2x5Z29uPgogICAgPHBvbHlnb24gZmlsbD0iI0ZGRkZGRiIgcG9pbnRzPSIxNjcuODYgMTc1LjY4IDEyNC43MiAxMTMuMDMgMTYxLjI3IDU3Ljk3IDEyNS4yOSA1Ny45NyA5MS44NiAxMDcuMDMgOTEuODYgNTcuOTIgNTcuNTEgNTcuOTIgNTcuNTEgMTc1LjY4IDkxLjg2IDE3NS42OCA5MS44NiAxMTkuMiAxMjkuNTYgMTc1LjY4IDE2Ny44NiAxNzUuNjgiPjwvcG9seWdvbj4KICA8L2c+Cjwvc3ZnPg==" alt="K7 CyberSecurity" style="height: 36px; width: auto; display: block"></a>
 <nav class="m-nav" id="m-nav" aria-label="Primary" style="display: flex; gap: 30px; font-size: 15px; font-weight: 500">
-<a href="#platform">Platform</a>
-<a href="#industries">Solutions</a>
-<a href="#contact">Services</a>
-<a href="#contact">Partners</a>
-<a href="#labs">Resources</a>
-<a href="#accountability">Why K7</a>
-<a href="#accountability">About Us</a>
+<a href="#platform">Platform<i class="t-plus"></i></a>
+<a href="#industries">Solutions<i class="t-plus"></i></a>
+<a href="#contact">Services<i class="t-plus"></i></a>
+<a href="#contact">Partners<i class="t-plus"></i></a>
+<a href="#labs">Resources<i class="t-plus"></i></a>
+<a href="#accountability">Why K7<i class="t-plus"></i></a>
+<a href="#accountability">About Us<i class="t-plus"></i></a>
 </nav>
 <div style="display: flex; align-items: center; gap: 12px">
-<button class="m-menu m-btn" id="m-menu" type="button" aria-controls="m-nav" aria-expanded="false" style="align-items: center; height: 44px; padding: 0 16px; box-sizing: border-box; border: 2px solid #F4F3F0; background: transparent; color: #F4F3F0; font-family: inherit; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer">Menu</button>
+<button class="m-menu m-btn b-block t-menu" id="m-menu" type="button" aria-controls="m-nav" aria-expanded="false" style="align-items: center; height: 44px; padding: 0 16px; box-sizing: border-box; border: 2px solid #F4F3F0; background: transparent; color: #F4F3F0; font-family: inherit; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer">Menu</button>
 <a class="m-btn m-hcta" href="#contact" style="display: inline-flex; align-items: center; height: 44px; padding: 0 36px 0 20px; background: #EC6A23; color: #0B0908; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%)">Request Demo</a>
 </div>
 </div>
 </header>
 
-<section id="top" style="position: relative; background-image: radial-gradient(circle, rgba(244,243,240,0.2) 1.2px, transparent 1.8px); background-size: 22px 22px">
-<div class="m-sweep" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: #EC6A23"></div>
+<section id="top" class="t-grid" style="position: relative">
 <div class="m-wrap" style="position: relative; padding-top: 24px; padding-bottom: 28px">
 <div class="m-mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px">
 <span>K7 Seventh Sense · Unified Endpoint-To-SOC Security Platform</span>
@@ -350,7 +326,7 @@ The seventh is live
 <span class="m-in1" style="display: block">Seventh</span>
 <span class="m-in2" style="display: flex; align-items: baseline; gap: 0.05em">
 <svg class="m-slash" viewBox="0 0 48 73" aria-hidden="true" style="width: 0.47em; height: 0.71em; flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>
-<span class="m-out3" style="position: relative; color: #1B1D20">Sense<span class="m-scanx" aria-hidden="true" style="background-image: linear-gradient(114.6deg, transparent 40%, #EC6A23 46%, #F4F3F0 50%, transparent 55%)">Sense</span></span>
+<span class="m-out3" style="position: relative; color: #1B1D20">Sense</span>
 </span>
 </h1>
 <div style="flex: 1 1 320px; max-width: 480px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 12px 0 8px">
@@ -364,14 +340,8 @@ The seventh is live
 </div>
 </div>
 </div>
-<div class="m-feeds" role="img" aria-label="Six signal feeds flicker while the seventh, Seventh Sense, holds steady" style="margin-top: 24px; display: grid; gap: 2px; border: 2px solid #F4F3F0; background: #F4F3F0">
-<div style="box-sizing: border-box; padding: 10px 12px 12px; background: #1B1D20"><div class="m-mono" style="font-size: 10px">Endpoints</div><div style="margin-top: 8px; height: 8px; background: rgba(244,243,240,0.18)"><span class="m-bar" style="background: #F4F3F0"></span></div></div>
-<div style="box-sizing: border-box; padding: 10px 12px 12px; background: #1B1D20"><div class="m-mono" style="font-size: 10px">Servers</div><div style="margin-top: 8px; height: 8px; background: rgba(244,243,240,0.18)"><span class="m-bar m-b2" style="background: #F4F3F0"></span></div></div>
-<div style="box-sizing: border-box; padding: 10px 12px 12px; background: #1B1D20"><div class="m-mono" style="font-size: 10px">OT</div><div style="margin-top: 8px; height: 8px; background: rgba(244,243,240,0.18)"><span class="m-bar m-b3" style="background: #F4F3F0"></span></div></div>
-<div style="box-sizing: border-box; padding: 10px 12px 12px; background: #1B1D20"><div class="m-mono" style="font-size: 10px">Network</div><div style="margin-top: 8px; height: 8px; background: rgba(244,243,240,0.18)"><span class="m-bar m-b4" style="background: #F4F3F0"></span></div></div>
-<div style="box-sizing: border-box; padding: 10px 12px 12px; background: #1B1D20"><div class="m-mono" style="font-size: 10px">Mobile</div><div style="margin-top: 8px; height: 8px; background: rgba(244,243,240,0.18)"><span class="m-bar m-b5" style="background: #F4F3F0"></span></div></div>
-<div style="box-sizing: border-box; padding: 10px 12px 12px; background: #1B1D20"><div class="m-mono" style="font-size: 10px">Cloud</div><div style="margin-top: 8px; height: 8px; background: rgba(244,243,240,0.18)"><span class="m-bar m-b6" style="background: #F4F3F0"></span></div></div>
-<div class="m-f7" style="box-sizing: border-box; padding: 10px 12px 12px; background: #1B1D20"><div class="m-mono" style="font-size: 10px">The 7th · Seventh Sense</div><div class="m-hold" style="margin-top: 8px; height: 8px; background: #EC6A23"></div></div>
+<div class="a-feeds" role="img" aria-label="Six signal feeds flicker while the seventh, Seventh Sense, holds steady">
+<ul class="f-list"><li class="b-block f-feed"><span class="m-mono">Endpoints</span><div class="a-art f-tower" data-ascii="tower" data-seed="1"><pre></pre></div></li><li class="b-block f-feed"><span class="m-mono">Servers</span><div class="a-art f-tower" data-ascii="tower" data-seed="2"><pre></pre></div></li><li class="b-block f-feed"><span class="m-mono">OT</span><div class="a-art f-tower" data-ascii="tower" data-seed="3"><pre></pre></div></li><li class="b-block f-feed"><span class="m-mono">Network</span><div class="a-art f-tower" data-ascii="tower" data-seed="4"><pre></pre></div></li><li class="b-block f-feed"><span class="m-mono">Mobile</span><div class="a-art f-tower" data-ascii="tower" data-seed="5"><pre></pre></div></li><li class="b-block f-feed"><span class="m-mono">Cloud</span><div class="a-art f-tower" data-ascii="tower" data-seed="6"><pre></pre></div></li><li class="b-block f-feed is-seventh"><span class="m-mono">The 7th · Seventh Sense</span><div class="a-art f-tower" data-ascii="tower" data-seed="0"><pre></pre></div></li></ul>
 </div>
 </div>
 </section>
@@ -391,25 +361,10 @@ The seventh is live
 </h2>
 <p style="margin: 28px 0 0; max-width: 30em; font-size: 18px; line-height: 1.5">Security got lost in its own puzzle: a console for every problem, a report for every console, and never enough people to read them.</p>
 <p style="margin: 16px 0 0; max-width: 30em; font-size: 18px; line-height: 1.5; font-weight: 600">K7 Seventh Sense was built to finish the puzzle, not to add another piece.</p>
+<div class="c-row"><a class="m-btn c-line" href="#platform">Explore K7 Seventh Sense</a></div>
 </div>
-<div style="width: 100%; max-width: 500px; margin: 0 auto">
-<svg viewBox="70 72 420 276" role="img" aria-label="Nine shards, one for each separate security tool, drift apart, then lock together into one slab that reads ONE" style="display: block; width: 100%; height: auto; overflow: visible">
-<g class="m-pz m-pz1"><polygon points="100,102 230,102 197,174 100,174" fill="#F4F3F0" stroke="#2B2E32" stroke-width="2"></polygon><text x="150" y="143" text-anchor="middle" class="m-st m-sk">EPP</text></g>
-<g class="m-pz m-pz2"><polygon points="230,102 350,102 317,174 197,174" fill="#8E9296" stroke="#2B2E32" stroke-width="2"></polygon><text x="273" y="143" text-anchor="middle" class="m-st m-sk">EDR</text></g>
-<g class="m-pz m-pz3"><polygon points="350,102 460,102 427,174 317,174" fill="#0B0C0D" stroke="#2B2E32" stroke-width="2"></polygon><text x="388" y="143" text-anchor="middle" class="m-st">XDR</text></g>
-<g class="m-pz m-pz4"><polygon points="100,174 170,174 137,246 100,246" fill="#EC6A23" stroke="#2B2E32" stroke-width="2"></polygon><text x="126" y="215" text-anchor="middle" class="m-st m-sk">DLP</text></g>
-<g class="m-pz m-pz5"><polygon points="170,174 300,174 267,246 137,246" fill="#0B0C0D" stroke="#2B2E32" stroke-width="2"></polygon><text x="218" y="215" text-anchor="middle" class="m-st">IAM</text></g>
-<g class="m-pz m-pz6"><polygon points="300,174 427,174 394,246 267,246" fill="#F4F3F0" stroke="#2B2E32" stroke-width="2"></polygon><text x="347" y="215" text-anchor="middle" class="m-st m-sk">PATCH</text></g>
-<g class="m-pz m-pz7"><polygon points="100,246 220,246 187,318 100,318" fill="#B9BCBF" stroke="#2B2E32" stroke-width="2"></polygon><text x="150" y="287" text-anchor="middle" class="m-st m-sk">LOGS</text></g>
-<g class="m-pz m-pz8"><polygon points="220,246 310,246 277,318 187,318" fill="#FF945A" stroke="#2B2E32" stroke-width="2"></polygon><text x="248" y="287" text-anchor="middle" class="m-st m-sk">FIM</text></g>
-<g class="m-pz m-pz9"><polygon points="310,246 394,246 361,318 277,318" fill="#5E6266" stroke="#2B2E32" stroke-width="2"></polygon><text x="335" y="287" text-anchor="middle" class="m-st">MDR</text></g>
-<g class="m-fuse">
-<polygon points="99,101 461,101 361,319 99,319" fill="#F4F3F0"></polygon>
-<polygon points="421,101 461,101 361,319 321,319" fill="#EC6A23"></polygon>
-<text x="122" y="136" class="m-st m-sk">K7 SEVENTH SENSE</text>
-<text x="118" y="286" class="m-sd" font-size="150" font-weight="900" fill="#0B0C0D">ONE</text>
-</g>
-</svg>
+<div style="width: 100%; max-width: 480px; margin: 0 auto">
+<div class="a-art a-cubes" data-ascii="cubes" role="img" aria-label="Nine cubes, one for each separate security tool, click into one wall, fold onto the middle one, nine in one, and become a single cube that reads ONE"><pre></pre></div>
 <div class="m-mono" style="display: flex; justify-content: space-between; gap: 16px; padding-top: 4px">
 <span>Nine consoles in</span>
 <span>One platform out</span>
@@ -418,90 +373,29 @@ The seventh is live
 </div>
 </section>
 
-<div class="m-march" aria-hidden="true" style="height: 40px; background-color: #1B1D20; background-image: repeating-linear-gradient(114.6deg, rgba(244,243,240,0.5) 0 2px, transparent 2px 12px)"></div>
+<div class="a-art a-march" data-ascii="march" aria-hidden="true"><pre></pre></div>
 
-<section id="how">
-<div class="m-wrap" style="padding-top: 56px; padding-bottom: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px 72px; align-items: stretch">
-<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<section id="how" class="m-light">
+<div class="m-wrap" style="padding-top: 56px; padding-bottom: 64px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
 <div>
 <div class="m-mono">02 · How it works</div>
-<h2 class="m-d" style="margin: 16px 0 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.86">
-<span style="display: block">Endpoint to SOC.</span>
-<span class="m-out" style="display: block; color: #1B1D20">One line of sight.</span>
-</h2>
-<p style="margin: 20px 0 0; max-width: 28em; font-size: 18px; line-height: 1.5">Raw signals go in at the top. One clear verdict comes out at the bottom. Everything in between happens in one place.</p>
+<h2 class="m-d" style="margin: 16px 0 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.86"><span style="display: block">Endpoint to SOC.</span><span class="m-out" style="display: block; color: #F4F3F0">One line of sight.</span></h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 18px; padding-top: 20px; border-top: 4px solid #F4F3F0">
-<div>
-<div class="m-d" style="font-size: clamp(52px, 7.2vw, 104px); line-height: 0.8">8</div>
-<div class="m-mono" style="margin-top: 10px">Sources</div>
+<p style="margin: 0; max-width: 30em; font-size: 18px; line-height: 1.5">Raw signals go in at the top. One clear verdict comes out at the bottom. Everything in between happens in one place.</p>
 </div>
-<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F4F3F0" stroke-width="3" stroke-linecap="square" aria-hidden="true" style="flex: none; margin-bottom: 36px"><path d="M4 12h14M13 6l6 6-6 6"></path></svg>
-<div>
-<div class="m-d" style="font-size: clamp(52px, 7.2vw, 104px); line-height: 0.8">3</div>
-<div class="m-mono" style="margin-top: 10px">Stages</div>
-</div>
-<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F4F3F0" stroke-width="3" stroke-linecap="square" aria-hidden="true" style="flex: none; margin-bottom: 36px"><path d="M4 12h14M13 6l6 6-6 6"></path></svg>
-<div>
-<div class="m-d" style="font-size: clamp(52px, 7.2vw, 104px); line-height: 0.8; color: #EC6A23">1</div>
-<div class="m-mono" style="margin-top: 10px">Verdict</div>
-</div>
-</div>
-</div>
-<div>
-<div class="m-mono" style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px"><span>Raw signals in</span><span>8 sources</span></div>
-<div class="m-src" style="display: grid; gap: 2px; border: 2px solid #F4F3F0; background: #F4F3F0">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">Endpoints</span></div>
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink m-k2" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">Servers</span></div>
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink m-k3" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">OT</span></div>
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink m-k4" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">Network</span></div>
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink m-k5" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">Mobile</span></div>
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink m-k6" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">Cloud</span></div>
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink m-k7" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">Identities</span></div>
-<div style="display: flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 6px 10px; background: #1B1D20"><span class="m-blink m-k8" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #F4F3F0"></span><span class="m-mono" style="font-size: 11px">Data</span></div>
-</div>
-<div class="m-down" aria-hidden="true" style="height: 32px; clip-path: polygon(0 0, 100% 0, calc(50% + 14px) 100%, calc(50% - 14px) 100%); background-image: repeating-linear-gradient(180deg, rgba(244,243,240,0.5) 0 2px, transparent 2px 10px)"></div>
-
-<div style="box-sizing: border-box; width: 100%; margin: 0 auto; padding: 12px 44px 14px 18px; background: #2B2E32; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
-<div style="display: flex; align-items: baseline; gap: 10px; flex: 0 0 auto; min-width: min(190px, 100%)"><span class="m-mono">01</span><span class="m-d" style="font-weight: 800; font-size: clamp(28px, 2.4vw, 34px); line-height: 1">Sensor</span></div>
-<p style="margin: 0; flex: 1 1 240px; font-size: 15px; line-height: 1.45">Proprietary and unified. One agent on the endpoint instead of a stack of them.</p>
-</div>
-<div aria-hidden="true" style="position: relative; height: 28px">
-<span style="position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 100%; background: rgba(244,243,240,0.35)"></span>
-<span class="m-fall m-fs" style="background: #F4F3F0"></span>
-<span class="m-fall m-fs m-f1" style="background: #F4F3F0"></span>
-<span class="m-fall m-fs m-f2" style="background: #F4F3F0"></span>
-<span class="m-fall m-fs m-f3" style="background: #F4F3F0"></span>
-<span class="m-mono" style="position: absolute; left: calc(50% + 16px); top: 7px">Raw</span>
-</div>
-<div style="box-sizing: border-box; width: max(90%, min(100%, 300px)); margin: 0 auto; padding: 12px 44px 14px 18px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
-<div style="display: flex; align-items: baseline; gap: 10px; flex: 0 0 auto; min-width: min(190px, 100%)"><span class="m-mono">02</span><span class="m-d" style="font-weight: 800; font-size: clamp(28px, 2.4vw, 34px); line-height: 1">Platform</span></div>
-<p style="margin: 0; flex: 1 1 240px; font-size: 15px; line-height: 1.45">Where it all lives. Every signal read together, not one report at a time.</p>
-</div>
-<div aria-hidden="true" style="position: relative; height: 28px">
-<span style="position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 100%; background: rgba(244,243,240,0.35)"></span>
-<span class="m-fall m-fs" style="background: #F4F3F0"></span>
-<span class="m-fall m-fs m-f2" style="background: #EC6A23"></span>
-<span class="m-mono" style="position: absolute; left: calc(50% + 16px); top: 7px">Correlated</span>
-</div>
-<div style="box-sizing: border-box; width: max(80%, min(100%, 300px)); margin: 0 auto; padding: 12px 44px 14px 18px; background: #EC6A23; color: #0B0908; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
-<div style="display: flex; align-items: baseline; gap: 10px; flex: 0 0 auto; min-width: min(190px, 100%)"><span class="m-mono">03</span><span class="m-d" style="font-weight: 800; font-size: clamp(28px, 2.4vw, 34px); line-height: 1">Agentic SOC</span></div>
-<p style="margin: 0; flex: 1 1 240px; font-size: 15px; line-height: 1.45; font-weight: 500">Cybersecurity, simplified. The sorting is done, so your people decide instead of dig.</p>
-</div>
-<div aria-hidden="true" style="position: relative; height: 28px">
-<span style="position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 100%; background: rgba(244,243,240,0.35)"></span>
-<span class="m-fall m-fs" style="background: #EC6A23"></span>
-<span class="m-mono" style="position: absolute; left: calc(50% + 16px); top: 7px">Decided</span>
-</div>
-<div style="display: flex; align-items: center; justify-content: center; gap: 14px; padding-left: 0">
-<span class="m-blink" aria-hidden="true" style="width: 22px; height: 22px; flex: none; background: #EC6A23"></span>
-<span class="m-d" style="font-weight: 800; font-size: clamp(28px, 2.6vw, 38px); line-height: 1">One clear verdict</span>
-</div>
+<div class="r-rack">
+<div class="a-art r-art" data-ascii="rack" role="img" aria-label="A bowling rack in reverse: eight pins drop into the back row, settle as three, and the three settle as one"><pre></pre></div>
+<ol class="r-key">
+<li class="r-layer is-in"><div class="r-head"><span class="m-d r-n">8</span><span class="m-mono">Sources in</span><span class="a-art r-mark" data-ascii="rackmark" data-seed="0"><pre></pre></span></div><ul class="r-names"><li class="m-mono">Endpoints</li><li class="m-mono">Servers</li><li class="m-mono">OT</li><li class="m-mono">Network</li><li class="m-mono">Mobile</li><li class="m-mono">Cloud</li><li class="m-mono">Identities</li><li class="m-mono">Data</li></ul></li>
+<li class="r-layer is-read"><div class="r-head"><span class="m-d r-n">3</span><span class="m-mono">Stages, read together</span></div><ol class="r-stages"><li><span class="a-art r-mark" data-ascii="rackmark" data-seed="1"><pre></pre></span><div><div class="r-stage-head"><span class="m-mono">01</span><span class="m-d">Sensor</span><span class="m-mono r-hand">-&gt; Raw</span></div><p>Proprietary and unified. One agent on the endpoint instead of a stack of them.</p></div></li><li><span class="a-art r-mark" data-ascii="rackmark" data-seed="2"><pre></pre></span><div><div class="r-stage-head"><span class="m-mono">02</span><span class="m-d">Platform</span><span class="m-mono r-hand">-&gt; Correlated</span></div><p>Where it all lives. Every signal read together, not one report at a time.</p></div></li><li><span class="a-art r-mark" data-ascii="rackmark" data-seed="3"><pre></pre></span><div><div class="r-stage-head"><span class="m-mono">03</span><span class="m-d">Agentic SOC</span><span class="m-mono r-hand">-&gt; Decided</span></div><p>Cybersecurity, simplified. The sorting is done, so your people decide instead of dig.</p></div></li></ol></li>
+<li class="r-layer is-out"><div class="r-head"><span class="m-d r-n">1</span><span class="m-mono">Verdict out</span><span class="a-art r-mark" data-ascii="rackmark" data-seed="4"><pre></pre></span></div><p class="m-d r-verdict">One clear verdict</p><div style="margin-top: 18px"><a class="m-btn c-sig" href="#contact">See it on your estate<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></a></div></li>
+</ol>
 </div>
 </div>
 </section>
 
-<div aria-hidden="true" style="height: 48px; background-color: #1B1D20; background-image: repeating-linear-gradient(114.6deg, #0B0C0D 0 16px, transparent 16px 40px)"></div>
+<div class="t-hatch" aria-hidden="true" style="height: 48px; background-color: #1B1D20"></div>
 
 <section id="platform" style="background: #0B0C0D">
 <div class="m-wrap" style="padding-top: 56px; padding-bottom: 64px">
@@ -512,66 +406,73 @@ The seventh is live
 </div>
 <p style="margin: 0; max-width: 22em; font-size: 18px; line-height: 1.5">Infrastructure, data, patching and compliance, protected from one place.</p>
 </div>
-<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; align-items: end">
+<div class="m-jobs">
 
 <div>
-<div aria-hidden="true" style="position: relative; height: 80px; background: #FFC9A9; clip-path: polygon(0 0, calc(100% - 37px) 0, 100% 80px, 100% 100%, 0 100%)">
-<svg width="100%" height="100%" style="position: absolute; top: 0; left: 0"><defs><pattern id="m-pn" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="7" y="7" width="6" height="6" fill="#0B0C0D"></rect></pattern></defs><rect width="100%" height="100%" fill="url(#m-pn)"></rect></svg>
+<div class="m-job-art" aria-hidden="true">
+<div class="a-art a-tex" data-ascii="band" data-seed="0"><pre></pre></div>
+<span></span>
 </div>
-<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; display: flex; flex-direction: column; flex: 1 0 auto; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <span class="m-mono">01 · Infrastructure</span>
-<svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" style="flex: none"><defs><clipPath id="m-cs"><path d="M16 2 28 6V17L16 30 4 17V6Z"></path></clipPath></defs><path d="M16 2 28 6V17L16 30 4 17V6Z" fill="#F4F3F0"></path><g clip-path="url(#m-cs)"><rect class="m-scan" x="0" y="-4" width="32" height="4" fill="#EC6A23"></rect></g></svg>
+<span style="flex: none; display: block; width: 72px; height: 72px; margin: -4px -4px 0 0"><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><defs><pattern id="ji0-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="ji0-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><path d="M18 12 36 5 54 12V36Q54 52 36 64 18 52 18 36Z" transform="translate(5 4)" fill="#0B0C0D" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><clipPath id="ji0-c"><path d="M18 12 36 5 54 12V36Q54 52 36 64 18 52 18 36Z"/></clipPath><path d="M18 12 36 5 54 12V36Q54 52 36 64 18 52 18 36Z" fill="#F4F3F0"/><g clip-path="url(#ji0-c)"><rect x="36" y="0" width="24" height="72" fill="url(#ji0-l)"/><rect x="10" y="31" width="52" height="6" fill="#EC6A23"/></g><path d="M18 12 36 5 54 12V36Q54 52 36 64 18 52 18 36Z" fill="none" stroke="#0B0C0D" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
 </div>
 <h3 class="m-d" style="margin: 6px 0 0; font-size: clamp(28px, 2.3vw, 32px); line-height: 0.96">Guard everything that computes</h3>
 <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45">Prevention, detection and response, from the laptop to the plant floor.</p>
 <p class="m-mono" style="margin: 12px 0 0; font-size: 11px; line-height: 1.5">Endpoints · Servers · OT · Network · Mobile · Cloud</p>
+<a class="m-mono c-go" href="#contact" style="margin-top: auto; padding-top: 12px; align-self: flex-start">Ask about infrastructure</a>
 </div>
 </div>
 
 <div>
-<div aria-hidden="true" style="position: relative; height: 112px; background: #FF945A; clip-path: polygon(0 0, calc(100% - 37px) 0, 100% 80px, 100% 100%, 0 100%)">
-<svg width="100%" height="100%" style="position: absolute; top: 0; left: 0"><defs><pattern id="m-pv" width="56" height="56" patternUnits="userSpaceOnUse"><rect x="7" y="7" width="42" height="42" fill="none" stroke="#0B0C0D" stroke-width="5"></rect><rect x="21" y="21" width="14" height="14" fill="#0B0C0D"></rect></pattern></defs><rect width="100%" height="100%" fill="url(#m-pv)"></rect></svg>
+<div class="m-job-art" aria-hidden="true">
+<div class="a-art a-tex" data-ascii="band" data-seed="1"><pre></pre></div>
+<span></span>
 </div>
-<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; display: flex; flex-direction: column; flex: 1 0 auto; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <span class="m-mono">02 · Data</span>
-<svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" style="flex: none"><path d="M6 2h13l7 7v21H6Z" fill="#F4F3F0"></path><path class="m-lock" d="M13 17v-4h6v4" fill="none" stroke="#2B2E32" stroke-width="2"></path><rect x="11" y="17" width="10" height="9" fill="#2B2E32"></rect><rect x="14.5" y="20" width="3" height="3" fill="#EC6A23"></rect></svg>
+<span style="flex: none; display: block; width: 72px; height: 72px; margin: -4px -4px 0 0"><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><defs><pattern id="ji1-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="ji1-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><clipPath id="ji1-c"><path d="M14 18V54A22 9 0 0 0 58 54V18Z"/></clipPath><path d="M14 18V54A22 9 0 0 0 58 54V18Z" fill="#F4F3F0"/><g clip-path="url(#ji1-c)"><rect x="44" y="0" width="20" height="72" fill="url(#ji1-d)"/></g><path d="M14 32A22 9 0 0 0 58 32V41A22 9 0 0 1 14 41Z" fill="#0B0C0D"/><rect x="33" y="37" width="6" height="6" fill="#EC6A23"/><path d="M14 18V54A22 9 0 0 0 58 54V18" fill="none" stroke="#0B0C0D" stroke-width="1.6"/><ellipse cx="36" cy="18" rx="22" ry="9" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.6"/></svg></span>
 </div>
 <h3 class="m-d" style="margin: 6px 0 0; font-size: clamp(28px, 2.3vw, 32px); line-height: 0.96">Know where your data goes</h3>
 <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45">Control over where sensitive data lives and moves, with the reports auditors ask for.</p>
 <p class="m-mono" style="margin: 12px 0 0; font-size: 11px; line-height: 1.5">Data Loss Prevention · Compliance reporting</p>
+<a class="m-mono c-go" href="#contact" style="margin-top: auto; padding-top: 12px; align-self: flex-start">Ask about data</a>
 </div>
 </div>
 
 <div>
-<div aria-hidden="true" style="position: relative; height: 144px; background: #EC6A23; clip-path: polygon(0 0, calc(100% - 37px) 0, 100% 80px, 100% 100%, 0 100%)">
-<svg width="100%" height="100%" style="position: absolute; top: 0; left: 0"><defs><pattern id="m-ph" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(24.6)"><rect x="0" y="0" width="5" height="18" fill="#0B0C0D"></rect></pattern></defs><rect width="100%" height="100%" fill="url(#m-ph)"></rect></svg>
-<span style="position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; background: #F4F3F0; outline: 12px solid #EC6A23"></span>
+<div class="m-job-art" aria-hidden="true">
+<div class="a-art a-tex" data-ascii="band" data-seed="2"><pre></pre></div>
+<span></span>
 </div>
-<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; display: flex; flex-direction: column; flex: 1 0 auto; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <span class="m-mono">03 · Patching</span>
-<svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" style="flex: none; overflow: visible"><path d="M3 9h15v7h7v14H3Z" fill="#F4F3F0"></path><rect class="m-drop" x="18" y="9" width="7" height="7" fill="#EC6A23"></rect></svg>
+<span style="flex: none; display: block; width: 72px; height: 72px; margin: -4px -4px 0 0"><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><defs><pattern id="ji2-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="ji2-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="36,1 49,8.5 36,16 23,8.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="23,8.5 36,16 36,31 23,23.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="23,8.5 36,16 36,31 23,23.5" fill="url(#ji2-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="36,16 49,8.5 49,23.5 36,31" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,16 49,8.5 49,23.5 36,31" fill="url(#ji2-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="23,8.5 36,16 36,31 23,23.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,16 49,8.5 49,23.5 36,31" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="49,21.5 62,29 49,36.5 36,29" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,29 49,36.5 49,51.5 36,44" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,29 49,36.5 49,51.5 36,44" fill="url(#ji2-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="49,36.5 62,29 62,44 49,51.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="49,36.5 62,29 62,44 49,51.5" fill="url(#ji2-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="36,29 49,36.5 49,51.5 36,44" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="49,36.5 62,29 62,44 49,51.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="23,21.5 36,29 23,36.5 10,29" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="10,29 23,36.5 23,51.5 10,44" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="10,29 23,36.5 23,51.5 10,44" fill="url(#ji2-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="23,36.5 36,29 36,44 23,51.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="23,36.5 36,29 36,44 23,51.5" fill="url(#ji2-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="10,29 23,36.5 23,51.5 10,44" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="23,36.5 36,29 36,44 23,51.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,29 49,36.5 36,44 23,36.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="23,36.5 36,44 36,59 23,51.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="23,36.5 36,44 36,59 23,51.5" fill="url(#ji2-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="36,44 49,36.5 49,51.5 36,59" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,44 49,36.5 49,51.5 36,59" fill="url(#ji2-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="23,36.5 36,44 36,59 23,51.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,44 49,36.5 49,51.5 36,59" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
 </div>
 <h3 class="m-d" style="margin: 6px 0 0; font-size: clamp(28px, 2.3vw, 32px); line-height: 0.96">Close the gap before it is found</h3>
 <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45">Vulnerabilities found and patched automatically, on every operating system you run.</p>
 <p class="m-mono" style="margin: 12px 0 0; font-size: 11px; line-height: 1.5">Vulnerability identification · Automated patching</p>
+<a class="m-mono c-go" href="#contact" style="margin-top: auto; padding-top: 12px; align-self: flex-start">Ask about patching</a>
 </div>
 </div>
 
 <div>
-<div aria-hidden="true" style="position: relative; height: 176px; background: #B8430C; clip-path: polygon(0 0, calc(100% - 37px) 0, 100% 80px, 100% 100%, 0 100%)">
-<svg width="100%" height="100%" style="position: absolute; top: 0; left: 0"><defs><pattern id="m-pl" width="640" height="30" patternUnits="userSpaceOnUse"><rect x="20" y="8" width="14" height="14" fill="#F4F3F0"></rect><path d="M23 15l3 3 5-6" fill="none" stroke="#0B0C0D" stroke-width="2.5"></path><rect x="46" y="12" width="170" height="6" fill="#F4F3F0"></rect></pattern></defs><rect y="26" width="100%" height="150" fill="url(#m-pl)"></rect></svg>
+<div class="m-job-art" aria-hidden="true">
+<div class="a-art a-tex" data-ascii="band" data-seed="3"><pre></pre></div>
+<span></span>
 </div>
-<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<div style="box-sizing: border-box; min-height: 292px; padding: 16px 20px 28px; background: #2B2E32; display: flex; flex-direction: column; flex: 1 0 auto; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <span class="m-mono">04 · Compliance</span>
-<svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" style="flex: none"><path d="M5 5h6V2h10v3h6v25H5Z" fill="#F4F3F0"></path><path class="m-tick" d="M10 17l4 4 8-9" fill="none" stroke="#EC6A23" stroke-width="4"></path></svg>
+<span style="flex: none; display: block; width: 72px; height: 72px; margin: -4px -4px 0 0"><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><defs><pattern id="ji3-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="ji3-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="36,8 59.4,21.5 36,35 12.6,21.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,8 59.4,21.5 36,35 12.6,21.5" fill="url(#ji3-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="36,8 59.4,21.5 36,35 12.6,21.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="12.6,21.5 36,35 36,62 12.6,48.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,35 59.4,21.5 59.4,48.5 36,62" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="36,35 59.4,21.5 59.4,48.5 36,62" fill="url(#ji3-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="36,35 59.4,21.5 59.4,48.5 36,62" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polyline points="16.8,37.4 22.4,47.2 32.3,39.9" fill="none" stroke="#EC6A23" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
 </div>
 <h3 class="m-d" style="margin: 6px 0 0; font-size: clamp(28px, 2.3vw, 32px); line-height: 0.96">Stay audit-ready, every day</h3>
 <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45">Continuous, auditable, and mapped to the frameworks that matter to you.</p>
 <p class="m-mono" style="margin: 12px 0 0; font-size: 11px; line-height: 1.5">DPDP · PCI DSS · ISO 27001 · GDPR · CBUAE · ADHICS</p>
+<a class="m-mono c-go" href="#contact" style="margin-top: auto; padding-top: 12px; align-self: flex-start">Ask about compliance</a>
 </div>
 </div>
 
@@ -579,24 +480,25 @@ The seventh is live
 </div>
 </section>
 
-<div aria-hidden="true" style="height: 28px; background-color: #0B0C0D; background-image: repeating-linear-gradient(90deg, rgba(244,243,240,0.6) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, rgba(244,243,240,0.6) 0 1px, transparent 1px 60px); background-size: 100% 10px, 100% 24px; background-repeat: no-repeat; background-position: 0 100%, 0 100%"></div>
+<div class="a-art a-ruler" aria-hidden="true"><pre>|         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         
+|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span>|<span class="a-d">''''</span>:<span class="a-d">''''</span></pre></div>
 
-<section id="modules" style="background-image: repeating-linear-gradient(114.6deg, rgba(244,243,240,0.06) 0 1px, transparent 1px 16px)">
+<section id="modules" class="m-light">
 <div class="m-wrap" style="padding-top: 56px; padding-bottom: 64px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
 <div>
 <div class="m-mono">04 · Modules</div>
 <h2 class="m-d" style="margin: 16px 0 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.86">
 <span style="display: block">Start with core.</span>
-<span class="m-out" style="display: block; color: #1B1D20">Switch on the rest.</span>
+<span class="m-out" style="display: block; color: #F4F3F0">Switch on the rest.</span>
 </h2>
 </div>
 <p style="margin: 0; max-width: 20em; font-size: 18px; line-height: 1.5">Every capability is managed from the same console. Switch one on the day you need it.</p>
 </div>
 <div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px">
 
-<div style="flex: 1 1 340px; box-sizing: border-box; padding: 20px 24px 36px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), calc(100% - 33px) 100%, 0 100%)">
-<div class="m-mono" style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 4px solid #0B0C0D"><span>Core · on from day one</span><span>4</span></div>
+<div style="flex: 1 1 340px; box-sizing: border-box; padding: 20px 24px 36px; background: #0B0C0D; color: #F4F3F0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), calc(100% - 33px) 100%, 0 100%)">
+<div class="m-mono" style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 4px solid #F4F3F0"><span>Core · on from day one</span><span>4</span></div>
 <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px">
 <div>
 <div class="m-d" style="font-size: clamp(48px, 4.4vw, 64px); line-height: 0.85">EPP</div>
@@ -617,42 +519,42 @@ The seventh is live
 </div>
 </div>
 
-<div style="flex: 1.6 1 460px; box-sizing: border-box; padding: 20px 24px 36px; background: #2B2E32; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), calc(100% - 33px) 100%, 0 100%)">
-<div class="m-mono" style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 4px solid #F4F3F0"><span>Add-ons · switch on when you need them</span><span>7</span></div>
+<div class="a-addons" style="flex: 1.6 1 460px; box-sizing: border-box; padding: 20px 24px 36px; background: #EC6A23; color: #0B0908; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), calc(100% - 33px) 100%, 0 100%)">
+<div class="m-mono" style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 4px solid #0B0C0D"><span>Add-ons · switch on what you need</span><span>0/7</span></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 32px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244,243,240,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(11,12,13,0.25)">
 <span class="m-d" style="font-weight: 800; font-size: 22px; line-height: 1.05">Data Loss Protection</span>
-<span aria-hidden="true" style="position: relative; flex: none; width: 46px; height: 24px; box-sizing: border-box; border: 2px solid #F4F3F0"><span class="m-sw m-w1" style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #EC6A23"></span></span>
+<div class="a-art a-switch" data-ascii="switch" data-seed="0" aria-hidden="true" style="flex: none"><pre></pre></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244,243,240,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(11,12,13,0.25)">
 <span class="m-d" style="font-weight: 800; font-size: 22px; line-height: 1.05">Identity &amp; Access Management</span>
-<span aria-hidden="true" style="position: relative; flex: none; width: 46px; height: 24px; box-sizing: border-box; border: 2px solid #F4F3F0"><span class="m-sw m-w2" style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #EC6A23"></span></span>
+<div class="a-art a-switch" data-ascii="switch" data-seed="1" aria-hidden="true" style="flex: none"><pre></pre></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244,243,240,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(11,12,13,0.25)">
 <span class="m-d" style="font-weight: 800; font-size: 22px; line-height: 1.05">Patch Management</span>
-<span aria-hidden="true" style="position: relative; flex: none; width: 46px; height: 24px; box-sizing: border-box; border: 2px solid #F4F3F0"><span class="m-sw m-w3" style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #EC6A23"></span></span>
+<div class="a-art a-switch" data-ascii="switch" data-seed="2" aria-hidden="true" style="flex: none"><pre></pre></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244,243,240,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(11,12,13,0.25)">
 <span class="m-d" style="font-weight: 800; font-size: 22px; line-height: 1.05">Advanced Endpoint Management</span>
-<span aria-hidden="true" style="position: relative; flex: none; width: 46px; height: 24px; box-sizing: border-box; border: 2px solid #F4F3F0"><span class="m-sw m-w4" style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #EC6A23"></span></span>
+<div class="a-art a-switch" data-ascii="switch" data-seed="3" aria-hidden="true" style="flex: none"><pre></pre></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244,243,240,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(11,12,13,0.25)">
 <span class="m-d" style="font-weight: 800; font-size: 22px; line-height: 1.05">Agentic SOC</span>
-<span aria-hidden="true" style="position: relative; flex: none; width: 46px; height: 24px; box-sizing: border-box; border: 2px solid #F4F3F0"><span class="m-sw m-w5" style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #EC6A23"></span></span>
+<div class="a-art a-switch" data-ascii="switch" data-seed="4" aria-hidden="true" style="flex: none"><pre></pre></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244,243,240,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(11,12,13,0.25)">
 <span class="m-d" style="font-weight: 800; font-size: 22px; line-height: 1.05">Log Retention</span>
-<span aria-hidden="true" style="position: relative; flex: none; width: 46px; height: 24px; box-sizing: border-box; border: 2px solid #F4F3F0"><span class="m-sw m-w6" style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #EC6A23"></span></span>
+<div class="a-art a-switch" data-ascii="switch" data-seed="5" aria-hidden="true" style="flex: none"><pre></pre></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244,243,240,0.25)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(11,12,13,0.25)">
 <span class="m-d" style="font-weight: 800; font-size: 22px; line-height: 1.05">File Security Monitoring</span>
-<span aria-hidden="true" style="position: relative; flex: none; width: 46px; height: 24px; box-sizing: border-box; border: 2px solid #F4F3F0"><span class="m-sw m-w7" style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #EC6A23"></span></span>
+<div class="a-art a-switch" data-ascii="switch" data-seed="6" aria-hidden="true" style="flex: none"><pre></pre></div>
 </div>
 </div>
 </div>
 
 </div>
-<div class="m-mono" style="margin-top: 16px">11 modules · one console</div>
+<div class="c-foot"><span class="m-mono">4 core + 0 add-ons · one console</span><a class="m-btn c-sig" href="#contact">Ask about this setup<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div>
 </section>
 
@@ -663,75 +565,74 @@ The seventh is live
 </div>
 </div>
 
-<section id="industries" style="background: #2B2E32">
+<section id="industries" class="t-bands" style="background-color: #FF945A; color: #0B0C0D">
 <div class="m-wrap" style="padding-top: 40px; padding-bottom: 64px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px 48px">
 <div>
 <div class="m-mono">05 · Industries</div>
-<h2 class="m-d" style="margin: 20px 0 0; font-size: clamp(40px, 5vw, 72px); line-height: 0.86">Security that speaks your sector</h2>
+<h2 class="m-d" style="margin: 20px 0 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.86"><span style="display: block">Security that speaks</span><span class="m-out" style="display: block; color: transparent; -webkit-text-stroke: 2px #0B0C0D">your sector</span></h2>
 </div>
-<p style="margin: 0; max-width: 20em; font-size: 18px; line-height: 1.5">Every sector has its own regulator, its own estate and its own bad day. We start from yours.</p>
+<p class="m-ind-lede" style="margin: 0; max-width: 20em; font-size: 18px; line-height: 1.5; text-wrap: pretty">Every sector has its own regulator, its own estate and its own bad day. We start from yours.</p>
 </div>
 <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #1B1D20; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true" style="flex: none; filter: drop-shadow(3px 3px 0 #EC6A23)"><path d="M16 2 30 10H2ZM5 13h4v11H5ZM14 13h4v11h-4ZM23 13h4v11h-4ZM2 26h28v4H2Z"></path></svg>
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-32.4 -36.4 78.7 78.7" width="96" height="96" aria-hidden="true"><defs><pattern id="in0-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in0-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="0,-5 39.8,18 13.9,33 -26,10" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-26,15 13.9,38 13.9,33 -26,10" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-26,15 13.9,38 13.9,33 -26,10" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-26,15 13.9,38 13.9,33 -26,10" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,38 39.8,23 39.8,18 13.9,33" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,38 39.8,23 39.8,18 13.9,33" fill="url(#in0-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="13.9,38 39.8,23 39.8,18 13.9,33" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0.9,-22.5 35.5,-2.5 18.2,7.5 -16.5,-12.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-16.5,7.5 18.2,27.5 18.2,7.5 -16.5,-12.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-16.5,7.5 18.2,27.5 18.2,7.5 -16.5,-12.5" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-16.5,7.5 18.2,27.5 18.2,7.5 -16.5,-12.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="18.2,27.5 35.5,17.5 35.5,-2.5 18.2,7.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="18.2,27.5 35.5,17.5 35.5,-2.5 18.2,7.5" fill="url(#in0-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="18.2,27.5 35.5,17.5 35.5,-2.5 18.2,7.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-16.5,-11.5 -13,-9.5 -16.5,-7.5 -19.9,-9.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-19.9,10.5 -16.5,12.5 -16.5,-7.5 -19.9,-9.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-19.9,10.5 -16.5,12.5 -16.5,-7.5 -19.9,-9.5" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-19.9,10.5 -16.5,12.5 -16.5,-7.5 -19.9,-9.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-16.5,12.5 -13,10.5 -13,-9.5 -16.5,-7.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-16.5,12.5 -13,10.5 -13,-9.5 -16.5,-7.5" fill="url(#in0-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-16.5,12.5 -13,10.5 -13,-9.5 -16.5,-7.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.9,-6 -3.5,-4 -6.9,-2 -10.4,-4" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-10.4,16 -6.9,18 -6.9,-2 -10.4,-4" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-10.4,16 -6.9,18 -6.9,-2 -10.4,-4" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-10.4,16 -6.9,18 -6.9,-2 -10.4,-4" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.9,18 -3.5,16 -3.5,-4 -6.9,-2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.9,18 -3.5,16 -3.5,-4 -6.9,-2" fill="url(#in0-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-6.9,18 -3.5,16 -3.5,-4 -6.9,-2" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="3.5,0 6.9,2 3.5,4 0,2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,22 3.5,24 3.5,4 0,2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,22 3.5,24 3.5,4 0,2" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,22 3.5,24 3.5,4 0,2" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="3.5,24 6.9,22 6.9,2 3.5,4" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="3.5,24 6.9,22 6.9,2 3.5,4" fill="url(#in0-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="3.5,24 6.9,22 6.9,2 3.5,4" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13,5.5 16.5,7.5 13,9.5 9.5,7.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="9.5,27.5 13,29.5 13,9.5 9.5,7.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="9.5,27.5 13,29.5 13,9.5 9.5,7.5" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="9.5,27.5 13,29.5 13,9.5 9.5,7.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13,29.5 16.5,27.5 16.5,7.5 13,9.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13,29.5 16.5,27.5 16.5,7.5 13,9.5" fill="url(#in0-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="13,29.5 16.5,27.5 16.5,7.5 13,9.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,-32 43.3,-7 13.9,10 -29.4,-15" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-29.4,-10 13.9,15 13.9,10 -29.4,-15" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-29.4,-10 13.9,15 13.9,10 -29.4,-15" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-29.4,-10 13.9,15 13.9,10 -29.4,-15" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,15 43.3,-2 43.3,-7 13.9,10" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,15 43.3,-2 43.3,-7 13.9,10" fill="url(#in0-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="13.9,15 43.3,-2 43.3,-7 13.9,10" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-29.4,-15 13.9,10 -7.8,-13.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-29.4,-15 13.9,10 -7.8,-13.5" fill="url(#in0-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-29.4,-15 13.9,10 -7.8,-13.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-10.4,-11 -3.5,-7 -4.3,-6.5 -11.3,-10.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,-7.5 -4.3,-3.5 -4.3,-6.5 -11.3,-10.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-4.3,-3.5 -3.5,-4 -3.5,-7 -4.3,-6.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">BFSI</span>
 <span style="font-size: 14px; line-height: 1.45">Branches, core banking and payments, with reporting mapped to PCI DSS and CBUAE.</span>
 </a>
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #1B1D20; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true" style="flex: none; filter: drop-shadow(3px 3px 0 #EC6A23)"><path d="M16 3 31 10 16 17 1 10ZM7 15.6V23l9 5 9-5v-7.4L16 20ZM28 11h2v9h-2Z"></path></svg>
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-44.6 -32.3 89.1 89.1" width="96" height="96" aria-hidden="true"><defs><pattern id="in1-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in1-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="0,0 19.1,11 0,22 -19.1,11" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-19.1,23 0,34 0,22 -19.1,11" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-19.1,23 0,34 0,22 -19.1,11" fill="url(#in1-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-19.1,23 0,34 0,22 -19.1,11" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,34 19.1,23 19.1,11 0,22" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,34 19.1,23 19.1,11 0,22" fill="url(#in1-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,34 19.1,23 19.1,11 0,22" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,-16 41.6,8 0,32 -41.6,8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-41.6,11 0,35 0,32 -41.6,8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-41.6,11 0,35 0,32 -41.6,8" fill="url(#in1-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-41.6,11 0,35 0,32 -41.6,8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,35 41.6,11 41.6,8 0,32" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,35 41.6,11 41.6,8 0,32" fill="url(#in1-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,35 41.6,11 41.6,8 0,32" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polyline points="0,8 20.8,20 20.8,34" fill="none" stroke="#EC6A23" stroke-width="2.5"/><polygon points="20.8,32.5 23.4,34 20.8,35.5 18.2,34" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="18.2,39 20.8,40.5 20.8,35.5 18.2,34" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="20.8,40.5 23.4,39 23.4,34 20.8,35.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">Education</span>
 <span style="font-size: 14px; line-height: 1.45">Campus labs, staff devices and student data, managed centrally across every site.</span>
 </a>
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #1B1D20; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true" style="flex: none; filter: drop-shadow(3px 3px 0 #EC6A23)"><path fill-rule="evenodd" d="M6 12h20v12H6ZM10 15h3v6h-3ZM14.5 15h3v6h-3ZM19 15h3v6h-3Z"></path><path d="M2 26h28v4H2ZM11 6h10v4H11ZM15 1h2v5h-2Z"></path><rect x="17" y="1" width="5" height="3" fill="#EC6A23"></rect></svg>
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-30.1 -35 74 74" width="96" height="96" aria-hidden="true"><defs><pattern id="in2-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in2-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="0,-16 38.1,6 13.9,20 -24.2,-2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-24.2,14 13.9,36 13.9,20 -24.2,-2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-24.2,14 13.9,36 13.9,20 -24.2,-2" fill="url(#in2-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-24.2,14 13.9,36 13.9,20 -24.2,-2" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,36 38.1,22 38.1,6 13.9,20" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,36 38.1,22 38.1,6 13.9,20" fill="url(#in2-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="13.9,36 38.1,22 38.1,6 13.9,20" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="6.1,-10.5 19.9,-2.5 7.8,4.5 -6.1,-3.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.1,1.5 7.8,9.5 7.8,4.5 -6.1,-3.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.1,1.5 7.8,9.5 7.8,4.5 -6.1,-3.5" fill="url(#in2-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-6.1,1.5 7.8,9.5 7.8,4.5 -6.1,-3.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7.8,9.5 19.9,2.5 19.9,-2.5 7.8,4.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7.8,9.5 19.9,2.5 19.9,-2.5 7.8,4.5" fill="url(#in2-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="7.8,9.5 19.9,2.5 19.9,-2.5 7.8,4.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><path d="M-6.1 -3A13 13 0 0 1 19.9 -3Z" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4"/><clipPath id="in2-dome"><path d="M-6.1 -3A13 13 0 0 1 19.9 -3Z"/></clipPath><rect x="6.9" y="-16" width="13" height="13" fill="url(#in2-d)" clip-path="url(#in2-dome)"/><path d="M-6.1 -3A13 13 0 0 1 19.9 -3Z" fill="none" stroke="#0B0C0D" stroke-width="1.4"/><line x1="6.9" y1="-16" x2="6.9" y2="-32" stroke="#0B0C0D" stroke-width="1.6"/><rect x="6.9" y="-32" width="11" height="7" fill="#EC6A23"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">Government</span>
 <span style="font-size: 14px; line-height: 1.45">Citizen data kept sovereign: locally supported and aligned to DPDP.</span>
 </a>
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #1B1D20; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true" style="flex: none; filter: drop-shadow(3px 3px 0 #EC6A23)"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9Z"></path><rect x="14.5" y="14.5" width="3" height="3" fill="#EC6A23"></rect></svg>
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-25.5 -12.5 51 51" width="96" height="96" aria-hidden="true"><defs><pattern id="in3-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in3-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="11.3,-6.5 22.5,0 11.3,6.5 0,0" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,13 11.3,19.5 11.3,6.5 0,0" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,13 11.3,19.5 11.3,6.5 0,0" fill="url(#in3-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,13 11.3,19.5 11.3,6.5 0,0" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="11.3,19.5 22.5,13 22.5,0 11.3,6.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="11.3,19.5 22.5,13 22.5,0 11.3,6.5" fill="url(#in3-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="11.3,19.5 22.5,13 22.5,0 11.3,6.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,-6.5 0,0 -11.3,6.5 -22.5,0" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-22.5,13 -11.3,19.5 -11.3,6.5 -22.5,0" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-22.5,13 -11.3,19.5 -11.3,6.5 -22.5,0" fill="url(#in3-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-22.5,13 -11.3,19.5 -11.3,6.5 -22.5,0" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,19.5 0,13 0,0 -11.3,6.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,19.5 0,13 0,0 -11.3,6.5" fill="url(#in3-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-11.3,19.5 0,13 0,0 -11.3,6.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,0 11.3,6.5 0,13 -11.3,6.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,19.5 0,26 0,13 -11.3,6.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,19.5 0,26 0,13 -11.3,6.5" fill="url(#in3-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-11.3,19.5 0,26 0,13 -11.3,6.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,26 11.3,19.5 11.3,6.5 0,13" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,26 11.3,19.5 11.3,6.5 0,13" fill="url(#in3-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,26 11.3,19.5 11.3,6.5 0,13" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="11.3,6.5 22.5,13 11.3,19.5 0,13" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,26 11.3,32.5 11.3,19.5 0,13" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,26 11.3,32.5 11.3,19.5 0,13" fill="url(#in3-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,26 11.3,32.5 11.3,19.5 0,13" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="11.3,32.5 22.5,26 22.5,13 11.3,19.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="11.3,32.5 22.5,26 22.5,13 11.3,19.5" fill="url(#in3-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="11.3,32.5 22.5,26 22.5,13 11.3,19.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,6.5 0,13 -11.3,19.5 -22.5,13" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-22.5,26 -11.3,32.5 -11.3,19.5 -22.5,13" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-22.5,26 -11.3,32.5 -11.3,19.5 -22.5,13" fill="url(#in3-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-22.5,26 -11.3,32.5 -11.3,19.5 -22.5,13" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,32.5 0,26 0,13 -11.3,19.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-11.3,32.5 0,26 0,13 -11.3,19.5" fill="url(#in3-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-11.3,32.5 0,26 0,13 -11.3,19.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">Healthcare</span>
 <span style="font-size: 14px; line-height: 1.45">Clinical endpoints and patient records, with DLP and ADHICS-ready reporting.</span>
 </a>
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #1B1D20; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true" style="flex: none; filter: drop-shadow(3px 3px 0 #EC6A23)"><path fill-rule="evenodd" d="M2 30V15l9 5v-5l9 5V5h7v25ZM6 23h3v3H6ZM13 23h3v3h-3Z"></path></svg>
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-23.8 -24.2 68.4 68.4" width="96" height="96" aria-hidden="true"><defs><pattern id="in4-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in4-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="27.7,-16 33.8,-12.5 27.7,-9 21.7,-12.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="21.7,7.5 27.7,11 27.7,-9 21.7,-12.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="21.7,7.5 27.7,11 27.7,-9 21.7,-12.5" fill="url(#in4-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="21.7,7.5 27.7,11 27.7,-9 21.7,-12.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="27.7,11 33.8,7.5 33.8,-12.5 27.7,-9" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="27.7,11 33.8,7.5 33.8,-12.5 27.7,-9" fill="url(#in4-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="27.7,11 33.8,7.5 33.8,-12.5 27.7,-9" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,-14 41.6,10 20.8,22 -20.8,-2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-20.8,12 20.8,36 20.8,22 -20.8,-2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-20.8,12 20.8,36 20.8,22 -20.8,-2" fill="url(#in4-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-20.8,12 20.8,36 20.8,22 -20.8,-2" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="20.8,36 41.6,24 41.6,10 20.8,22" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="20.8,36 41.6,24 41.6,10 20.8,22" fill="url(#in4-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="20.8,36 41.6,24 41.6,10 20.8,22" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-20.8,-2 -6.9,6 -6.9,-6" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-20.8,-2 -6.9,6 -6.9,-6" fill="url(#in4-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-20.8,-2 -6.9,6 -6.9,-6" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.9,6 6.9,14 6.9,2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.9,6 6.9,14 6.9,2" fill="url(#in4-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-6.9,6 6.9,14 6.9,2" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="6.9,14 20.8,22 20.8,10" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="6.9,14 20.8,22 20.8,10" fill="url(#in4-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="6.9,14 20.8,22 20.8,10" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">Manufacturing</span>
 <span style="font-size: 14px; line-height: 1.45">From office IT to plant-floor OT, without stopping the line.</span>
 </a>
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #1B1D20; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true" style="flex: none; filter: drop-shadow(3px 3px 0 #EC6A23)"><path fill-rule="evenodd" d="M8 8h16v16H8ZM13 13h6v6h-6Z"></path><path d="M11 3h2v4h-2ZM15 3h2v4h-2ZM19 3h2v4h-2ZM11 25h2v4h-2ZM15 25h2v4h-2ZM19 25h2v4h-2ZM3 11h4v2H3ZM3 15h4v2H3ZM3 19h4v2H3ZM25 11h4v2h-4ZM25 15h4v2h-4ZM25 19h4v2h-4Z"></path><rect x="14.5" y="14.5" width="3" height="3" fill="#EC6A23"></rect></svg>
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-36.3 -20.2 72.7 72.7" width="96" height="96" aria-hidden="true"><defs><pattern id="in5-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in5-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="0,-6 32.9,13 0,32 -32.9,13" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-32.9,19 0,38 0,32 -32.9,13" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-32.9,19 0,38 0,32 -32.9,13" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-32.9,19 0,38 0,32 -32.9,13" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,38 32.9,19 32.9,13 0,32" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,38 32.9,19 32.9,13 0,32" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,38 32.9,19 32.9,13 0,32" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-29,18.3 -26.4,19.8 -30.7,22.3 -33.3,20.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-33.3,23.8 -30.7,25.3 -30.7,22.3 -33.3,20.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-33.3,23.8 -30.7,25.3 -30.7,22.3 -33.3,20.8" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-33.3,23.8 -30.7,25.3 -30.7,22.3 -33.3,20.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-30.7,25.3 -26.4,22.8 -26.4,19.8 -30.7,22.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-30.7,25.3 -26.4,22.8 -26.4,19.8 -30.7,22.3" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-30.7,25.3 -26.4,22.8 -26.4,19.8 -30.7,22.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="29,18.3 33.3,20.8 30.7,22.3 26.4,19.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="26.4,22.8 30.7,25.3 30.7,22.3 26.4,19.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="26.4,22.8 30.7,25.3 30.7,22.3 26.4,19.8" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="26.4,22.8 30.7,25.3 30.7,22.3 26.4,19.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="30.7,25.3 33.3,23.8 33.3,20.8 30.7,22.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="30.7,25.3 33.3,23.8 33.3,20.8 30.7,22.3" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="30.7,25.3 33.3,23.8 33.3,20.8 30.7,22.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-21.2,22.8 -18.6,24.3 -22.9,26.8 -25.5,25.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-25.5,28.3 -22.9,29.8 -22.9,26.8 -25.5,25.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-25.5,28.3 -22.9,29.8 -22.9,26.8 -25.5,25.3" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-25.5,28.3 -22.9,29.8 -22.9,26.8 -25.5,25.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-22.9,29.8 -18.6,27.3 -18.6,24.3 -22.9,26.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-22.9,29.8 -18.6,27.3 -18.6,24.3 -22.9,26.8" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-22.9,29.8 -18.6,27.3 -18.6,24.3 -22.9,26.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="21.2,22.8 25.5,25.3 22.9,26.8 18.6,24.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="18.6,27.3 22.9,29.8 22.9,26.8 18.6,24.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="18.6,27.3 22.9,29.8 22.9,26.8 18.6,24.3" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="18.6,27.3 22.9,29.8 22.9,26.8 18.6,24.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="22.9,29.8 25.5,28.3 25.5,25.3 22.9,26.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="22.9,29.8 25.5,28.3 25.5,25.3 22.9,26.8" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="22.9,29.8 25.5,28.3 25.5,25.3 22.9,26.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-13.4,27.3 -10.8,28.8 -15.2,31.3 -17.8,29.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-17.8,32.8 -15.2,34.3 -15.2,31.3 -17.8,29.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-17.8,32.8 -15.2,34.3 -15.2,31.3 -17.8,29.8" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-17.8,32.8 -15.2,34.3 -15.2,31.3 -17.8,29.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-15.2,34.3 -10.8,31.8 -10.8,28.8 -15.2,31.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-15.2,34.3 -10.8,31.8 -10.8,28.8 -15.2,31.3" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-15.2,34.3 -10.8,31.8 -10.8,28.8 -15.2,31.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.4,27.3 17.8,29.8 15.2,31.3 10.8,28.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="10.8,31.8 15.2,34.3 15.2,31.3 10.8,28.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="10.8,31.8 15.2,34.3 15.2,31.3 10.8,28.8" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="10.8,31.8 15.2,34.3 15.2,31.3 10.8,28.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="15.2,34.3 17.8,32.8 17.8,29.8 15.2,31.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="15.2,34.3 17.8,32.8 17.8,29.8 15.2,31.3" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="15.2,34.3 17.8,32.8 17.8,29.8 15.2,31.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.5,31.3 -3.9,32.8 -8.2,35.3 -10.8,33.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-10.8,36.8 -8.2,38.3 -8.2,35.3 -10.8,33.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-10.8,36.8 -8.2,38.3 -8.2,35.3 -10.8,33.8" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-10.8,36.8 -8.2,38.3 -8.2,35.3 -10.8,33.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-8.2,38.3 -3.9,35.8 -3.9,32.8 -8.2,35.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-8.2,38.3 -3.9,35.8 -3.9,32.8 -8.2,35.3" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-8.2,38.3 -3.9,35.8 -3.9,32.8 -8.2,35.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="6.5,31.3 10.8,33.8 8.2,35.3 3.9,32.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="3.9,35.8 8.2,38.3 8.2,35.3 3.9,32.8" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="3.9,35.8 8.2,38.3 8.2,35.3 3.9,32.8" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="3.9,35.8 8.2,38.3 8.2,35.3 3.9,32.8" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="8.2,38.3 10.8,36.8 10.8,33.8 8.2,35.3" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="8.2,38.3 10.8,36.8 10.8,33.8 8.2,35.3" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="8.2,38.3 10.8,36.8 10.8,33.8 8.2,35.3" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,3 12.1,10 0,17 -12.1,10" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-12.1,13 0,20 0,17 -12.1,10" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-12.1,13 0,20 0,17 -12.1,10" fill="url(#in5-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-12.1,13 0,20 0,17 -12.1,10" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,20 12.1,13 12.1,10 0,17" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,20 12.1,13 12.1,10 0,17" fill="url(#in5-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,20 12.1,13 12.1,10 0,17" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">IT/ITES</span>
 <span style="font-size: 14px; line-height: 1.45">Identity, data loss and patch controls for hybrid teams working to strict SLAs.</span>
 </a>
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #1B1D20; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true" style="flex: none; filter: drop-shadow(3px 3px 0 #EC6A23)"><path fill-rule="evenodd" d="M5 10h5V3h12v7h5l2 20H3ZM13 10h6V6h-6Z"></path></svg>
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #F4F3F0; color: #0B0C0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-26.3 -41.5 66.5 66.5" width="96" height="96" aria-hidden="true"><defs><pattern id="in6-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in6-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="0,-32 26,-17 13.9,-10 -12.1,-25" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-12.1,7 13.9,22 13.9,-10 -12.1,-25" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-12.1,7 13.9,22 13.9,-10 -12.1,-25" fill="url(#in6-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-12.1,7 13.9,22 13.9,-10 -12.1,-25" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,22 26,15 26,-17 13.9,-10" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13.9,22 26,15 26,-17 13.9,-10" fill="url(#in6-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="13.9,22 26,15 26,-17 13.9,-10" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-12.1,-2 13.9,13 13.9,8 -12.1,-7" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><path d="M0.9 -24.5C0.9 -42.5 13 -35.5 13 -17.5" fill="none" stroke="#0B0C0D" stroke-width="2.4"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">Retail</span>
 <span style="font-size: 14px; line-height: 1.45">Stores, POS terminals and warehouses, protected the same way from one console.</span>
 </a>
 
-<a class="m-card" href="#contact" style="display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 16px 18px 22px; background: #EC6A23; color: #0B0908; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<a class="m-card" href="#contact" style="display: flex; flex-direction: column; gap: 8px; min-height: 150px; box-sizing: border-box; padding: 18px 18px 24px; background: #0B0C0D; color: #F4F3F0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 20px) 100%, 0 100%)">
+<span style="display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px"><svg viewBox="-14.4 -31 60 60" width="96" height="96" aria-hidden="true"><defs><pattern id="in7-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="in7-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="-1.7,7 6.1,11.5 -4.3,14.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-1.7,7 6.1,11.5 -4.3,14.5" fill="url(#in7-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-1.7,7 6.1,11.5 -4.3,14.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,-28 38.1,-6 31.2,-2 -6.9,-24" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.9,4 31.2,26 31.2,-2 -6.9,-24" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-6.9,4 31.2,26 31.2,-2 -6.9,-24" fill="url(#in7-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-6.9,4 31.2,26 31.2,-2 -6.9,-24" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="31.2,26 38.1,22 38.1,-6 31.2,-2" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="31.2,26 38.1,22 38.1,-6 31.2,-2" fill="url(#in7-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="31.2,26 38.1,22 38.1,-6 31.2,-2" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="1.7,-2 6.1,0.5 6.1,-5.5 1.7,-8" fill="#0B0C0D" stroke="#0B0C0D" stroke-width="0.5" stroke-linejoin="round"/><polygon points="10.4,3 14.7,5.5 14.7,-0.5 10.4,-3" fill="#0B0C0D" stroke="#0B0C0D" stroke-width="0.5" stroke-linejoin="round"/><polygon points="19.1,8 23.4,10.5 23.4,4.5 19.1,2" fill="#EC6A23" stroke="#EC6A23" stroke-width="0.5" stroke-linejoin="round"/></svg></span>
 <span class="m-d" style="font-weight: 800; font-size: 28px; line-height: 1">Not on the list?</span>
-<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700">Talk to us<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0B0908" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></span>
+<span style="margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700">Talk to us<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#F4F3F0" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></span>
 </a>
 
 </div>
 </div>
 </section>
 
-<div aria-hidden="true" style="background: #1B1D20">
-<div style="height: 14px; background-image: radial-gradient(circle, #2B2E32 6.6px, transparent 7.1px); background-size: 14px 14px"></div>
-<div style="height: 14px; background-image: radial-gradient(circle, #2B2E32 5.2px, transparent 5.7px); background-size: 14px 14px"></div>
-<div style="height: 14px; background-image: radial-gradient(circle, #2B2E32 3.9px, transparent 4.4px); background-size: 14px 14px"></div>
-<div style="height: 14px; background-image: radial-gradient(circle, #2B2E32 2.6px, transparent 3.1px); background-size: 14px 14px"></div>
-<div style="height: 14px; background-image: radial-gradient(circle, #2B2E32 1.3px, transparent 1.8px); background-size: 14px 14px"></div>
-</div>
+<div class="a-art a-halftone" aria-hidden="true"><pre>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . </pre></div>
 
 <section id="accountability">
 <div class="m-wrap" style="padding-top: 56px; padding-bottom: 64px">
@@ -740,40 +641,37 @@ The seventh is live
 <span style="display: block">You don’t buy security.</span>
 <span class="m-out" style="display: block; color: #1B1D20">You trust someone with it.</span>
 </h2>
-<div style="margin-top: 28px; padding-top: 24px; border-top: 4px solid #F4F3F0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px">
-<div style="flex: 0 1 360px">
-<svg viewBox="-20 0 360 220" role="img" aria-label="Two blocks, yours and K7’s, slide together and lock around a single orange bond" style="display: block; width: 100%; height: auto">
-<g class="m-tl"><path d="M20 40h180v60h-80v80H20Z" fill="#F4F3F0"></path><text x="70" y="160" text-anchor="middle" class="m-sd" font-size="36" fill="#0B0C0D">YOU</text></g>
-<g class="m-tr"><path d="M300 180H120v-60h80V40h67l33 72Z" fill="#0B0C0D"></path><text x="250" y="160" text-anchor="middle" class="m-sd" font-size="36" fill="#F4F3F0">K7</text></g>
-<rect class="m-bond" x="120" y="100" width="80" height="20" fill="#EC6A23"></rect>
-</svg>
-<div class="m-mono" style="margin-top: 6px; text-align: center">Locked in · one bond</div>
-</div>
-<div style="flex: 1 1 300px">
-<p class="m-d" style="margin: 0; font-weight: 800; font-size: clamp(32px, 3.1vw, 44px); line-height: 0.98">One accountable partner. There when it matters most.</p>
-</div>
-<div style="flex: 1 1 340px">
-<p style="margin: 0">Your data, operations, reputation and business continuity sit behind whoever you choose. We build cybersecurity around one responsibility: protecting our customers and being there when security matters most.</p>
-<a class="m-btn" href="#contact" style="margin-top: 24px; display: inline-flex; align-items: center; height: 52px; padding: 0 24px; box-sizing: border-box; border: 2px solid #F4F3F0; font-weight: 700; font-size: 16px; letter-spacing: 0.05em; text-transform: uppercase">Why K7</a>
+<div class="m-acc">
+<div class="m-acc-side m-you"><div class="m-d m-acc-who">You</div><p>Your data, operations, reputation and business continuity sit behind whoever you choose.</p></div>
+<div class="m-acc-stage"><div class="a-art a-chain" data-ascii="bond" role="img" aria-label="Two cubes, yours and K7’s, slide together and lock into one block"><pre></pre></div><div class="m-mono m-acc-cap">Locked in · one bond</div></div>
+<div class="m-acc-side m-k7"><div class="m-d m-acc-who">K7</div><p>We build cybersecurity around one responsibility: protecting our customers and being there when security matters most.</p></div>
+<div class="m-acc-foot"><p class="m-d">One accountable partner. There when it matters most.</p>
+<a class="m-btn c-sig" href="#contact">Talk to a specialist<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 </div>
 </div>
 </section>
 
-<div aria-hidden="true" style="position: relative; height: 56px; background: #0B0C0D; overflow: hidden">
-<div class="m-flag" style="position: absolute; left: 0; top: 16px; width: 100%; height: 6px; color: #EC6A23"></div>
-<div class="m-stream" style="position: absolute; left: 0; top: 30px; width: 100%; height: 6px; color: rgba(244,243,240,0.55)"></div>
-</div>
+<div class="a-art a-wire" data-ascii="wire" aria-hidden="true"><pre></pre></div>
 
-<section id="labs" style="background: #0B0C0D">
-<div class="m-wrap" style="padding-top: 40px; padding-bottom: 64px">
+<section id="labs" style="position: relative; overflow: hidden; background: #0B0C0D">
+<div class="a-art a-dotglobe" data-ascii="dotglobe" aria-hidden="true"><pre></pre></div>
+<div class="m-wrap" style="position: relative; padding-top: 40px; padding-bottom: 64px">
+<div class="m-labs-top">
+<div class="m-labs-head">
 <div class="m-mono">07 · K7 Labs</div>
 <h2 class="m-d" style="margin: 20px 0 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.86">Hundreds of thousands of samples. <span class="m-out" style="color: #0B0C0D">Every day.</span></h2>
-<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 20px 72px; align-items: start">
+</div>
+<figure class="m-labs-plate">
+<div role="img" aria-label="A tray of samples as cubes, twelve by eight: most cleared, a few caught in orange, one lifted out on the bench"><svg viewBox="-124 -32.5 300 200" width="100%" style="display:block;height:auto" aria-hidden="true"><defs><pattern id="lp-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#0B0C0D"/></pattern><pattern id="lp-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#0B0C0D"/></pattern></defs><polygon points="0,-15 155.9,75 52,135 -103.9,45" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="-103.9,60 52,150 52,135 -103.9,45" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="52,150 155.9,90 155.9,75 52,135" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="52,150 155.9,90 155.9,75 52,135" fill="url(#lp-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="52,150 155.9,90 155.9,75 52,135" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><line x1="13" y1="-7.5" x2="-90.9" y2="52.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-90.9" y1="52.5" x2="-90.9" y2="67.5" stroke="#0B0C0D" stroke-width="1"/><line x1="26" y1="0" x2="-77.9" y2="60" stroke="#0B0C0D" stroke-width="1"/><line x1="-77.9" y1="60" x2="-77.9" y2="75" stroke="#0B0C0D" stroke-width="1"/><line x1="39" y1="7.5" x2="-64.9" y2="67.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-64.9" y1="67.5" x2="-64.9" y2="82.5" stroke="#0B0C0D" stroke-width="1"/><line x1="52" y1="15" x2="-52" y2="75" stroke="#0B0C0D" stroke-width="1"/><line x1="-52" y1="75" x2="-52" y2="90" stroke="#0B0C0D" stroke-width="1"/><line x1="65" y1="22.5" x2="-39" y2="82.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-39" y1="82.5" x2="-39" y2="97.5" stroke="#0B0C0D" stroke-width="1"/><line x1="77.9" y1="30" x2="-26" y2="90" stroke="#0B0C0D" stroke-width="1"/><line x1="-26" y1="90" x2="-26" y2="105" stroke="#0B0C0D" stroke-width="1"/><line x1="90.9" y1="37.5" x2="-13" y2="97.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-13" y1="97.5" x2="-13" y2="112.5" stroke="#0B0C0D" stroke-width="1"/><line x1="103.9" y1="45" x2="0" y2="105" stroke="#0B0C0D" stroke-width="1"/><line x1="0" y1="105" x2="0" y2="120" stroke="#0B0C0D" stroke-width="1"/><line x1="116.9" y1="52.5" x2="13" y2="112.5" stroke="#0B0C0D" stroke-width="1"/><line x1="13" y1="112.5" x2="13" y2="127.5" stroke="#0B0C0D" stroke-width="1"/><line x1="129.9" y1="60" x2="26" y2="120" stroke="#0B0C0D" stroke-width="1"/><line x1="26" y1="120" x2="26" y2="135" stroke="#0B0C0D" stroke-width="1"/><line x1="142.9" y1="67.5" x2="39" y2="127.5" stroke="#0B0C0D" stroke-width="1"/><line x1="39" y1="127.5" x2="39" y2="142.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-13" y1="-7.5" x2="142.9" y2="82.5" stroke="#0B0C0D" stroke-width="1"/><line x1="142.9" y1="82.5" x2="142.9" y2="97.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-26" y1="0" x2="129.9" y2="90" stroke="#0B0C0D" stroke-width="1"/><line x1="129.9" y1="90" x2="129.9" y2="105" stroke="#0B0C0D" stroke-width="1"/><line x1="-39" y1="7.5" x2="116.9" y2="97.5" stroke="#0B0C0D" stroke-width="1"/><line x1="116.9" y1="97.5" x2="116.9" y2="112.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-52" y1="15" x2="103.9" y2="105" stroke="#0B0C0D" stroke-width="1"/><line x1="103.9" y1="105" x2="103.9" y2="120" stroke="#0B0C0D" stroke-width="1"/><line x1="-64.9" y1="22.5" x2="90.9" y2="112.5" stroke="#0B0C0D" stroke-width="1"/><line x1="90.9" y1="112.5" x2="90.9" y2="127.5" stroke="#0B0C0D" stroke-width="1"/><line x1="-77.9" y1="30" x2="77.9" y2="120" stroke="#0B0C0D" stroke-width="1"/><line x1="77.9" y1="120" x2="77.9" y2="135" stroke="#0B0C0D" stroke-width="1"/><line x1="-90.9" y1="37.5" x2="65" y2="127.5" stroke="#0B0C0D" stroke-width="1"/><line x1="65" y1="127.5" x2="65" y2="142.5" stroke="#0B0C0D" stroke-width="1"/><polygon points="103.9,45 116.9,52.5 103.9,60 90.9,52.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="13,7.5 26,15 13,22.5 0,15" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="103.9,75 116.9,82.5 103.9,90 90.9,82.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="13,52.5 26,60 13,67.5 0,60" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="-52,30 -39,37.5 -52,45 -64.9,37.5" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="39,97.5 52,105 39,112.5 26,105" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="-13,82.5 0,90 -13,97.5 -26,90" fill="#EC6A23" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="13,37.5 26,45 13,52.5 0,45" fill="#0B0C0D" stroke="#0B0C0D" stroke-width="1" stroke-linejoin="round"/><polygon points="13,4.5 26,12 13,19.5 0,12" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,27 13,34.5 13,19.5 0,12" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,27 13,34.5 13,19.5 0,12" fill="url(#lp-l)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0,27 13,34.5 13,19.5 0,12" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13,34.5 26,27 26,12 13,19.5" fill="#F4F3F0" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><polygon points="13,34.5 26,27 26,12 13,19.5" fill="url(#lp-d)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="13,34.5 26,27 26,12 13,19.5" fill="none" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/><text transform="matrix(0.866 0.5 0 1 -99.6 58.5)" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#0B0C0D">K7 LABS</text><text transform="matrix(0.866 0.5 0 1 6.9 120)" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="8" font-weight="500" fill="#0B0C0D">PLATE 07</text></svg></div>
+<figcaption class="m-mono">A plate of samples · orange: caught</figcaption>
+</figure>
+<div class="m-labs-body">
 <p style="margin: 0; max-width: 30em; font-size: 18px; line-height: 1.5">K7 Labs is one of the world’s leading antimalware research and threat intelligence centres. Every sample it takes apart is one your team never has to meet.</p>
 <div style="padding: 18px 44px 18px 20px; background: #2B2E32; display: flex; gap: 18px; align-items: center; clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 100%, 0 100%)">
 <svg viewBox="0 0 32 32" width="56" height="56" fill="#F4F3F0" role="img" aria-label="Award" style="flex: none; filter: drop-shadow(3px 3px 0 #0B0C0D)"><path d="M12 2h8l6 6v8l-6 6h-8l-6-6V8Z"></path><path d="M9 21l5 2.5-2 7.5-2.5-3L6 30Z"></path><path d="M23 21l-5 2.5 2 7.5 2.5-3L26 30Z"></path><path d="M17 7h3l-4.6 10h-3Z" fill="#EC6A23"></path></svg>
 <span style="display: block"><span class="m-mono" style="display: block; margin-bottom: 4px">Award</span><strong style="display: block; font-size: 18px; line-height: 1.3">Real Time Threat List Contributor of the Year</strong><span style="display: block; font-size: 15px">Anti-Malware Testing Standards Organization</span></span>
+</div>
 </div>
 </div>
 <div style="margin-top: 36px; padding-top: 24px; border-top: 4px solid #F4F3F0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 56px">
@@ -793,12 +691,13 @@ The seventh is live
 <div class="m-mono" style="margin-top: 8px; max-width: 240px">Geographically distributed threat intelligence</div>
 </div>
 </div>
+<div class="c-row"><a class="m-btn c-sig" href="#labs">Visit K7 Labs<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></a><span class="c-golist"><a class="m-mono c-go" href="#labs">Lab blog</a><a class="m-mono c-go" href="#labs">Threat reports</a><a class="m-mono c-go" href="#labs">Top threats</a><a class="m-mono c-go" href="#labs">Vulnerabilities</a></span></div>
 </div>
 </section>
 
-<div aria-hidden="true" style="height: 48px; background-color: #1B1D20; background-image: repeating-linear-gradient(65.4deg, #0B0C0D 0 16px, transparent 16px 40px)"></div>
+<div class="t-hatch-back" aria-hidden="true" style="height: 48px; background-color: #1B1D20"></div>
 
-<section id="customers">
+<section id="customers" class="m-light">
 <div class="m-wrap" style="padding-top: 56px; padding-bottom: 64px">
 <div class="m-car m-c0" id="m-car" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 28px 56px; align-items: stretch">
 <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
@@ -806,22 +705,13 @@ The seventh is live
 <div class="m-mono">08 · Customers</div>
 <h2 class="m-d" style="margin: 16px 0 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.86">
 <span style="display: block">Don’t take our word.</span>
-<span class="m-out" style="display: block; color: #1B1D20">Tune in to theirs.</span>
+<span class="m-out" style="display: block; color: #F4F3F0">Tune in to theirs.</span>
 </h2>
 </div>
 <div>
 <div aria-hidden="true" style="position: relative">
-<svg width="100%" height="72" style="display: block">
-<defs>
-<pattern id="m-rf1" width="48" height="72" patternUnits="userSpaceOnUse"><path d="M0 36q12 -56 24 0t24 0" fill="none" stroke="#F4F3F0" stroke-width="2"></path></pattern>
-<pattern id="m-rf2" width="96" height="72" patternUnits="userSpaceOnUse"><path d="M0 36q24 -66 48 0t48 0" fill="none" stroke="#F4F3F0" stroke-opacity="0.35" stroke-width="1.5"></path></pattern>
-<pattern id="m-rf3" width="32" height="72" patternUnits="userSpaceOnUse"><path d="M0 36q8 -28 16 0t16 0" fill="none" stroke="#EC6A23" stroke-width="2.5"></path></pattern>
-</defs>
-<rect class="m-rfb" x="-200" y="0" width="4400" height="72" fill="url(#m-rf2)"></rect>
-<rect class="m-rfa" x="-200" y="0" width="4400" height="72" fill="url(#m-rf1)"></rect>
-<rect class="m-rfc" x="-200" y="0" width="4400" height="72" fill="url(#m-rf3)"></rect>
-</svg>
-<div style="height: 26px; border-top: 2px solid #F4F3F0; background-image: repeating-linear-gradient(90deg, rgba(244,243,240,0.6) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, rgba(244,243,240,0.6) 0 1px, transparent 1px 60px); background-size: 100% 9px, 100% 20px; background-repeat: no-repeat"></div>
+<div class="a-art a-tuner" data-ascii="tuner"><pre></pre></div>
+<div style="height: 26px; border-top: 2px solid #0B0C0D; background-image: repeating-linear-gradient(90deg, rgba(11,12,13,0.6) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, rgba(11,12,13,0.6) 0 1px, transparent 1px 60px); background-size: 100% 9px, 100% 20px; background-repeat: no-repeat"></div>
 <div class="m-needle" style="position: absolute; top: 0; width: 3px; height: 100%; margin-left: -1px; background: #EC6A23"></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
@@ -831,7 +721,7 @@ The seventh is live
 </div>
 </div>
 </div>
-<div style="box-sizing: border-box; padding: 22px 24px 52px; background: #2B2E32; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), calc(100% - 33px) 100%, 0 100%)">
+<div style="box-sizing: border-box; padding: 22px 24px 52px; background: #0B0C0D; color: #F4F3F0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), calc(100% - 33px) 100%, 0 100%)">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
 <span class="m-mono" style="display: inline-flex; align-items: center; gap: 10px"><span class="m-blink" aria-hidden="true" style="width: 8px; height: 8px; flex: none; background: #EC6A23"></span>Now receiving</span>
 <span style="display: flex; gap: 8px">
@@ -856,15 +746,16 @@ The seventh is live
 </div>
 </div>
 <p class="m-mono" style="margin: 16px 0 0">Sample copy for layout · replace with approved quotes</p>
+<div class="c-row"><a class="m-btn c-sig" href="#contact">Request demo<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></a><a class="m-btn c-line" href="#contact">Find a partner</a></div>
 </div>
 </section>
 
-<div aria-hidden="true" style="position: relative; height: 72px; background: #1B1D20">
+<div class="t-dots" aria-hidden="true" style="position: relative; height: 72px; background-color: #F4F3F0">
 <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #EC6A23; clip-path: polygon(0 0, calc(34% + 33px) 0, 34% 100%, 0 100%)"></div>
-<div style="position: absolute; top: 0; left: calc(34% + 10px); width: 47px; height: 100%; background: #F4F3F0; clip-path: polygon(33px 0, 47px 0, 14px 100%, 0 100%)"></div>
+<div style="position: absolute; top: 0; left: calc(34% + 10px); width: 47px; height: 100%; background: #0B0C0D; clip-path: polygon(33px 0, 47px 0, 14px 100%, 0 100%)"></div>
 </div>
 
-<section id="contact" style="background: #EC6A23; background-image: repeating-linear-gradient(114.6deg, rgba(11,9,8,0.12) 0 2px, transparent 2px 20px); color: #0B0908">
+<section id="contact" class="t-contact" style="background-color: #EC6A23; color: #0B0908">
 <div class="m-wrap" style="padding-top: 56px; padding-bottom: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px 72px; align-items: start">
 <div>
 <div class="m-mono">09 · Contact</div>
@@ -890,20 +781,22 @@ The seventh is live
 </div>
 </section>
 
-<div aria-hidden="true" style="height: 24px; background-color: #EC6A23; background-image: repeating-linear-gradient(114.6deg, #0B0C0D 0 16px, transparent 16px 40px)"></div>
+<div class="t-hatch-end" aria-hidden="true" style="height: 24px; background-color: #EC6A23"></div>
 
-<footer style="position: relative; flex: 1 0 auto; display: flex; flex-direction: column; overflow: hidden; background-color: #0B0C0D; background-image: radial-gradient(circle, rgba(244,243,240,0.12) 1.2px, transparent 1.8px); background-size: 22px 22px">
+<footer class="t-foot" style="position: relative; flex: 1 0 auto; display: flex; flex-direction: column; overflow: hidden; background-color: #0B0C0D; ">
 <div class="m-wrap" style="position: relative; box-sizing: border-box; width: 100%; padding-top: 64px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-bottom: 32px">
 <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUyIDUyIDUzMiAxMzQiPgogIAogIDxnPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTI4MS42NCw3MS4wNGMtMy4yOS0yLjM3LTcuMTktMy41Mi0xMS42My0zLjUyLTkuNzEsMC0xNi42Nyw2Ljg4LTE2LjY3LDE2LjQ0LDAsMTAuODYsNy4xOSwxNy45NywxOC4yLDE3Ljk3LDMuNTksMCw2LjU4LS42MSwxMS4wOS0yLjM3bDEuNzYsOC4xMWMtMy4yMSwxLjQ1LTQuNTEsMS45MS02LjgxLDIuNDUtMi40NS41NC01LjEyLjg0LTguMTEuODQtNy44OCwwLTEzLjU0LTEuOTktMTguMjgtNi4yNy01LjM1LTQuODItOC40OS0xMi4zMS04LjQ5LTIwLjE5LDAtNy4zNCwyLjc1LTE0LDcuNzItMTguODksNS4wNS00Ljk3LDEwLjcxLTcuMDQsMTkuMDQtNy4wNCw2LjQyLDAsMTEuNDcsMS41MywxNS44Myw0LjgybC0zLjY3LDcuNjVaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMzEyLjIzLDg4LjMydjIxLjY1aC05LjY0di0yMS42NWwtMTUuMzctMjguODNoMTAuNTVsMTAuMSwxOS43MywxMC42My0xOS43M2gxMC41NWwtMTYuODMsMjguODNaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMzU2LjEyLDEwOS45NmgtMjAuNTd2LTUwLjQ4aDE4LjI4YzYuNTgsMCw5Ljg3Ljg0LDEyLjYyLDMuMzcsMi40NSwyLjE0LDMuOTgsNS43NCwzLjk4LDkuMDIsMCwyLjgzLTEuMDcsNS44MS0yLjkxLDcuOTUtMi4yMiwyLjUyLTQuMjgsMy40NC04LjI2LDMuNjcsNy42NS4xNSwxMi40Nyw1LjEzLDEyLjQ3LDEzLDAsOC43Mi01LjUxLDEzLjQ2LTE1LjYsMTMuNDZaTTM1MS45Miw2Ny4xM2gtNi4yN3YxM2g1Ljc0YzUuNDMsMCw4LjM0LTIuMjksOC4zNC02LjU4LDAtNC4wNS0yLjkxLTYuNDItNy44LTYuNDJaTTM1MS45Miw4OC4zMmgtNi4yN3YxMy45Mmg2LjI3YzIuOTgsMCw0LjM2LS4yMyw1LjgxLS45MiwyLjE0LTEuMDcsMy40NC0zLjI5LDMuNDQtNS44OSwwLTQuNTktMy4yOS03LjExLTkuMjUtNy4xMVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0zODEuMjEsMTA5Ljk2di01MC40OGgzMC43NXY4LjE5aC0yMS4xMXYxMi40N2gxNy4yOXY4LjE4aC0xNy4yOXYxMy40NmgyMi4xdjguMThoLTMxLjc0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTQ0OC40MywxMDkuOTZsLTExLjU1LTIwLjE5aC00LjgydjIwLjE5aC05LjY0di01MC40OGgxNi44M2M3LjM0LDAsMTAuNzEuOTIsMTMuNjksMy43NSwyLjc1LDIuNTIsNC4xMyw2LjE5LDQuMTMsMTAuOTQsMCwzLjktLjkyLDcuMDQtMi43NSw5LjQ4LTEuOTEsMi40NS0zLjY3LDMuNTItNy44OCw0LjY2bDEyLjU0LDIxLjY1aC0xMC41NVpNNDM4LjMzLDY3LjY3aC02LjI3djEzLjkyaDYuMjdjNi4xMiwwLDguOC0yLjE0LDguOC03LjE5cy0yLjUyLTYuNzMtOC44LTYuNzNaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMjc1LjYsMTM1Ljg2Yy01LjM1LTIuMzctOS43MS0zLjYtMTMuMDgtMy42LTQuNTEsMC03LjQyLDEuODQtNy40Miw0LjY3LDAsMi4xNCwxLjIyLDMuNDQsNC44Miw1LjM1LDcuNzIsNC4xMywxMi43Nyw3LjM0LDE1LjE0LDkuNzEsMi4xNCwyLjE0LDMuNDQsNS41MSwzLjQ0LDkuMDIsMCw5LjAzLTYuNTgsMTQuMy0xNy43NCwxNC4zLTEuNTMsMC0zLjA2LS4wOC00LjUxLS4zMS0zLjU5LS40Ni01LjI4LTEuMDctMTAuNTUtMy41Mi0uNjktLjMxLTEuODQtLjg0LTMuMjktMS41M2w0LjA1LTguODdjMy42NywxLjk5LDUuMiwyLjc1LDcuMTksMy41MiwyLjUyLjkyLDUuMjgsMS40NSw3LjI3LDEuNDUsNC40NCwwLDcuMzQtMS45OSw3LjM0LTUuMDUsMC0yLjE0LTEuMTUtMy41OS00LjQ0LTUuNDNsLTcuOC00LjQ0Yy04Ljk1LTUuMTMtMTEuNy04LjQ5LTExLjctMTQsMC0yLjUyLjc2LTUuMTIsMS45OS03LjA0Ljg0LTEuMywyLjE0LTIuNiwzLjc1LTMuNzUsMy42Ny0yLjUyLDYuODEtMy4zNiwxMi43LTMuMzYsMy4zNiwwLDYuMzUuMzgsOS40OCwxLjMsMi40NS43NywzLjgyLDEuMyw3LjE5LDIuOTFsLTMuODIsOC42NFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0yODguNTIsMTc0LjMzdi01MC40OGgzMC43NXY4LjE5aC0yMS4xMXYxMi40N2gxNy4yOXY4LjE4aC0xNy4yOXYxMy40NmgyMi4xdjguMThoLTMxLjc0WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTM2My43LDEzNS40Yy0zLjI5LTIuMzctNy4xOS0zLjUyLTExLjYzLTMuNTItOS43MSwwLTE2LjY3LDYuODgtMTYuNjcsMTYuNDQsMCwxMC44Niw3LjE5LDE3Ljk3LDE4LjIsMTcuOTcsMy41OSwwLDYuNTgtLjYxLDExLjA5LTIuMzdsMS43Niw4LjExYy0zLjIxLDEuNDUtNC41MSwxLjkxLTYuODEsMi40NS0yLjQ1LjU0LTUuMTIuODQtOC4xMS44NC03Ljg4LDAtMTMuNTQtMS45OS0xOC4yOC02LjI3LTUuMzUtNC44Mi04LjQ5LTEyLjMxLTguNDktMjAuMTksMC03LjM0LDIuNzUtMTQsNy43Mi0xOC44OSw1LjA1LTQuOTcsMTAuNzEtNy4wNCwxOS4wNC03LjA0LDYuNDIsMCwxMS40NywxLjUzLDE1LjgzLDQuODJsLTMuNjcsNy42NVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik00MTAuMTIsMTcxLjY2Yy0zLjY3LDIuNTItNy45NSwzLjY3LTE0LjIzLDMuNjdzLTEwLjQ4LTEuMDctMTQuMy0zLjY3Yy01LjItMy42LTYuODgtNy44LTYuODgtMTcuMDZ2LTMwLjc1aDkuNTZ2MzEuMjhjMCw3LjUsMy45LDExLjI1LDExLjkzLDExLjI1LDcuMzQsMCwxMS4yNC0zLjk4LDExLjI0LTExLjI1di0zMS4yOGg5LjY0djMwLjc1YzAsOS4yNS0xLjY4LDEzLjM4LTYuOTYsMTcuMDZaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNDU1LjU0LDE3NC4zM2wtMTEuNTUtMjAuMTloLTQuODJ2MjAuMTloLTkuNjR2LTUwLjQ4aDE2LjgzYzcuMzQsMCwxMC43MS45MiwxMy42OSwzLjc1LDIuNzUsMi41Miw0LjEzLDYuMTksNC4xMywxMC45NCwwLDMuOS0uOTIsNy4wNC0yLjc1LDkuNDgtMS45MSwyLjQ1LTMuNjcsMy41Mi03Ljg4LDQuNjZsMTIuNTQsMjEuNjVoLTEwLjU1Wk00NDUuNDUsMTMyLjA0aC02LjI3djEzLjkyaDYuMjdjNi4xMiwwLDguOC0yLjE0LDguOC03LjE5cy0yLjUyLTYuNzMtOC44LTYuNzNaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNDczLjk3LDE3NC4zM3YtNTAuNDhoOS42NHY1MC40OGgtOS42NFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik01MTUuNjUsMTMyLjA0djQyLjI5aC05LjY0di00Mi4yOWgtMTUuMTR2LTguMTloMzkuOTJ2OC4xOWgtMTUuMTRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNTU2LjY0LDE1Mi42OXYyMS42NWgtOS42NHYtMjEuNjVsLTE1LjM3LTI4LjgzaDEwLjU1bDEwLjEsMTkuNzMsMTAuNjMtMTkuNzNoMTAuNTVsLTE2LjgzLDI4LjgzWiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxwb2x5Z29uIGZpbGw9IiNFQzZBMjMiIHBvaW50cz0iMTQ5Ljc2IDg1LjI1IDE2Ny45NiA1Ny45NCAyMzQuNjcgNTcuOTUgMTc4LjYgMTgwLjM4IDE1OS4wMiAxNTEuOTcgMTg5LjMzIDg1LjA0IDE0OS43NiA4NS4yNSI+PC9wb2x5Z29uPgogICAgPHBvbHlnb24gZmlsbD0iI0ZGRkZGRiIgcG9pbnRzPSIxNjcuODYgMTc1LjY4IDEyNC43MiAxMTMuMDMgMTYxLjI3IDU3Ljk3IDEyNS4yOSA1Ny45NyA5MS44NiAxMDcuMDMgOTEuODYgNTcuOTIgNTcuNTEgNTcuOTIgNTcuNTEgMTc1LjY4IDkxLjg2IDE3NS42OCA5MS44NiAxMTkuMiAxMjkuNTYgMTc1LjY4IDE2Ny44NiAxNzUuNjgiPjwvcG9seWdvbj4KICA8L2c+Cjwvc3ZnPg==" alt="K7 CyberSecurity" style="height: 44px; width: auto; display: block">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
 <span class="m-mono">Beyond the obvious · Answerable to you</span>
-<a class="m-btn" href="#contact" style="display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 44px 0 22px; background: #EC6A23; color: #0B0908; font-weight: 700; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%)">Request Demo<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0B0908" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="m-btn" href="#contact" style="display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 44px 0 22px; background: #EC6A23; color: #0B0908; font-weight: 700; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%)">Chat with us<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0B0908" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 </div>
-<nav aria-label="Platform" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; border-top: 4px solid #F4F3F0">
-<span class="m-d" style="flex: 0 0 200px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Platform</span>
-<span style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<div class="t-foot-grid">
+<div>
+<nav aria-label="Platform" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; border-top: 4px solid #F4F3F0" class="t-foot-row is-first">
+<span class="m-d" style="flex: 0 0 224px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Platform<span class="m-mono t-foot-n" aria-hidden="true">[05]</span></span>
+<span class="t-foot-links" style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
 <a href="#platform" style="display: inline-flex; align-items: center; min-height: 40px">K7 Seventh Sense MDR</a>
 <a href="#platform" style="display: inline-flex; align-items: center; min-height: 40px">K7 Seventh Sense XDR</a>
 <a href="#platform" style="display: inline-flex; align-items: center; min-height: 40px">K7 Seventh Sense EDR</a>
@@ -911,25 +804,25 @@ The seventh is live
 <a href="#modules" style="display: inline-flex; align-items: center; min-height: 40px">All add-ons</a>
 </span>
 </nav>
-<nav aria-label="Solutions" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; border-top: 1px solid rgba(244,243,240,0.3)">
-<span class="m-d" style="flex: 0 0 200px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Solutions</span>
-<span style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<nav aria-label="Solutions" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; " class="t-foot-row">
+<span class="m-d" style="flex: 0 0 224px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Solutions<span class="m-mono t-foot-n" aria-hidden="true">[03]</span></span>
+<span class="t-foot-links" style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
 <a href="#industries" style="display: inline-flex; align-items: center; min-height: 40px">Compliance Solutions</a>
 <a href="#industries" style="display: inline-flex; align-items: center; min-height: 40px">Industry Solutions</a>
 <a href="#industries" style="display: inline-flex; align-items: center; min-height: 40px">Network Security Solutions</a>
 </span>
 </nav>
-<nav aria-label="Services" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; border-top: 1px solid rgba(244,243,240,0.3)">
-<span class="m-d" style="flex: 0 0 200px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Services</span>
-<span style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<nav aria-label="Services" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; " class="t-foot-row">
+<span class="m-d" style="flex: 0 0 224px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Services<span class="m-mono t-foot-n" aria-hidden="true">[03]</span></span>
+<span class="t-foot-links" style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
 <a href="#contact" style="display: inline-flex; align-items: center; min-height: 40px">Consulting Services</a>
 <a href="#contact" style="display: inline-flex; align-items: center; min-height: 40px">Security Assessment Services</a>
 <a href="#contact" style="display: inline-flex; align-items: center; min-height: 40px">Managed &amp; AI Security</a>
 </span>
 </nav>
-<nav aria-label="Company" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; border-top: 1px solid rgba(244,243,240,0.3); border-bottom: 1px solid rgba(244,243,240,0.3)">
-<span class="m-d" style="flex: 0 0 200px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Company</span>
-<span style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<nav aria-label="Company" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; " class="t-foot-row is-last">
+<span class="m-d" style="flex: 0 0 224px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; line-height: 1.2"><svg viewBox="0 0 48 73" width="11" height="17" aria-hidden="true" style="flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>Company<span class="m-mono t-foot-n" aria-hidden="true">[05]</span></span>
+<span class="t-foot-links" style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
 <a href="#contact" style="display: inline-flex; align-items: center; min-height: 40px">Partners</a>
 <a href="#labs" style="display: inline-flex; align-items: center; min-height: 40px">Resources</a>
 <a href="#accountability" style="display: inline-flex; align-items: center; min-height: 40px">Why K7</a>
@@ -938,20 +831,27 @@ The seventh is live
 </span>
 </nav>
 </div>
+<div class="a-art t-foot-art" data-ascii="seven" role="img" aria-label="A 7 built of seven cubes, the last, ink with an orange top, dropping into its corner"><pre></pre></div>
+</div>
+</div>
 <div class="m-d" aria-hidden="true" style="position: relative; margin-top: auto; padding: 72px clamp(20px, 3.9vw, 56px) 0; display: flex; align-items: baseline; justify-content: center; gap: 0.05em; font-size: clamp(50px, 14.4vw, 212px); line-height: 0.74; white-space: nowrap; margin-bottom: -0.09em">
-<span class="m-out" style="color: #0B0C0D">Seventh</span>
+<span class="m-out t-fill">Seventh</span>
 <svg viewBox="0 0 48 73" style="width: 0.47em; height: 0.71em; flex: none"><polygon points="33.5,0 48,0 14.5,73 0,73" fill="#EC6A23"></polygon></svg>
-<span class="m-out" style="color: #0B0C0D">Sense</span>
+<span class="m-out t-fill">Sense</span>
 </div>
 <div style="position: relative; background: #EC6A23; color: #0B0908">
 <div class="m-wrap m-mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-top: 16px; padding-bottom: 16px">
 <span>© 2026 K7 Enterprise Security Private Limited. All Rights Reserved.</span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="#top">Privacy Policy</a><a href="#top">EULA</a><a href="#top">Back to top ↑</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="#top">Privacy Policy</a><a href="#top">EULA</a><a href="#top">Back to top ^</a></span>
 </div>
 </div>
 </footer>
 
 </div>
+<script>/* lego + ASCII and the hatched drawings: src/components/home/ascii.ts, hatch.ts, globe-ascii.ts and Ascii.client.tsx, bundled */
+(()=>{var ct=Object.defineProperty;var at=(o,t,n)=>t in o?ct(o,t,{enumerable:!0,configurable:!0,writable:!0,value:n}):o[t]=n;var k=(o,t,n)=>at(o,typeof t!="symbol"?t+"":t,n);var L=[[[-168,66],[-162,70],[-140,70],[-128,70],[-110,73],[-95,72],[-85,70],[-80,64],[-78,58],[-90,57],[-94,60],[-82,52],[-78,52],[-65,60],[-62,54],[-56,52],[-60,47],[-66,44],[-70,42],[-76,38],[-76,35],[-81,31],[-80,25],[-82,27],[-84,30],[-90,29],[-97,27],[-97,22],[-94,18],[-88,21],[-87,16],[-83,15],[-83,10],[-78,8],[-80,7],[-84,9],[-86,12],[-92,14],[-96,16],[-105,20],[-106,23],[-110,24],[-112,29],[-115,31],[-117,32],[-120,34],[-124,40],[-124,47],[-125,50],[-131,54],[-137,58],[-146,60],[-152,59],[-158,57],[-164,55],[-158,59],[-165,62],[-166,65]],[[-125,72],[-110,76],[-95,80],[-75,83],[-65,82],[-80,73],[-90,70],[-105,69]],[[-73,78],[-60,82],[-30,83],[-20,80],[-20,72],[-24,70],[-40,65],[-44,60],[-50,62],[-54,67],[-58,74],[-68,76]],[[-80,8],[-72,12],[-62,11],[-52,5],[-50,0],[-44,-2],[-35,-6],[-38,-13],[-40,-22],[-48,-26],[-53,-34],[-58,-38],[-62,-40],[-65,-45],[-68,-50],[-69,-55],[-74,-52],[-75,-46],[-73,-38],[-71,-30],[-71,-18],[-76,-14],[-81,-6],[-80,-1],[-78,2],[-77,7]],[[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[5,53],[8,57],[10,54],[14,55],[20,57],[24,60],[30,60],[40,66],[44,66],[60,69],[60,55],[50,45],[40,42],[36,41],[29,41],[26,40],[23,38],[22,40],[19,41],[16,38],[15,40],[12,44],[8,44],[3,43],[-1,37],[-6,36]],[[5,58],[5,62],[12,66],[16,69],[22,70],[28,71],[32,70],[30,66],[24,65],[22,62],[18,60],[16,56],[12,56],[10,59],[8,58]],[[-5,50],[1,51],[2,53],[-1,55],[-2,57],[-4,59],[-6,58],[-5,55],[-3,54],[-4,52],[-6,51]],[[-10,52],[-6,52],[-6,55],[-8,55],[-10,54]],[[26,40],[27,37],[36,36],[35,33],[34,29],[35,28],[39,21],[43,13],[45,13],[52,16],[55,17],[59,22],[57,22],[56,24],[52,24],[50,26],[48,30],[50,30],[52,28],[56,27],[57,25],[62,25],[68,24],[70,22],[73,20],[73,15],[77,8],[80,10],[80,16],[85,20],[87,21],[89,22],[92,22],[94,19],[97,17],[98,15],[98,10],[100,7],[103,4],[104,1],[101,3],[99,8],[100,13],[103,10],[106,9],[109,12],[106,18],[108,22],[111,21],[117,23],[121,28],[122,31],[119,34],[122,37],[119,39],[122,40],[124,40],[127,39],[126,35],[128,38],[130,42],[135,43],[141,48],[138,54],[142,59],[150,59],[156,51],[160,55],[163,60],[170,60],[180,65],[180,68],[170,70],[150,72],[130,72],[112,76],[100,78],[80,73],[70,73],[60,69],[60,55],[50,45],[40,42],[36,41],[29,41]],[[-17,21],[-16,28],[-10,30],[-6,36],[10,37],[11,33],[20,31],[25,32],[32,31],[34,28],[37,22],[39,16],[43,12],[51,12],[48,6],[41,-2],[40,-10],[40,-16],[35,-24],[33,-27],[27,-34],[20,-35],[18,-30],[15,-27],[12,-17],[13,-12],[12,-5],[9,-1],[9,4],[6,4],[2,6],[-4,5],[-8,4],[-12,7],[-15,11],[-17,15]],[[44,-25],[47,-25],[50,-16],[49,-12],[44,-17]],[[80,10],[82,8],[81,6],[80,7]],[[130,31],[132,34],[136,35],[140,36],[141,40],[142,43],[145,44],[141,45],[139,40],[138,37],[135,35],[131,34]],[[95,6],[100,2],[106,-6],[102,-4],[98,0]],[[109,2],[115,5],[119,6],[118,1],[116,-4],[110,-3]],[[105,-6],[114,-7],[114,-8],[106,-7]],[[131,-1],[138,-2],[147,-6],[150,-10],[141,-9],[137,-5],[132,-4]],[[120,18],[122,18],[124,13],[126,7],[122,7],[121,13]],[[114,-22],[114,-34],[118,-35],[124,-34],[131,-31],[137,-34],[140,-38],[146,-39],[150,-37],[153,-32],[153,-25],[146,-19],[142,-11],[141,-17],[136,-12],[130,-12],[125,-15],[122,-18]],[[172,-35],[175,-37],[178,-38],[174,-41],[172,-44],[167,-46],[168,-44],[171,-41]]],O=2,P=360/O,D=180/O,E=null;function ut(o,t,n){let e=!1;for(let r=0,c=n.length-1;r<n.length;c=r++){let[a,s]=n[r],[u,m]=n[c];s>t!=m>t&&o<(u-a)*(t-s)/(m-s)+a&&(e=!e)}return e}function ht(){if(E)return E;let o=L.map(t=>{let n=t.map(r=>r[0]),e=t.map(r=>r[1]);return[Math.min(...n),Math.max(...n),Math.min(...e),Math.max(...e)]});E=new Uint8Array(P*D);for(let t=0;t<D;t++){let n=90-(t+.5)*O;for(let e=0;e<P;e++){let r=-180+(e+.5)*O,c=n<-68;for(let a=0;!c&&a<L.length;a++){let s=o[a];r>=s[0]&&r<=s[1]&&n>=s[2]&&n<=s[3]&&ut(r,n,L[a])&&(c=!0)}E[t*P+e]=c?1:0}}return E}function ft(o,t){let n=ht(),e=Math.floor(((o+180)%360+360)%360/O)%P,r=Math.min(D-1,Math.max(0,Math.floor((90-t)/O)));return n[r*P+e]===1}function G(){let e=22*Math.PI/180,r="",c="";for(let s=-380;s<=380;s+=8)for(let u=-380;u<=380;u+=8){if(u*u+s*s>380*380)continue;let i=u/380,l=-s/380,f=Math.sqrt(1-i*i-l*l),h=l*Math.cos(e)+f*Math.sin(e),p=-l*Math.sin(e)+f*Math.cos(e),d=Math.asin(Math.max(-1,Math.min(1,h)))*180/Math.PI,b=Math.atan2(i,p)*180/Math.PI+78,M=Math.round(u+380),A=Math.round(s+380);ft(b,d)?r+=`M${M} ${A}h3v3h-3z`:(u/8+s/8)%2===0&&(c+=`M${M} ${A}h2v2h-2z`)}let a=`M${380+380*Math.cos(-1.35)} ${380+380*Math.sin(-1.35)}A380 380 0 0 1 ${380+380*Math.cos(.15)} ${380+380*Math.sin(.15)}`;return`<svg viewBox="-4 -4 ${2*380+8} ${2*380+8}" width="100%" aria-hidden="true"><path d="${c}" fill="#F4F3F0" fill-opacity="0.12"/><path d="${r}" fill="#F4F3F0" fill-opacity="0.45"/><path d="${a}" fill="none" stroke="#EC6A23" stroke-width="3" stroke-opacity="0.85"/></svg>`}var w="#0B0C0D",$="#F4F3F0",v="#EC6A23";var g=o=>Math.round(o*10)/10;function T(o,t=w){return`<defs><pattern id="${o}-l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="${t}"/></pattern><pattern id="${o}-d" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="${t}"/></pattern></defs>`}var x=(o,t,n=w,e=1.4)=>`<polygon points="${o.map(r=>`${g(r[0])},${g(r[1])}`).join(" ")}" fill="${t}" stroke="${n}" stroke-width="${e}" stroke-linejoin="round"/>`;function mt(o,t,n,e,r={}){var u;let c=[[t,n],[t+e*.866,n+e/2],[t,n+e],[t-e*.866,n+e/2]],a=[[t-e*.866,n+e/2],[t,n+e],[t,n+2*e],[t-e*.866,n+1.5*e]],s=[[t,n+e],[t+e*.866,n+e/2],[t+e*.866,n+1.5*e],[t,n+2*e]];return r.solid?x(c,v,$,1.2)+x(a,w,$,1.2)+x(s,"#1b1d20",$,1.2):x(c,(u=r.top)!=null?u:$)+x(a,$)+x(a,`url(#${o}-l)`,"none",0)+x(s,$)+x(s,`url(#${o}-d)`,"none",0)+x(a,"none")+x(s,"none")}var K=(()=>{let o=null;return()=>{if(o)return o;let t=[],n=34,e=(i,l,f=n)=>i.map(([h,p])=>({x:210+(h-p)*f*.866*l,y:82+(h+p-2)*(f/2)*l,a:f,k:h+p+h/10})).sort((h,p)=>h.k-p.k),r=(i,l=1)=>{for(let f=0;f<l;f++)t.push(i)},c=[];for(let i=0;i<3;i++)for(let l=0;l<3;l++)c.push([i,l]);r(e(c,1.5),12),r(e(c,1.25)),r(e(c,1),5);let a=(i,l,f,h)=>i.map(p=>l(p)?f(p,h):p),s=c;for(let i of[1/3,2/3])r(e(a(s,([l])=>l===2,([l,f],h)=>[l-h,f],i),1));s=s.filter(([i])=>i!==2),r(e(s,1),3);for(let i of[1/3,2/3])r(e(a(s,([l])=>l===0,([l,f],h)=>[l+h,f],i),1));s=s.filter(([i])=>i!==0),r(e(s,1),3);for(let i of[1/3,2/3])r(e(a(s,([,l])=>l===0,([l,f],h)=>[l,f+h],i),1));s=s.filter(([,i])=>i!==0);for(let i of[1/3,2/3])r(e(a(s,([,l])=>l===2,([l,f],h)=>[l,f-h],i),1));s=s.filter(([,i])=>i!==2),r(e(s,1),5);let u=[46,60,72,80];u.forEach((i,l)=>{let f=l===u.length-1;r([{x:210,y:128-i,a:i,solid:f,k:0}],f?34:1)});let m=[];for(let i=t.length-1;i>=0;i--)(i===0||t[i]!==t[i-1])&&m.push(t[i]);return o=[...t,...m.slice(1)],o}})(),U=()=>K().findIndex(o=>o.length===1&&o[0].solid);function Z(o){let t=K(),n=t[(o%t.length+t.length)%t.length];return`<svg viewBox="0 0 420 240" width="100%" aria-hidden="true">${T("pz")}`+n.map(e=>mt("pz",e.x,e.y,e.a,{solid:e.solid})).join("")+"</svg>"}var S=class{constructor(t,n=96){this.id=t;this.size=n;k(this,"parts",[]);k(this,"xs",[]);k(this,"ys",[])}p(t,n,e){return[(t-n)*.866,(t+n)/2-e]}track(t){for(let n of t)this.xs.push(n[0]),this.ys.push(n[1])}poly(t,n,e=w,r=1.4){return this.track(t),this.parts.push(x(t,n,e,r)),this}raw(t,n=[]){return this.track(n),this.parts.push(t),this}box(t,n,e,r,c,a,s={}){var h,p,d,b;let u=this.p.bind(this),m=[u(t,n,e+a),u(t+r,n,e+a),u(t+r,n+c,e+a),u(t,n+c,e+a)],i=[u(t,n+c,e),u(t+r,n+c,e),u(t+r,n+c,e+a),u(t,n+c,e+a)],l=[u(t+r,n+c,e),u(t+r,n,e),u(t+r,n,e+a),u(t+r,n+c,e+a)],f=(h=s.edge)!=null?h:w;return this.poly(m,(p=s.top)!=null?p:$,f),a>0&&(this.poly(i,(d=s.left)!=null?d:$,f),s.left||this.raw(x(i,`url(#${this.id}-l)`,"none",0)).raw(x(i,"none",f)),this.poly(l,(b=s.right)!=null?b:$,f),s.right||this.raw(x(l,`url(#${this.id}-d)`,"none",0)).raw(x(l,"none",f))),this}textLeft(t,n,e,r,c,a,s=700){let[u,m]=this.p(n,e,r);return this.parts.push(`<text transform="matrix(${.866} 0.5 0 1 ${g(u)} ${g(m)})" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="${c}" font-weight="${s}" fill="${a}">${t}</text>`),this}textRight(t,n,e,r,c,a,s=700){let[u,m]=this.p(n,e,r);return this.parts.push(`<text transform="matrix(${.866} -0.5 0 1 ${g(u)} ${g(m)})" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-size="${c}" font-weight="${s}" fill="${a}">${t}</text>`),this}svg(t=this.size,n=this.size,e={}){var h;if(e.view){let[p,d,b,M]=e.view;return`<svg viewBox="${p} ${d} ${b} ${M}" width="${t}" height="${n}" aria-hidden="true">${T(this.id)}${this.parts.join("")}</svg>`}let r=Math.min(...this.xs),c=Math.max(...this.xs),a=Math.min(...this.ys),s=Math.max(...this.ys),u=(r+c)/2,m=(a+s)/2,i=t,l=n;e.fit&&(i=l=Math.max(c-r,s-a)+2*((h=e.pad)!=null?h:3));let f=e.fluid?' width="100%"':e.fit?` width="${this.size}" height="${this.size}"`:` width="${t}" height="${n}"`;return`<svg viewBox="${g(u-i/2)} ${g(m-l/2)} ${g(i)} ${g(l)}"${f} aria-hidden="true">${T(this.id)}${this.parts.join("")}</svg>`}};function q(o,t){let n=((o-t*17)%180+180)%180,e=n<6||n>=130?0:n===6||n===129?1:2,r=new S(`sw${t}`);r.box(0,0,0,32,10,4);let c=e===2;return r.box(e*11,0,4,10,10,10,c?{top:v,left:w,right:"#1b1d20",edge:$}:{}),r.svg(56,52,{view:[-11,-16,41,38]})}function Q(o,t){let r=4;if(t>0){let a=Math.floor(o/6),s=1+Math.floor(N(t,a)*4),u=1+Math.floor(N(t,a+1)*4);r=Math.round(s+(u-s)*((o%6+6)%6)/6)}let c=new S(`tw${t}`);for(let a=0;a<r;a++)c.box(0,0,a*7,7,7,7,t===0?{top:v,left:w,right:"#1b1d20",edge:$}:{});return c.svg(22,61,{view:[-7,-31,14,39]})}function N(o,t){let n=Math.imul(o|0,374761393)+Math.imul(t|0,668265263)|0;return n=Math.imul(n^n>>>13,1274126177),n^=n>>>16,(n>>>0)/4294967296}var y={period:40,drop:0,groups:[[0,1,2],[3,4,5],[6,7]],slide:[11,13,15],merge:21,lift:36},J=o=>y.slide[o]+4,F=y.merge+4,I=0,pt=62,X=116,dt=o=>[I,(o-3.5)*22],V=o=>[pt,(o-1)*38],j=[X,0],H=(o,t,n)=>[o[0]+(t[0]-o[0])*n,o[1]+(t[1]-o[1])*n];function bt(o,t,n,e=0,r=!1){let c=(t[0]+t[1])/2,a=(t[0]-t[1])/2,s={top:"#2B2E32",left:w,right:"#1b1d20",edge:$};[[8,0,5],[11,5,12],[6,17,6],[9,23,8]].forEach(([m,i,l],f)=>{let h=m*n,p=r?f===3?{...s,top:v}:s:{};o.box(c-h/2,a-h/2,e+i*n,h,h,l*n,p)})}function Y(o){let t=new S("rk"),n=t.p.bind(t),e=(h,p)=>[(h+p)/2,(h-p)/2],[r,c]=e(I-16,-96),[a,s]=e(I-16,96),[u,m]=e(X+22,0),i=[n(r,c,0),n(a,s,0),n(u,m,0)];t.poly(i,"#2B2E32",$,1.2);for(let[h,p]of[[[r,c],[u,m]],[[u,m],[a,s]]]){let d=[n(h[0],h[1],0),n(p[0],p[1],0),n(p[0],p[1],-6),n(h[0],h[1],-6)];t.poly(d,"#1b1d20",$,1.2).raw(x(d,"url(#rk-pl)","none",0))}let l=[];y.groups.forEach((h,p)=>{let d=y.slide[p];for(let b of h){let M=o-(y.drop+b);if(M<0||o>=d+4)continue;let A=M<2?24-M*12:0,lt=o<d?0:(o-d+1)/4;l.push({at:H(dt(b),V(p),lt),k:1.2,lift:A})}if(o>=d+4&&o<y.merge+4){let b=o<y.merge?0:(o-y.merge+1)/4;l.push({at:H(V(p),j,b),k:1.6,lift:0})}}),o>=F&&l.push({at:j,k:2.1,lift:o>=y.lift?(o-y.lift+1)*14:0,solid:!0}),l.sort((h,p)=>h.at[0]-p.at[0]||h.at[1]-p.at[1]);for(let h of l)bt(t,h.at,h.k,h.lift,h.solid);let f=`<pattern id="rk-pl" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="3" fill="${$}" fill-opacity="0.35"/></pattern>`;return t.svg(300,240,{view:[-104,-72,208,152],fluid:!0}).replace("</defs>",`${f}</defs>`)}var B=6;function tt(o){let n=Math.max(0,B-Math.max(0,o))*12,e=new S("bd");if(e.box(0,0,0,56,56,56),e.box(56+n,0,0,56,56,56,{top:v,left:w,right:"#1b1d20",edge:$}),n===0){let[r,c]=e.p(56,0,56),[a,s]=e.p(56,56,56),[u,m]=e.p(56,56,0);e.raw(`<polyline points="${g(r)},${g(c)} ${g(a)},${g(s)} ${g(u)},${g(m)}" fill="none" stroke="${v}" stroke-width="3"/>`)}return e.svg(300,200,{view:[-62,-66,236,176],fluid:!0})}function et(o){let a=T("tx"),s=(u,m)=>x(u,m,w,1.1);for(let u=0;u<30;u++){let m=Math.max(1,Math.min(4,Math.round(2.5+1.6*Math.sin(2*Math.PI*(u-o*.75)/11)))),i=u*14;for(let l=0;l<m;l++){let f=63-(l+1)*14,h=m===4&&l===m-1,p=[[i,f],[i+14,f],[i+14,f+14],[i,f+14]],d=[[i,f],[i+7,f-7],[i+14+7,f-7],[i+14,f]],b=[[i+14,f],[i+14+7,f-7],[i+14+7,f+14-7],[i+14,f+14]];a+=s(p,$),l===m-1&&(a+=s(d,h?v:$)+(h?"":x(d,"url(#tx-l)","none",0)+s(d,"none"))),a+=s(b,$)+x(b,"url(#tx-d)","none",0)+s(b,"none")}}return`<svg viewBox="-1 -1 429 65" width="100%" aria-hidden="true">${a}</svg>`}var _=5;function nt(o){let n=Math.max(0,_-Math.max(0,o))*9,e=new S("sv"),r=[[0,3],[1,0],[1,3],[2,1],[2,3],[3,2]];for(let[c,a]of r)e.box(c*22,0,a*22,22,22,22);return e.box(66,0,66+n,22,22,22,{top:v,left:w,right:"#1b1d20",edge:$}),e.svg(184,246,{view:[-24,-104,106,142],fluid:!0})}var R=class{constructor(t,n){this.w=t;this.h=n;k(this,"ch");k(this,"tone");this.ch=new Array(t*n).fill(" "),this.tone=new Array(t*n).fill(null)}put(t,n,e,r=null){t<0||n<0||t>=this.w||n>=this.h||(this.ch[n*this.w+t]=e,this.tone[n*this.w+t]=r)}text(t,n,e,r=null){for(let c=0;c<e.length;c++)this.put(t+c,n,e[c],r)}html(){let t=e=>e==="<"?"&lt;":e===">"?"&gt;":e==="&"?"&amp;":e,n=[];for(let e=0;e<this.h;e++){let r="",c="",a=null,s=()=>{c&&(r+=a?`<span class="a-${a}">${c}</span>`:c),c=""};for(let u=0;u<this.w;u++){let m=this.tone[e*this.w+u];m!==a&&(s(),a=m),c+=t(this.ch[e*this.w+u])}s(),n.push(r)}return n.join(`
+`)}};var C=(o,t)=>(o%t+t)%t,W=320;function $t(o){let t=new R(W,2);for(let n=0;n<2;n++)for(let e=0;e<W;e++)C(e-o+n,4)===0&&t.put(e,n,"/","d");return t.html()}function xt(o){let t=new R(W,2),n=C(o,72);for(let e=0;e<W;e++)t.put(e,0,C(e,72)===n?"o":"-",C(e,72)===n?"o":"d"),C(e-o*2,6)<2&&t.put(e,1,"-","d");return t.html()}function gt(o,t){let n=o<0?-1:C(o,y.period),e=t===0?n>=0&&n<y.slide[0]:t===4?n>=F&&n<y.lift:n>=J(t-1)&&n<F,r=new R(1,1);return r.put(0,0,">",e?"o":"d"),r.html()}var ot=60,rt={cubes:{every:2,still:U(),start:0,frame:o=>Z(o)},tower:{every:5,still:0,frame:(o,t)=>Q(o,t)},march:{every:3,still:0,frame:o=>$t(o)},wire:{every:2,still:0,frame:o=>xt(o)},band:{every:1,still:0,stillOnly:!0,fit:()=>34,frame:(o,t,n)=>yt(t,n)},dotglobe:{every:1,still:0,stillOnly:!0,clientOnly:!0,frame:()=>G()},bond:{every:3,still:B,start:0,frame:o=>tt(o)},rack:{every:3,still:F+4,start:0,sync:!0,frame:o=>Y(C(o,y.period))},rackmark:{every:3,still:-1,start:0,sync:!0,frame:(o,t)=>gt(o,t)},switch:{every:1,still:60,frame:(o,t)=>q(o,t)},tuner:{every:2,still:0,frame:o=>et(o)},seven:{every:3,still:_,start:0,frame:o=>nt(o)}};function yt(o,t){var i;let n=[[4,[[0,"[]"]]],[4,[[0,"[#]"]]],[4,[[0,"/"]]],[11,[[0,"[x]"],[4,"------"]]]],[e,r]=(i=n[o])!=null?i:n[0],c=Math.max(...r.map(([l,f])=>l+f.length)),a=new R(t,4),s=Math.max(1,Math.floor((t+e-c)/e)),u=Math.floor((t-(s*e-(e-c)))/2),m=Math.floor(t/2);for(let l=0;l<4;l++){let f=o===1||o===2?l%2*(e/2):0;for(let h=-1;h<=s;h++)for(let[p,d]of r){let b=u+h*e+f+p;b<0||b+d.length>t||(l===1||l===2)&&b<m+3&&b+d.length>m-3||a.text(b,l,d)}}return a.html()}var st=!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,z=[],it=0;document.querySelectorAll("[data-ascii]").forEach(o=>{var m;let t=rt[o.dataset.ascii],n=o.querySelector("pre");if(!t||!n)return;let e=Number(o.dataset.seed||0);t.cols&&o.style.setProperty("--w",String(t.cols));let r=st?t.still:(m=t.start)!=null?m:t.still,c=t.fit?t.fit(e):0,a=0,s=()=>{n.innerHTML=t.frame(r,e,c)};if(s(),t.fit&&"ResizeObserver"in window){let i=()=>{let l=Math.floor(o.clientWidth/(parseFloat(getComputedStyle(n).fontSize)*.6));l>=12&&l!==c&&(c=l,s())};new ResizeObserver(i).observe(o),i()}if(st||t.stillOnly)return;let u={on:!1,step:()=>{if(t.sync){let i=Math.floor(it/t.every);i!==r&&(r=i,s());return}++a%t.every===0&&(r++,s())}};z.push(u),"IntersectionObserver"in window?new IntersectionObserver(i=>{u.on=i[0].isIntersecting},{threshold:.2}).observe(o):u.on=!0});z.length&&window.setInterval(()=>{it++,z.forEach(o=>o.on&&o.step())},ot);})();
+</script>
 <script>
 (function () {
   var nav = document.getElementById('m-nav'), btn = document.getElementById('m-menu');

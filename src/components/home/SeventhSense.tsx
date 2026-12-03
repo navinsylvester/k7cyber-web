@@ -1,11 +1,17 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import Link from 'next/link'
 import React from 'react'
 
 import { ContactForm, type HomeFormField } from './ContactForm.client'
 import { Customers, type HomeQuote } from './Customers.client'
 import { barlow, bigShoulders } from './fonts'
+import { Ascii } from './Ascii.client'
+import { halftoneHTML, rulerHTML } from './ascii'
+import { industryIconSVG, jobIconSVG, labsPlateSVG } from './hatch'
+import { EnquiryLink } from './EnquiryLink.client'
 import { HomeFooter } from './HomeFooter'
+import { ModulePicker } from './ModulePicker.client'
 
 /* The homepage: "K7 Seventh Sense Landing" (designs/home/Seventh-Sense-Landing.html), ported section by section. The site
    header frames it (its homepage variant: no toggle, no action, the menu on the right edge) and the artboard's footer closes it
@@ -42,19 +48,6 @@ const Slash: React.FC<{ className?: string }> = ({ className }) => (
 const FEEDS = ['Endpoints', 'Servers', 'OT', 'Network', 'Mobile', 'Cloud']
 const SOURCES = ['Endpoints', 'Servers', 'OT', 'Network', 'Mobile', 'Cloud', 'Identities', 'Data']
 
-/* The nine tools that fall into one: [shard, label, fill, label x, label y, dark label]. */
-const SHARDS: [string, string, string, number, number, boolean][] = [
-  ['100,102 230,102 197,174 100,174', 'EPP', '#F4F3F0', 150, 143, true],
-  ['230,102 350,102 317,174 197,174', 'EDR', '#8E9296', 273, 143, true],
-  ['350,102 460,102 427,174 317,174', 'XDR', '#0B0C0D', 388, 143, false],
-  ['100,174 170,174 137,246 100,246', 'DLP', '#EC6A23', 126, 215, true],
-  ['170,174 300,174 267,246 137,246', 'IAM', '#0B0C0D', 218, 215, false],
-  ['300,174 427,174 394,246 267,246', 'PATCH', '#F4F3F0', 347, 215, true],
-  ['100,246 220,246 187,318 100,318', 'LOGS', '#B9BCBF', 150, 287, true],
-  ['220,246 310,246 277,318 187,318', 'FIM', '#FF945A', 248, 287, true],
-  ['310,246 394,246 361,318 277,318', 'MDR', '#5E6266', 335, 287, false],
-]
-
 const STEPS = [
   {
     n: '01',
@@ -75,26 +68,8 @@ const STEPS = [
     mod: ' is-soc',
   },
 ]
-/* What falls out of each step: its label and the pixels in flight ([delay class, signal?]). */
-const DROPS: { label: string; px: [string, boolean][] }[] = [
-  {
-    label: 'Raw',
-    px: [
-      ['', false],
-      ['m-f1', false],
-      ['m-f2', false],
-      ['m-f3', false],
-    ],
-  },
-  {
-    label: 'Correlated',
-    px: [
-      ['', false],
-      ['m-f2', true],
-    ],
-  },
-  { label: 'Decided', px: [['', true]] },
-]
+/* What each stage hands on. */
+const DROPS = ['Raw', 'Correlated', 'Decided']
 
 const JOBS: {
   n: string
@@ -102,8 +77,6 @@ const JOBS: {
   title: string
   text: string
   tags: string[]
-  art: React.ReactNode
-  icon: React.ReactNode
 }[] = [
   {
     n: '01',
@@ -111,31 +84,6 @@ const JOBS: {
     title: 'Guard everything that computes',
     text: 'Prevention, detection and response, from the laptop to the plant floor.',
     tags: ['Endpoints', 'Servers', 'OT', 'Network', 'Mobile', 'Cloud'],
-    art: (
-      <div className="ss-job-art" aria-hidden="true" style={{ height: 80, background: '#FFC9A9' }}>
-        <svg width="100%" height="100%">
-          <defs>
-            <pattern id="m-pn" width="20" height="20" patternUnits="userSpaceOnUse">
-              <rect x="7" y="7" width="6" height="6" fill="#0B0C0D" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#m-pn)" />
-        </svg>
-      </div>
-    ),
-    icon: (
-      <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true">
-        <defs>
-          <clipPath id="m-cs">
-            <path d="M16 2 28 6V17L16 30 4 17V6Z" />
-          </clipPath>
-        </defs>
-        <path d="M16 2 28 6V17L16 30 4 17V6Z" fill="#F4F3F0" />
-        <g clipPath="url(#m-cs)">
-          <rect className="m-scan" x="0" y="-4" width="32" height="4" fill="#EC6A23" />
-        </g>
-      </svg>
-    ),
   },
   {
     n: '02',
@@ -143,35 +91,6 @@ const JOBS: {
     title: 'Know where your data goes',
     text: 'Control over where sensitive data lives and moves, with the reports auditors ask for.',
     tags: ['Data Loss Prevention', 'Compliance reporting'],
-    art: (
-      <div className="ss-job-art" aria-hidden="true" style={{ height: 112, background: '#FF945A' }}>
-        <svg width="100%" height="100%">
-          <defs>
-            <pattern id="m-pv" width="56" height="56" patternUnits="userSpaceOnUse">
-              <rect
-                x="7"
-                y="7"
-                width="42"
-                height="42"
-                fill="none"
-                stroke="#0B0C0D"
-                strokeWidth="5"
-              />
-              <rect x="21" y="21" width="14" height="14" fill="#0B0C0D" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#m-pv)" />
-        </svg>
-      </div>
-    ),
-    icon: (
-      <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true">
-        <path d="M6 2h13l7 7v21H6Z" fill="#F4F3F0" />
-        <path className="m-lock" d="M13 17v-4h6v4" fill="none" stroke="#2B2E32" strokeWidth="2" />
-        <rect x="11" y="17" width="10" height="9" fill="#2B2E32" />
-        <rect x="14.5" y="20" width="3" height="3" fill="#EC6A23" />
-      </svg>
-    ),
   },
   {
     n: '03',
@@ -179,37 +98,6 @@ const JOBS: {
     title: 'Close the gap before it is found',
     text: 'Vulnerabilities found and patched automatically, on every operating system you run.',
     tags: ['Vulnerability identification', 'Automated patching'],
-    art: (
-      <div className="ss-job-art" aria-hidden="true" style={{ height: 144, background: '#EC6A23' }}>
-        <svg width="100%" height="100%">
-          <defs>
-            <pattern
-              id="m-ph"
-              width="18"
-              height="18"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(24.6)"
-            >
-              <rect x="0" y="0" width="5" height="18" fill="#0B0C0D" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#m-ph)" />
-        </svg>
-        <span />
-      </div>
-    ),
-    icon: (
-      <svg
-        viewBox="0 0 32 32"
-        width="44"
-        height="44"
-        aria-hidden="true"
-        style={{ overflow: 'visible' }}
-      >
-        <path d="M3 9h15v7h7v14H3Z" fill="#F4F3F0" />
-        <rect className="m-drop" x="18" y="9" width="7" height="7" fill="#EC6A23" />
-      </svg>
-    ),
   },
   {
     n: '04',
@@ -217,26 +105,6 @@ const JOBS: {
     title: 'Stay audit-ready, every day',
     text: 'Continuous, auditable, and mapped to the frameworks that matter to you.',
     tags: ['DPDP', 'PCI DSS', 'ISO 27001', 'GDPR', 'CBUAE', 'ADHICS'],
-    art: (
-      <div className="ss-job-art" aria-hidden="true" style={{ height: 176, background: '#B8430C' }}>
-        <svg width="100%" height="100%">
-          <defs>
-            <pattern id="m-pl" width="640" height="30" patternUnits="userSpaceOnUse">
-              <rect x="20" y="8" width="14" height="14" fill="#F4F3F0" />
-              <path d="M23 15l3 3 5-6" fill="none" stroke="#0B0C0D" strokeWidth="2.5" />
-              <rect x="46" y="12" width="170" height="6" fill="#F4F3F0" />
-            </pattern>
-          </defs>
-          <rect y="26" width="100%" height="150" fill="url(#m-pl)" />
-        </svg>
-      </div>
-    ),
-    icon: (
-      <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true">
-        <path d="M5 5h6V2h10v3h6v25H5Z" fill="#F4F3F0" />
-        <path className="m-tick" d="M10 17l4 4 8-9" fill="none" stroke="#EC6A23" strokeWidth="4" />
-      </svg>
-    ),
   },
 ]
 
@@ -256,68 +124,52 @@ const ADDONS = [
   'File Security Monitoring',
 ]
 
+/* 07 · K7 Labs' doors: the research pages, all in code (src/app/(frontend)/research). */
+const LABS_LINKS = [
+  ['Lab blog', '/research/lab-blog'],
+  ['Threat reports', '/research/threat-reports'],
+  ['Top threats', '/research/top-threats'],
+  ['Vulnerabilities', '/research/vulnerability-information'],
+]
+
 const MARQUEE = 'BFSI / Education / Government / Healthcare / Manufacturing / IT·ITES / Retail /'
 
 /* Each card opens its industry page once that page is published (the slugs the site menu uses); until then it goes to the form. */
-const INDUSTRIES: { slug: string; name: string; text: string; icon: React.ReactNode }[] = [
+const INDUSTRIES: { slug: string; name: string; text: string }[] = [
   {
     slug: 'bfsi',
     name: 'BFSI',
     text: 'Branches, core banking and payments, with reporting mapped to PCI DSS and CBUAE.',
-    icon: <path d="M16 2 30 10H2ZM5 13h4v11H5ZM14 13h4v11h-4ZM23 13h4v11h-4ZM2 26h28v4H2Z" />,
   },
   {
     slug: 'education',
     name: 'Education',
     text: 'Campus labs, staff devices and student data, managed centrally across every site.',
-    icon: <path d="M16 3 31 10 16 17 1 10ZM7 15.6V23l9 5 9-5v-7.4L16 20ZM28 11h2v9h-2Z" />,
   },
   {
     slug: 'government',
     name: 'Government',
     text: 'Citizen data kept sovereign: locally supported and aligned to DPDP.',
-    icon: (
-      <>
-        <path fillRule="evenodd" d="M6 12h20v12H6ZM10 15h3v6h-3ZM14.5 15h3v6h-3ZM19 15h3v6h-3Z" />
-        <path d="M2 26h28v4H2ZM11 6h10v4H11ZM15 1h2v5h-2Z" />
-        <rect x="17" y="1" width="5" height="3" fill="#EC6A23" />
-      </>
-    ),
   },
   {
     slug: 'healthcare',
     name: 'Healthcare',
     text: 'Clinical endpoints and patient records, with DLP and ADHICS-ready reporting.',
-    icon: (
-      <>
-        <path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9Z" />
-        <rect x="14.5" y="14.5" width="3" height="3" fill="#EC6A23" />
-      </>
-    ),
   },
   {
     slug: 'manufacturing',
     name: 'Manufacturing',
     text: 'From office IT to plant-floor OT, without stopping the line.',
-    icon: <path fillRule="evenodd" d="M2 30V15l9 5v-5l9 5V5h7v25ZM6 23h3v3H6ZM13 23h3v3h-3Z" />,
   },
   {
     slug: 'it-ites',
     name: 'IT/ITES',
     text: 'Identity, data loss and patch controls for hybrid teams working to strict SLAs.',
-    icon: (
-      <>
-        <path fillRule="evenodd" d="M8 8h16v16H8ZM13 13h6v6h-6Z" />
-        <path d="M11 3h2v4h-2ZM15 3h2v4h-2ZM19 3h2v4h-2ZM11 25h2v4h-2ZM15 25h2v4h-2ZM19 25h2v4h-2ZM3 11h4v2H3ZM3 15h4v2H3ZM3 19h4v2H3ZM25 11h4v2h-4ZM25 15h4v2h-4ZM25 19h4v2h-4Z" />
-        <rect x="14.5" y="14.5" width="3" height="3" fill="#EC6A23" />
-      </>
-    ),
   },
   {
     slug: 'retail',
     name: 'Retail',
     text: 'Stores, POS terminals and warehouses, protected the same way from one console.',
-    icon: <path fillRule="evenodd" d="M5 10h5V3h12v7h5l2 20H3ZM13 10h6V6h-6Z" />,
   },
 ]
 
@@ -373,7 +225,7 @@ async function loadCms() {
     }),
     payload.find({
       collection: 'pages',
-      where: { slug: { in: [...INDUSTRIES.map((i) => i.slug), 'why-k7'] } },
+      where: { slug: { in: [...INDUSTRIES.map((i) => i.slug), 'why-k7', 'k7-seventh-sense', 'partners'] } },
       draft: false,
       overrideAccess: false,
       limit: 50,
@@ -386,14 +238,12 @@ async function loadCms() {
 
 export async function SeventhSenseHome() {
   const { form, published } = await loadCms()
-  const pageOr = (slug: string) => (published.has(slug) ? `/${slug}` : '#contact')
 
   return (
     <div className={`ss ${bigShoulders.variable} ${barlow.variable}`}>
       <main id="main">
         {/* ---------- Hero ---------- */}
         <section className="ss-hero" id="top">
-          <div className="m-sweep" aria-hidden="true" />
           <div className="m-wrap ss-hero-in">
             <div className="m-mono ss-meta">
               <span>K7 Seventh Sense · Unified Endpoint-To-SOC Security Platform</span>
@@ -412,9 +262,7 @@ export async function SeventhSenseHome() {
                 <span className="m-in1">Seventh</span>{' '}
                 <span className="m-in2">
                   <Slash className="m-slash" />
-                  <span className="m-out3 ss-sense" data-text="Sense">
-                    Sense
-                  </span>
+                  <span className="m-out3">Sense</span>
                 </span>
               </h1>
               <div className="ss-hero-side">
@@ -440,22 +288,22 @@ export async function SeventhSenseHome() {
               </div>
             </div>
             <div
-              className="m-feeds"
+              className="ss-feeds"
               role="img"
               aria-label="Six signal feeds flicker while the seventh, Seventh Sense, holds steady"
             >
-              {FEEDS.map((f, i) => (
-                <div className="ss-feed" key={f}>
-                  <div className="m-mono">{f}</div>
-                  <div className="ss-feed-track">
-                    <span className={`m-bar${i ? ` m-b${i + 1}` : ''}`} />
-                  </div>
-                </div>
-              ))}
-              <div className="ss-feed m-f7">
-                <div className="m-mono">The 7th · Seventh Sense</div>
-                <div className="ss-feed-hold m-hold" />
-              </div>
+              <ul className="ss-feedlist">
+                {FEEDS.map((f, i) => (
+                  <li className="ss-block ss-feed" key={f}>
+                    <span className="m-mono">{f}</span>
+                    <Ascii kind="tower" seed={i + 1} className="ss-tower" />
+                  </li>
+                ))}
+                <li className="ss-block ss-feed is-seventh">
+                  <span className="m-mono">The 7th · Seventh Sense</span>
+                  <Ascii kind="tower" seed={0} className="ss-tower" />
+                </li>
+              </ul>
             </div>
           </div>
         </section>
@@ -481,39 +329,24 @@ export async function SeventhSenseHome() {
               <p className="ss-lede">
                 K7 Seventh Sense was built to finish the puzzle, not to add another piece.
               </p>
+              <div className="ss-cta">
+                {published.has('k7-seventh-sense') ? (
+                  <Link className="m-btn ss-btn ss-btn-line" href="/k7-seventh-sense">
+                    Explore K7 Seventh Sense
+                  </Link>
+                ) : (
+                  <EnquiryLink topic="Platform" className="m-btn ss-btn ss-btn-line">
+                    Ask about K7 Seventh Sense
+                  </EnquiryLink>
+                )}
+              </div>
             </div>
             <div className="ss-puzzle-art">
-              <svg
-                viewBox="70 72 420 276"
-                role="img"
-                aria-label="Nine shards, one for each separate security tool, drift apart, then lock together into one slab that reads ONE"
-              >
-                {SHARDS.map(([points, label, fill, x, y, dark], i) => (
-                  <g className={`m-pz m-pz${i + 1}`} key={label}>
-                    <polygon points={points} fill={fill} stroke="#2B2E32" strokeWidth="2" />
-                    <text x={x} y={y} textAnchor="middle" className={dark ? 'm-st m-sk' : 'm-st'}>
-                      {label}
-                    </text>
-                  </g>
-                ))}
-                <g className="m-fuse">
-                  <polygon points="99,101 461,101 361,319 99,319" fill="#F4F3F0" />
-                  <polygon points="421,101 461,101 361,319 321,319" fill="#EC6A23" />
-                  <text x="122" y="136" className="m-st m-sk">
-                    K7 SEVENTH SENSE
-                  </text>
-                  <text
-                    x="118"
-                    y="286"
-                    className="m-sd"
-                    fontSize="150"
-                    fontWeight="900"
-                    fill="#0B0C0D"
-                  >
-                    ONE
-                  </text>
-                </g>
-              </svg>
+              <Ascii
+                kind="cubes"
+                className="ss-cubes"
+                label="Nine cubes, one for each separate security tool, click into one wall, fold onto the middle one, nine in one, and become a single cube that reads ONE"
+              />
               <div className="m-mono ss-ends">
                 <span>Nine consoles in</span>
                 <span>One platform out</span>
@@ -522,81 +355,83 @@ export async function SeventhSenseHome() {
           </div>
         </section>
 
-        <div className="ss-march m-march" aria-hidden="true" />
+        <Ascii kind="march" className="ss-march" />
 
         {/* ---------- 02 · How it works ---------- */}
-        <section id="how">
-          <div className="m-wrap ss-pad ss-how">
-            <div className="ss-how-copy">
+        <section id="how" className="ss-light">
+          <div className="m-wrap ss-pad">
+            <div className="ss-head">
               <div>
                 <div className="m-mono ss-kicker">02 · How it works</div>
                 <h2 className="m-d ss-h2 ss-lines">
                   <span>Endpoint to SOC.</span>
                   <span className="m-out">One line of sight.</span>
                 </h2>
-                <p className="ss-lede">
-                  Raw signals go in at the top. One clear verdict comes out at the bottom.
-                  Everything in between happens in one place.
-                </p>
               </div>
-              <div className="ss-count">
-                <div>
-                  <div className="m-d ss-count-n">8</div>
-                  <div className="m-mono">Sources</div>
-                </div>
-                <Arrow size={22} />
-                <div>
-                  <div className="m-d ss-count-n">3</div>
-                  <div className="m-mono">Stages</div>
-                </div>
-                <Arrow size={22} />
-                <div>
-                  <div className="m-d ss-count-n is-signal">1</div>
-                  <div className="m-mono">Verdict</div>
-                </div>
-              </div>
+              <p className="ss-lede">
+                Raw signals go in at the top. One clear verdict comes out at the bottom.
+                Everything in between happens in one place.
+              </p>
             </div>
-            <div>
-              <div className="m-mono ss-src-head">
-                <span>Raw signals in</span>
-                <span>{SOURCES.length} sources</span>
-              </div>
-              <div className="m-src">
-                {SOURCES.map((s, i) => (
-                  <div key={s}>
-                    <span
-                      className={`ss-px m-blink${i ? ` m-k${i + 1}` : ''}`}
-                      aria-hidden="true"
-                    />
-                    <span className="m-mono">{s}</span>
+            <div className="ss-rack">
+              <Ascii
+                kind="rack"
+                className="ss-rack-art"
+                label="A bowling rack in reverse: eight pins drop into the back row, settle as three, and the three settle as one"
+              />
+              <ol className="ss-rack-key">
+                <li className="ss-layer is-in">
+                  <div className="ss-layer-head">
+                    <span className="m-d ss-layer-n">{SOURCES.length}</span>
+                    <span className="m-mono">Sources in</span>
+                    <Ascii kind="rackmark" seed={0} className="ss-mark" />
                   </div>
-                ))}
-              </div>
-              <div className="ss-funnel m-down" aria-hidden="true" />
-              {STEPS.map((s, i) => (
-                <React.Fragment key={s.n}>
-                  <div className={`ss-step${s.mod}`}>
-                    <div className="ss-step-name">
-                      <span className="m-mono">{s.n}</span>
-                      <span className="m-d">{s.name}</span>
-                    </div>
-                    <p>{s.text}</p>
-                  </div>
-                  <div className="ss-drop" aria-hidden="true">
-                    {DROPS[i]!.px.map(([delay, signal], j) => (
-                      <span
-                        className={`m-fall m-fs${delay ? ` ${delay}` : ''}${signal ? ' is-signal' : ''}`}
-                        key={j}
-                      />
+                  <ul className="ss-srcnames">
+                    {SOURCES.map((src) => (
+                      <li className="m-mono" key={src}>
+                        {src}
+                      </li>
                     ))}
-                    <span className="m-mono">{DROPS[i]!.label}</span>
+                  </ul>
+                </li>
+                <li className="ss-layer is-read">
+                  <div className="ss-layer-head">
+                    <span className="m-d ss-layer-n">{STEPS.length}</span>
+                    <span className="m-mono">Stages, read together</span>
                   </div>
-                </React.Fragment>
-              ))}
-              <div className="ss-verdict">
-                <span className="m-blink" aria-hidden="true" />
-                <span className="m-d">One clear verdict</span>
-              </div>
+                  <ol className="ss-stagelist">
+                    {STEPS.map((s, i) => (
+                      <li key={s.n}>
+                        <Ascii kind="rackmark" seed={i + 1} className="ss-mark" />
+                        <div>
+                          <div className="ss-stage-head">
+                            <span className="m-mono">{s.n}</span>
+                            <span className="m-d">{s.name}</span>
+                            <span className="m-mono ss-hand">-&gt; {DROPS[i]}</span>
+                          </div>
+                          <p>{s.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </li>
+                <li className="ss-layer is-out">
+                  <div className="ss-layer-head">
+                    <span className="m-d ss-layer-n">1</span>
+                    <span className="m-mono">Verdict out</span>
+                    <Ascii kind="rackmark" seed={4} className="ss-mark" />
+                  </div>
+                  <p className="m-d ss-verdict-word">One clear verdict</p>
+                  <EnquiryLink
+                    topic="Platform"
+                    note="I'd like a demo of K7 Seventh Sense, from our endpoints to the SOC."
+                    className="m-btn ss-btn ss-btn-signal ss-verdict-cta"
+                  >
+                    See it on your estate
+                    <Arrow />
+                  </EnquiryLink>
+                </li>
+              </ol>
             </div>
           </div>
         </section>
@@ -618,15 +453,22 @@ export async function SeventhSenseHome() {
               </p>
             </div>
             <div className="ss-jobs">
-              {JOBS.map((j) => (
+              {JOBS.map((j, i) => (
                 <div key={j.n}>
-                  {j.art}
+                  <div className="ss-job-art" aria-hidden="true">
+                    <Ascii kind="band" seed={i} className="ss-job-tex" />
+                    <span />
+                  </div>
                   <div className="ss-job">
                     <div className="ss-job-head">
                       <span className="m-mono">
                         {j.n} · {j.job}
                       </span>
-                      {j.icon}
+                      <span
+                        className="ss-job-icon"
+                        // A drawing built from fixed shapes (hatch.ts), no outside input.
+                        dangerouslySetInnerHTML={{ __html: jobIconSVG(i) }}
+                      />
                     </div>
                     <h3 className="m-d">{j.title}</h3>
                     <p>{j.text}</p>
@@ -637,6 +479,13 @@ export async function SeventhSenseHome() {
                         </li>
                       ))}
                     </ul>
+                    <EnquiryLink
+                      topic="Platform"
+                      note={`I'd like to know more about ${j.job.toLowerCase()} on K7 Seventh Sense.`}
+                      className="m-mono ss-go"
+                    >
+                      Ask about {j.job.toLowerCase()}
+                    </EnquiryLink>
                   </div>
                 </div>
               ))}
@@ -644,10 +493,12 @@ export async function SeventhSenseHome() {
           </div>
         </section>
 
-        <div className="ss-ruler" aria-hidden="true" />
+        <div className="ss-ascii ss-ruler" aria-hidden="true">
+          <pre dangerouslySetInnerHTML={{ __html: rulerHTML() }} />
+        </div>
 
         {/* ---------- 04 · Modules ---------- */}
-        <section className="ss-modules" id="modules">
+        <section className="ss-modules ss-light" id="modules">
           <div className="m-wrap ss-pad">
             <div className="ss-head">
               <div>
@@ -662,41 +513,27 @@ export async function SeventhSenseHome() {
                 it.
               </p>
             </div>
-            <div className="ss-mods">
-              <div className="ss-core">
-                <div className="m-mono ss-mods-head">
-                  <span>Core · on from day one</span>
-                  <span>{CORE.length}</span>
+            <ModulePicker
+              coreCodes={CORE.map(([code]) => code)}
+              addons={ADDONS}
+              arrow={<Arrow />}
+              core={
+                <div className="ss-core">
+                  <div className="m-mono ss-mods-head">
+                    <span>Core · on from day one</span>
+                    <span>{CORE.length}</span>
+                  </div>
+                  <div className="ss-core-grid">
+                    {CORE.map(([code, name]) => (
+                      <div key={code}>
+                        <div className="m-d">{code}</div>
+                        <div className="m-mono">{name}</div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="ss-core-grid">
-                  {CORE.map(([code, name]) => (
-                    <div key={code}>
-                      <div className="m-d">{code}</div>
-                      <div className="m-mono">{name}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="ss-addons">
-                <div className="m-mono ss-mods-head">
-                  <span>Add-ons · switch on when you need them</span>
-                  <span>{ADDONS.length}</span>
-                </div>
-                <div className="ss-addon-list">
-                  {ADDONS.map((a, i) => (
-                    <div className="ss-addon" key={a}>
-                      <span className="m-d">{a}</span>
-                      <span className="ss-switch" aria-hidden="true">
-                        <span className={`m-sw m-w${i + 1}`} />
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="m-mono ss-mods-foot">
-              {CORE.length + ADDONS.length} modules · one console
-            </div>
+              }
+            />
           </div>
         </section>
 
@@ -713,7 +550,10 @@ export async function SeventhSenseHome() {
             <div className="ss-head">
               <div>
                 <div className="m-mono ss-kicker">05 · Industries</div>
-                <h2 className="m-d ss-h2 is-far">Security that speaks your sector</h2>
+                <h2 className="m-d ss-h2 is-far ss-lines">
+                  <span>Security that speaks</span>
+                  <span className="m-out">your sector</span>
+                </h2>
               </div>
               <p className="ss-lede">
                 Every sector has its own regulator, its own estate and its own bad day. We start
@@ -721,32 +561,50 @@ export async function SeventhSenseHome() {
               </p>
             </div>
             <div className="ss-cards">
-              {INDUSTRIES.map((ind) => (
-                <a className="m-card ss-card" href={pageOr(ind.slug)} key={ind.slug}>
-                  <svg viewBox="0 0 32 32" width="32" height="32" fill="#F4F3F0" aria-hidden="true">
-                    {ind.icon}
-                  </svg>
-                  <span className="m-d ss-card-name">{ind.name}</span>
-                  <span className="ss-card-text">{ind.text}</span>
-                </a>
-              ))}
-              <a className="m-card ss-card is-talk" href="#contact">
+              {INDUSTRIES.map((ind, k) => {
+                const body = (
+                  <>
+                    <span
+                      className="ss-card-icon"
+                      // A drawing built from fixed shapes (hatch.ts), no outside input.
+                      dangerouslySetInnerHTML={{ __html: industryIconSVG(k) }}
+                    />
+                    <span className="m-d ss-card-name">{ind.name}</span>
+                    <span className="ss-card-text">{ind.text}</span>
+                  </>
+                )
+                return published.has(ind.slug) ? (
+                  <a className="m-card ss-card" href={`/${ind.slug}`} key={ind.slug}>
+                    {body}
+                  </a>
+                ) : (
+                  <EnquiryLink
+                    topic="Solutions"
+                    note={`I'd like to talk about security for ${ind.name}.`}
+                    className="m-card ss-card"
+                    key={ind.slug}
+                  >
+                    {body}
+                  </EnquiryLink>
+                )
+              })}
+              <EnquiryLink topic="Solutions" className="m-card ss-card is-talk">
+                <span
+                  className="ss-card-icon"
+                  dangerouslySetInnerHTML={{ __html: industryIconSVG(INDUSTRIES.length) }}
+                />
                 <span className="m-d ss-card-name">Not on the list?</span>
                 <span className="ss-talk">
                   Talk to us
                   <Arrow />
                 </span>
-              </a>
+              </EnquiryLink>
             </div>
           </div>
         </section>
 
-        <div className="ss-halftone" aria-hidden="true">
-          <div />
-          <div />
-          <div />
-          <div />
-          <div />
+        <div className="ss-ascii ss-halftone" aria-hidden="true">
+          <pre dangerouslySetInnerHTML={{ __html: halftoneHTML() }} />
         </div>
 
         {/* ---------- 06 · Accountability ---------- */}
@@ -758,95 +616,94 @@ export async function SeventhSenseHome() {
               <span className="m-out">You trust someone with it.</span>
             </h2>
             <div className="ss-acc">
-              <div className="ss-acc-art">
-                <svg
-                  viewBox="-20 0 360 220"
-                  role="img"
-                  aria-label="Two blocks, yours and K7’s, slide together and lock around a single orange bond"
-                >
-                  <g className="m-tl">
-                    <path d="M20 40h180v60h-80v80H20Z" fill="#F4F3F0" />
-                    <text
-                      x="70"
-                      y="160"
-                      textAnchor="middle"
-                      className="m-sd"
-                      fontSize="36"
-                      fill="#0B0C0D"
-                    >
-                      YOU
-                    </text>
-                  </g>
-                  <g className="m-tr">
-                    <path d="M300 180H120v-60h80V40h67l33 72Z" fill="#0B0C0D" />
-                    <text
-                      x="250"
-                      y="160"
-                      textAnchor="middle"
-                      className="m-sd"
-                      fontSize="36"
-                      fill="#F4F3F0"
-                    >
-                      K7
-                    </text>
-                  </g>
-                  <rect className="m-bond" x="120" y="100" width="80" height="20" fill="#EC6A23" />
-                </svg>
-                <div className="m-mono">Locked in · one bond</div>
-              </div>
-              <div className="ss-acc-claim">
-                <p className="m-d">One accountable partner. There when it matters most.</p>
-              </div>
-              <div className="ss-acc-text">
+              <div className="ss-acc-side is-you">
+                <div className="m-d ss-acc-who">You</div>
                 <p>
                   Your data, operations, reputation and business continuity sit behind whoever you
-                  choose. We build cybersecurity around one responsibility: protecting our customers
-                  and being there when security matters most.
+                  choose.
                 </p>
-                <a className="m-btn ss-btn ss-btn-line" href={pageOr('why-k7')}>
-                  Why K7
-                </a>
+              </div>
+              <div className="ss-acc-stage">
+                <Ascii
+                  kind="bond"
+                  className="ss-bond"
+                  label="Two cubes, yours and K7’s, slide together and lock into one block"
+                />
+                <div className="m-mono ss-acc-cap">Locked in · one bond</div>
+              </div>
+              <div className="ss-acc-side is-k7">
+                <div className="m-d ss-acc-who">K7</div>
+                <p>
+                  We build cybersecurity around one responsibility: protecting our customers and
+                  being there when security matters most.
+                </p>
+              </div>
+              <div className="ss-acc-foot">
+                <p className="m-d">One accountable partner. There when it matters most.</p>
+                <div className="ss-cta">
+                  <EnquiryLink className="m-btn ss-btn ss-btn-signal">
+                    Talk to a specialist
+                    <Arrow />
+                  </EnquiryLink>
+                  {published.has('why-k7') && (
+                    <Link className="m-btn ss-btn ss-btn-line" href="/why-k7">
+                      Why K7
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <div className="ss-wire" aria-hidden="true">
-          <div className="m-flag" />
-          <div className="m-stream" />
-        </div>
+        <Ascii kind="wire" className="ss-wire" />
 
         {/* ---------- 07 · K7 Labs ---------- */}
         <section className="ss-labs" id="labs">
+          <Ascii kind="dotglobe" className="ss-labs-globe" />
           <div className="m-wrap ss-pad is-short">
-            <div className="m-mono ss-kicker">07 · K7 Labs</div>
-            <h2 className="m-d ss-h2 is-far">
-              Hundreds of thousands of samples. <span className="m-out">Every day.</span>
-            </h2>
-            <div className="ss-labs-grid">
-              <p className="ss-lede">
-                K7 Labs is one of the world’s leading antimalware research and threat intelligence
-                centres. Every sample it takes apart is one your team never has to meet.
-              </p>
-              <div className="ss-award">
-                <svg
-                  viewBox="0 0 32 32"
-                  width="56"
-                  height="56"
-                  fill="#F4F3F0"
+            <div className="ss-labs-top">
+              <div className="ss-labs-head">
+                <div className="m-mono ss-kicker">07 · K7 Labs</div>
+                <h2 className="m-d ss-h2 is-far">
+                  Hundreds of thousands of samples. <span className="m-out">Every day.</span>
+                </h2>
+              </div>
+              <figure className="ss-labs-plate">
+                <div
+                  className="ss-labs-tray"
                   role="img"
-                  aria-label="Award"
-                >
-                  <path d="M12 2h8l6 6v8l-6 6h-8l-6-6V8Z" />
-                  <path d="M9 21l5 2.5-2 7.5-2.5-3L6 30Z" />
-                  <path d="M23 21l-5 2.5 2 7.5 2.5-3L26 30Z" />
-                  <path d="M17 7h3l-4.6 10h-3Z" fill="#EC6A23" />
-                </svg>
-                <span>
-                  <span className="m-mono">Award</span>
-                  <strong>Real Time Threat List Contributor of the Year</strong>
-                  <span className="ss-award-org">Anti-Malware Testing Standards Organization</span>
-                </span>
+                  aria-label="A tray of samples as cubes, twelve by eight: most cleared, a few caught in orange, one lifted out on the bench"
+                  // A drawing built from fixed shapes (hatch.ts), no outside input.
+                  dangerouslySetInnerHTML={{ __html: labsPlateSVG() }}
+                />
+                <figcaption className="m-mono">A plate of samples · orange: caught</figcaption>
+              </figure>
+              <div className="ss-labs-body">
+                <p className="ss-lede">
+                  K7 Labs is one of the world’s leading antimalware research and threat intelligence
+                  centres. Every sample it takes apart is one your team never has to meet.
+                </p>
+                <div className="ss-award">
+                  <svg
+                    viewBox="0 0 32 32"
+                    width="56"
+                    height="56"
+                    fill="#F4F3F0"
+                    role="img"
+                    aria-label="Award"
+                  >
+                    <path d="M12 2h8l6 6v8l-6 6h-8l-6-6V8Z" />
+                    <path d="M9 21l5 2.5-2 7.5-2.5-3L6 30Z" />
+                    <path d="M23 21l-5 2.5 2 7.5 2.5-3L26 30Z" />
+                    <path d="M17 7h3l-4.6 10h-3Z" fill="#EC6A23" />
+                  </svg>
+                  <span>
+                    <span className="m-mono">Award</span>
+                    <strong>Real Time Threat List Contributor of the Year</strong>
+                    <span className="ss-award-org">Anti-Malware Testing Standards Organization</span>
+                  </span>
+                </div>
               </div>
             </div>
             <div className="ss-stats">
@@ -858,18 +715,46 @@ export async function SeventhSenseHome() {
                 </div>
               ))}
             </div>
+            <div className="ss-cta">
+              <Link className="m-btn ss-btn ss-btn-signal" href="/research">
+                Visit K7 Labs
+                <Arrow />
+              </Link>
+              <nav className="ss-golist" aria-label="K7 Labs">
+                {LABS_LINKS.map(([label, href]) => (
+                  <Link className="m-mono ss-go" href={href} key={href}>
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
           </div>
         </section>
 
         <div className="ss-hatch is-back" aria-hidden="true" />
 
         {/* ---------- 08 · Customers ---------- */}
-        <section id="customers">
+        <section className="ss-light" id="customers">
           <div className="m-wrap ss-pad">
             <Customers
               quotes={QUOTES}
               note="CH 02 and CH 03 are sample copy · replace with approved quotes"
             />
+            <div className="ss-cta">
+              <EnquiryLink
+                topic="Platform"
+                note="I'd like a demo of K7 Seventh Sense."
+                className="m-btn ss-btn ss-btn-signal"
+              >
+                Request demo
+                <Arrow />
+              </EnquiryLink>
+              {published.has('partners') && (
+                <Link className="m-btn ss-btn ss-btn-line" href="/partners">
+                  Find a partner
+                </Link>
+              )}
+            </div>
           </div>
         </section>
 

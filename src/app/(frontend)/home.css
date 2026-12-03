@@ -1,6 +1,7 @@
 /* Seventh Sense homepage: the approved landing (designs/home/Seventh-Sense-Landing.html, "Monolith on black"), ported 1:1.
    An art-directed page with its own palette and display face, scoped under .ss so nothing leaks into the sheets of the other
-   pages; the site header and footer frame it unchanged. Dark in both themes: the design has no light variant.
+   pages; the site header and footer frame it unchanged. The same in both themes: dark, with every fourth section light
+   (04 Modules, 08 Customers: `ss-light`).
    Imported by src/app/(frontend)/page.tsx only. Every edge is cut at the 7's angle (114.6deg hatches, 24.6deg slashes). */
 
 .ss {
@@ -9,8 +10,20 @@
   --ss-charcoal: #2b2e32;
   --ss-paper: #f4f3f0;
   --ss-orange: var(--logo-orange, #ec6a23);
+  --ss-orange-mild: #ff945a; /* 05 Industries' ground: the milder orange */
   --ss-on-orange: #0b0908;
   --ss-bg: var(--ss-black); /* the ground an outlined word is filled with */
+  /* The patterns, typed (2026-12-03, Navin: patterns and dividers in a slight ASCII format): each an SVG tile of monospace
+     characters, every glyph on its own cell. The grids a faint + every 22px where the dots were; the hatches slashes that
+     step a character a row into the old stripes (\ for the back hatch). */
+  --ss-grid-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='10' font-weight='500' fill='%23F4F3F0' fill-opacity='0.2' text-anchor='middle'%3E%3Ctext x='11' y='14.3'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --ss-grid-foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='10' font-weight='500' fill='%23F4F3F0' fill-opacity='0.13' text-anchor='middle'%3E%3Ctext x='11' y='14.3'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --ss-dots-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='10' font-weight='500' fill='%230B0C0D' fill-opacity='0.18' text-anchor='middle'%3E%3Ctext x='11' y='14.3'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E"); /* the light sections' tinge */
+  --ss-tex-bands: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76.8' height='128' viewBox='0 0 76.8 128'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='16' font-weight='700' fill='%230B0C0D' fill-opacity='0.15' text-anchor='middle'%3E%3Ctext x='4.8' y='12.48'%3E/%3C/text%3E%3Ctext x='14.4' y='12.48'%3E/%3C/text%3E%3Ctext x='24' y='12.48'%3E/%3C/text%3E%3Ctext x='33.6' y='12.48'%3E/%3C/text%3E%3Ctext x='72' y='28.48'%3E/%3C/text%3E%3Ctext x='4.8' y='28.48'%3E/%3C/text%3E%3Ctext x='14.4' y='28.48'%3E/%3C/text%3E%3Ctext x='24' y='28.48'%3E/%3C/text%3E%3Ctext x='62.4' y='44.48'%3E/%3C/text%3E%3Ctext x='72' y='44.48'%3E/%3C/text%3E%3Ctext x='4.8' y='44.48'%3E/%3C/text%3E%3Ctext x='14.4' y='44.48'%3E/%3C/text%3E%3Ctext x='52.8' y='60.48'%3E/%3C/text%3E%3Ctext x='62.4' y='60.48'%3E/%3C/text%3E%3Ctext x='72' y='60.48'%3E/%3C/text%3E%3Ctext x='4.8' y='60.48'%3E/%3C/text%3E%3Ctext x='43.2' y='76.48'%3E/%3C/text%3E%3Ctext x='52.8' y='76.48'%3E/%3C/text%3E%3Ctext x='62.4' y='76.48'%3E/%3C/text%3E%3Ctext x='72' y='76.48'%3E/%3C/text%3E%3Ctext x='33.6' y='92.48'%3E/%3C/text%3E%3Ctext x='43.2' y='92.48'%3E/%3C/text%3E%3Ctext x='52.8' y='92.48'%3E/%3C/text%3E%3Ctext x='62.4' y='92.48'%3E/%3C/text%3E%3Ctext x='24' y='108.48'%3E/%3C/text%3E%3Ctext x='33.6' y='108.48'%3E/%3C/text%3E%3Ctext x='43.2' y='108.48'%3E/%3C/text%3E%3Ctext x='52.8' y='108.48'%3E/%3C/text%3E%3Ctext x='14.4' y='124.48'%3E/%3C/text%3E%3Ctext x='24' y='124.48'%3E/%3C/text%3E%3Ctext x='33.6' y='124.48'%3E/%3C/text%3E%3Ctext x='43.2' y='124.48'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --ss-tex-contact: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21.6' height='36' viewBox='0 0 21.6 36'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='500' fill='%230B0908' fill-opacity='0.18' text-anchor='middle'%3E%3Ctext x='3.6' y='9.36'%3E/%3C/text%3E%3Ctext x='18' y='21.36'%3E/%3C/text%3E%3Ctext x='10.8' y='33.36'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --ss-tex-hatch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76.8' height='128' viewBox='0 0 76.8 128'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='16' font-weight='700' fill='%230B0C0D' fill-opacity='1' text-anchor='middle'%3E%3Ctext x='4.8' y='12.48'%3E/%3C/text%3E%3Ctext x='14.4' y='12.48'%3E/%3C/text%3E%3Ctext x='24' y='12.48'%3E/%3C/text%3E%3Ctext x='33.6' y='12.48'%3E/%3C/text%3E%3Ctext x='72' y='28.48'%3E/%3C/text%3E%3Ctext x='4.8' y='28.48'%3E/%3C/text%3E%3Ctext x='14.4' y='28.48'%3E/%3C/text%3E%3Ctext x='24' y='28.48'%3E/%3C/text%3E%3Ctext x='62.4' y='44.48'%3E/%3C/text%3E%3Ctext x='72' y='44.48'%3E/%3C/text%3E%3Ctext x='4.8' y='44.48'%3E/%3C/text%3E%3Ctext x='14.4' y='44.48'%3E/%3C/text%3E%3Ctext x='52.8' y='60.48'%3E/%3C/text%3E%3Ctext x='62.4' y='60.48'%3E/%3C/text%3E%3Ctext x='72' y='60.48'%3E/%3C/text%3E%3Ctext x='4.8' y='60.48'%3E/%3C/text%3E%3Ctext x='43.2' y='76.48'%3E/%3C/text%3E%3Ctext x='52.8' y='76.48'%3E/%3C/text%3E%3Ctext x='62.4' y='76.48'%3E/%3C/text%3E%3Ctext x='72' y='76.48'%3E/%3C/text%3E%3Ctext x='33.6' y='92.48'%3E/%3C/text%3E%3Ctext x='43.2' y='92.48'%3E/%3C/text%3E%3Ctext x='52.8' y='92.48'%3E/%3C/text%3E%3Ctext x='62.4' y='92.48'%3E/%3C/text%3E%3Ctext x='24' y='108.48'%3E/%3C/text%3E%3Ctext x='33.6' y='108.48'%3E/%3C/text%3E%3Ctext x='43.2' y='108.48'%3E/%3C/text%3E%3Ctext x='52.8' y='108.48'%3E/%3C/text%3E%3Ctext x='14.4' y='124.48'%3E/%3C/text%3E%3Ctext x='24' y='124.48'%3E/%3C/text%3E%3Ctext x='33.6' y='124.48'%3E/%3C/text%3E%3Ctext x='43.2' y='124.48'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --ss-tex-hatch-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76.8' height='128' viewBox='0 0 76.8 128'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='16' font-weight='700' fill='%230B0C0D' fill-opacity='1' text-anchor='middle'%3E%3Ctext x='4.8' y='12.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='12.48'%3E%5C%3C/text%3E%3Ctext x='24' y='12.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='12.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='28.48'%3E%5C%3C/text%3E%3Ctext x='24' y='28.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='28.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='28.48'%3E%5C%3C/text%3E%3Ctext x='24' y='44.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='44.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='44.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='44.48'%3E%5C%3C/text%3E%3Ctext x='33.6' y='60.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='60.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='60.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='60.48'%3E%5C%3C/text%3E%3Ctext x='43.2' y='76.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='76.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='76.48'%3E%5C%3C/text%3E%3Ctext x='72' y='76.48'%3E%5C%3C/text%3E%3Ctext x='52.8' y='92.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='92.48'%3E%5C%3C/text%3E%3Ctext x='72' y='92.48'%3E%5C%3C/text%3E%3Ctext x='4.8' y='92.48'%3E%5C%3C/text%3E%3Ctext x='62.4' y='108.48'%3E%5C%3C/text%3E%3Ctext x='72' y='108.48'%3E%5C%3C/text%3E%3Ctext x='4.8' y='108.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='108.48'%3E%5C%3C/text%3E%3Ctext x='72' y='124.48'%3E%5C%3C/text%3E%3Ctext x='4.8' y='124.48'%3E%5C%3C/text%3E%3Ctext x='14.4' y='124.48'%3E%5C%3C/text%3E%3Ctext x='24' y='124.48'%3E%5C%3C/text%3E%3C/g%3E%3C/svg%3E");
+  --ss-tex-hatch-end: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57.6' height='96' viewBox='0 0 57.6 96'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%230B0C0D' fill-opacity='1' text-anchor='middle'%3E%3Ctext x='3.6' y='9.36'%3E/%3C/text%3E%3Ctext x='10.8' y='9.36'%3E/%3C/text%3E%3Ctext x='18' y='9.36'%3E/%3C/text%3E%3Ctext x='25.2' y='9.36'%3E/%3C/text%3E%3Ctext x='54' y='21.36'%3E/%3C/text%3E%3Ctext x='3.6' y='21.36'%3E/%3C/text%3E%3Ctext x='10.8' y='21.36'%3E/%3C/text%3E%3Ctext x='18' y='21.36'%3E/%3C/text%3E%3Ctext x='46.8' y='33.36'%3E/%3C/text%3E%3Ctext x='54' y='33.36'%3E/%3C/text%3E%3Ctext x='3.6' y='33.36'%3E/%3C/text%3E%3Ctext x='10.8' y='33.36'%3E/%3C/text%3E%3Ctext x='39.6' y='45.36'%3E/%3C/text%3E%3Ctext x='46.8' y='45.36'%3E/%3C/text%3E%3Ctext x='54' y='45.36'%3E/%3C/text%3E%3Ctext x='3.6' y='45.36'%3E/%3C/text%3E%3Ctext x='32.4' y='57.36'%3E/%3C/text%3E%3Ctext x='39.6' y='57.36'%3E/%3C/text%3E%3Ctext x='46.8' y='57.36'%3E/%3C/text%3E%3Ctext x='54' y='57.36'%3E/%3C/text%3E%3Ctext x='25.2' y='69.36'%3E/%3C/text%3E%3Ctext x='32.4' y='69.36'%3E/%3C/text%3E%3Ctext x='39.6' y='69.36'%3E/%3C/text%3E%3Ctext x='46.8' y='69.36'%3E/%3C/text%3E%3Ctext x='18' y='81.36'%3E/%3C/text%3E%3Ctext x='25.2' y='81.36'%3E/%3C/text%3E%3Ctext x='32.4' y='81.36'%3E/%3C/text%3E%3Ctext x='39.6' y='81.36'%3E/%3C/text%3E%3Ctext x='10.8' y='93.36'%3E/%3C/text%3E%3Ctext x='18' y='93.36'%3E/%3C/text%3E%3Ctext x='25.2' y='93.36'%3E/%3C/text%3E%3Ctext x='32.4' y='93.36'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E");
   --ss-display: var(--font-big-shoulders), 'Arial Narrow', sans-serif;
   --ss-body: var(--font-barlow), 'Helvetica Neue', Arial, sans-serif;
   --ss-mono: var(--font-mono);
@@ -61,6 +74,53 @@
 .site-header.is-home .brand .logo-dark { display: block; }
 .site-header.is-home .mega, .site-header.is-home .mobile-nav { padding-left: max(clamp(20px, 3.9vw, 56px), calc((100% - 1328px) / 2)); padding-right: max(clamp(20px, 3.9vw, 56px), calc((100% - 1328px) / 2)); }
 
+/* The menu in the page's language (2026-12-03, Navin: the menu and the footer in sync with the design philosophy; then a
+   normal dropdown with a 3D cube for each option, and a pattern on hover): the bar closes on a typed rule of `-`; an item
+   with options ends in a typed `+` (`-` open, orange). A hovered item lies on typed `/` in paper, an open one on orange.
+   Its options drop down under it (MenuDropdown, `dd`): one plain list on the bar's ground with an orange top rule, each row
+   the option's cube (menu-cube.ts: its code printed on the face, K7 Seventh Sense's editions solid) and its name; a group
+   under its label and count; two columns past nine lines. A hovered or focused row lies on orange `/` and its cube's top
+   turns orange. The phone list keeps its own: `>` before an item, `|-` before a column, counts in brackets, on a field of
+   typed dots closed by a strip of orange `/`; the Menu button a small shaded block. The shared tiles: --ss-rule,
+   --ss-dots-faint, --ss-strip, --ss-hatch-paper, --ss-hatch-orange. */
+.ss, .site-header.is-home { --ss-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.4' text-anchor='middle'%3E%3Ctext x='4' y='7.5'%3E-%3C/text%3E%3C/g%3E%3C/svg%3E"); --ss-dots-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.22' text-anchor='middle'%3E%3Ctext x='6' y='8'%3E.%3C/text%3E%3C/g%3E%3C/svg%3E"); --ss-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23EC6A23' fill-opacity='0.9' text-anchor='middle'%3E%3Ctext x='4' y='11'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E"); --ss-hatch-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.3' text-anchor='middle'%3E%3Ctext x='4' y='10'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E"); --ss-hatch-orange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23EC6A23' fill-opacity='0.55' text-anchor='middle'%3E%3Ctext x='4' y='10'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E"); --ss-type-slash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.28' text-anchor='middle'%3E%3Ctext x='6' y='10'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.site-header.is-home { border-bottom-color: transparent; background-image: var(--ss-rule); background-position: left bottom; background-size: 8px 6px; background-repeat: repeat-x; }
+.site-header.is-home .main-nav .chev { width: auto; height: auto; border: 0; transform: none; font-family: var(--font-mono); font-style: normal; font-size: 13px; font-weight: 700; line-height: 1; opacity: .55; }
+.site-header.is-home .main-nav .chev::before { content: '+'; }
+.site-header.is-home .main-nav [aria-expanded="true"] .chev { opacity: 1; color: var(--logo-orange); }
+.site-header.is-home .main-nav [aria-expanded="true"] .chev::before { content: '-'; }
+.site-header.is-home .mobile-nav a { justify-content: flex-start; gap: 12px; border-bottom: 0; background-image: var(--ss-rule); background-position: left bottom; background-size: 8px 6px; background-repeat: repeat-x; }
+.site-header.is-home .mobile-nav a > :last-child:not(:first-child) { margin-left: auto; }
+.site-header.is-home .mobile-nav { border-bottom: 0; background-image: var(--ss-strip), var(--ss-dots-faint); background-position: left bottom, 0 0; background-size: 8px 14px, 12px 12px; background-repeat: repeat-x, repeat; }
+.site-header.is-home .mobile-nav a::before { content: '>'; flex: none; font-family: var(--font-mono); font-size: 14px; font-weight: 700; opacity: .45; }
+.site-header.is-home .mobile-nav .label:not(:empty)::before { content: '['; }
+.site-header.is-home .mobile-nav .label:not(:empty)::after { content: ']'; }
+.site-header.is-home .mobile-nav a.sub::before { content: '|-'; }
+.site-header.is-home .mobile-nav a[aria-current]::before { opacity: 1; color: var(--logo-orange); }
+.site-header.is-home .mobile-nav .label:not(:empty) { color: var(--logo-orange); opacity: 1; }
+.site-header.is-home .mobile-nav { padding-bottom: 38px; }
+.site-header.is-home .main-nav { align-self: stretch; }
+.site-header.is-home .main-nav button::after, .site-header.is-home .main-nav > a:not(.nav-cta)::after { display: none; }
+.site-header.is-home .main-nav button::before, .site-header.is-home .main-nav > a:not(.nav-cta)::before { content: ''; position: absolute; inset: 0 -10px; z-index: -1; background: var(--ss-hatch-paper) 0 0 / 8px 12px; opacity: 0; }
+.site-header.is-home .main-nav button:hover::before, .site-header.is-home .main-nav > a:not(.nav-cta):hover::before { opacity: 1; }
+.site-header.is-home .main-nav [aria-expanded="true"]::before { opacity: 1; background-image: var(--ss-hatch-orange); }
+.site-header.is-home .dd-item { position: relative; align-self: stretch; display: flex; align-items: center; }
+.site-header.is-home .dd { position: absolute; top: calc(100% + 1px); left: -12px; z-index: 2; box-sizing: border-box; width: 360px; padding: 4px 8px 10px; background: var(--bg); border: 1px solid rgba(244, 243, 240, 0.22); border-top: 2px solid var(--logo-orange); white-space: normal; }
+.site-header.is-home .dd.is-wide { width: 700px; columns: 2; column-gap: 12px; }
+.site-header.is-home .dd.is-wider { width: 1040px; columns: 3; }
+.site-header.is-home .dd { max-width: calc(100vw - 32px); max-height: calc(100dvh - var(--header-h) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+.site-header.is-home .dd-group:not(:first-child):not(:has(> .dd-label))::before { content: ''; display: block; margin: 6px 10px 4px; border-top: 1px solid rgba(244, 243, 240, 0.25); }
+.site-header.is-home .dd-group { break-inside: avoid; padding-bottom: 4px; }
+.site-header.is-home .dd-label { display: flex; justify-content: space-between; gap: 12px; margin: 0 10px 4px; padding: 10px 0 6px; border-bottom: 1px solid rgba(244, 243, 240, 0.25); font-weight: 700; }
+.site-header.is-home .dd-label > span + span { color: var(--logo-orange); }
+.site-header.is-home .dd-row { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 3px 10px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--fg); text-decoration: none; }
+.site-header.is-home .dd-row:hover, .site-header.is-home .dd-row:focus-visible { background: #1b1d20 var(--ss-hatch-orange) 0 0 / 8px 12px; color: var(--fg); outline: none; }
+.site-header.is-home .dd-row:hover .dd-cube, .site-header.is-home .dd-row:focus-visible .dd-cube { --mc-top: var(--logo-orange); }
+.site-header.is-home .dd-cube { flex: none; width: 44px; }
+.site-header.is-home .dd-cube svg { display: block; width: 100%; height: auto; }
+.site-header.is-home .hdr-tools .menu-btn { --d: 6px; --edge: rgba(244, 243, 240, 0.5); --face: #1b1d20; --tex-top: var(--ss-hv-paper); --tex-side: var(--ss-hh-paper); color: var(--fg); box-shadow: none; }
+.site-header.is-home .hdr-tools .menu-btn:hover { --face: var(--fg); --top: #1b1d20; --side: #1b1d20; color: var(--bg); }
+
 /* ---------- Type and shared parts ---------- */
 .ss .m-wrap { box-sizing: content-box; max-width: 1328px; margin: 0 auto; padding: 0 var(--ss-gutter); }
 .ss .m-d { font-family: var(--ss-display); font-weight: 900; text-transform: uppercase; font-optical-sizing: auto; }
@@ -95,30 +155,26 @@
 
 /* ---------- Seams between sections ---------- */
 .ss .ss-cut { --at: 62%; --a: var(--ss-charcoal); --b: var(--ss-orange); position: relative; height: 72px; background: var(--ss-black); }
-.ss .ss-cut.is-contact { --at: 34%; --a: var(--ss-orange); --b: var(--ss-paper); }
+/* Out of Customers, a light section: the cut carries its paper and dots on (laid from the top, as the section's are laid from
+   its bottom, so the rows run unbroken), with the ink sliver beside the orange. */
+.ss .ss-cut.is-contact { --at: 34%; --a: var(--ss-orange); --b: var(--ss-ink); background-color: var(--ss-paper); background-image: var(--ss-dots-ink); background-size: 22px 22px; }
 .ss .ss-cut > span { position: absolute; top: 0; height: 100%; }
 .ss .ss-cut-a { left: 0; width: 100%; background: var(--a); clip-path: polygon(0 0, calc(var(--at) + 33px) 0, var(--at) 100%, 0 100%); }
 .ss .ss-cut-b { left: calc(var(--at) + 10px); width: 47px; background: var(--b); clip-path: polygon(33px 0, 47px 0, 14px 100%, 0 100%); }
-.ss .ss-march { height: 40px; background-color: var(--ss-black); background-image: repeating-linear-gradient(114.6deg, rgba(244, 243, 240, 0.5) 0 2px, transparent 2px 12px); }
-.ss .ss-hatch { height: 48px; background-color: var(--ss-black); background-image: repeating-linear-gradient(114.6deg, var(--ss-ink) 0 16px, transparent 16px 40px); }
-.ss .ss-hatch.is-back { background-image: repeating-linear-gradient(65.4deg, var(--ss-ink) 0 16px, transparent 16px 40px); }
-.ss .ss-hatch.is-end { height: 24px; background-color: var(--ss-orange); }
-.ss .ss-ruler { height: 28px; background-color: var(--ss-ink); background-image: repeating-linear-gradient(90deg, rgba(244, 243, 240, 0.6) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, rgba(244, 243, 240, 0.6) 0 1px, transparent 1px 60px); background-size: 100% 10px, 100% 24px; background-repeat: no-repeat; background-position: 0 100%, 0 100%; }
-.ss .ss-halftone { background: var(--ss-black); }
-.ss .ss-halftone > div { height: 14px; background-size: 14px 14px; }
-.ss .ss-halftone > div:nth-child(1) { background-image: radial-gradient(circle, var(--ss-charcoal) 6.6px, transparent 7.1px); }
-.ss .ss-halftone > div:nth-child(2) { background-image: radial-gradient(circle, var(--ss-charcoal) 5.2px, transparent 5.7px); }
-.ss .ss-halftone > div:nth-child(3) { background-image: radial-gradient(circle, var(--ss-charcoal) 3.9px, transparent 4.4px); }
-.ss .ss-halftone > div:nth-child(4) { background-image: radial-gradient(circle, var(--ss-charcoal) 2.6px, transparent 3.1px); }
-.ss .ss-halftone > div:nth-child(5) { background-image: radial-gradient(circle, var(--ss-charcoal) 1.3px, transparent 1.8px); }
-.ss .ss-wire { position: relative; height: 56px; background: var(--ss-ink); overflow: hidden; }
-.ss .ss-wire > div { position: absolute; left: 0; width: 100%; height: 6px; }
-.ss .ss-wire .m-flag { top: 16px; color: var(--ss-orange); }
-.ss .ss-wire .m-stream { top: 30px; color: rgba(244, 243, 240, 0.55); }
+.ss .ss-march { height: 40px; display: flex; align-items: center; overflow: hidden; background: var(--ss-black); color: var(--ss-paper); }
+.ss .ss-march pre { font-size: 16px; }
+.ss .ss-hatch { height: 48px; background-color: var(--ss-black); background-image: var(--ss-tex-hatch); background-size: 76.8px 128px; }
+.ss .ss-hatch.is-back { background-image: var(--ss-tex-hatch-back); }
+.ss .ss-hatch.is-end { height: 24px; background-color: var(--ss-orange); background-image: var(--ss-tex-hatch-end); background-size: 57.6px 96px; }
+.ss .ss-ruler { height: 28px; display: flex; align-items: flex-end; overflow: hidden; background: var(--ss-ink); color: var(--ss-paper); }
+.ss .ss-ruler pre { font-size: 12px; line-height: 12px; padding-bottom: 2px; }
+.ss .ss-halftone { overflow: hidden; background: var(--ss-black); color: var(--ss-orange-mild); }
+.ss .ss-halftone pre { font-size: 14px; line-height: 14px; font-weight: 700; }
+.ss .ss-wire { height: 56px; display: flex; align-items: center; overflow: hidden; background: var(--ss-ink); color: var(--ss-paper); }
+.ss .ss-wire pre { font-size: 14px; line-height: 16px; }
 
 /* ---------- 00 · Hero ---------- */
-.ss .ss-hero { position: relative; background-image: radial-gradient(circle, rgba(244, 243, 240, 0.2) 1.2px, transparent 1.8px); background-size: 22px 22px; }
-.ss .ss-hero .m-sweep { position: absolute; inset: 0; color: var(--ss-orange); }
+.ss .ss-hero { position: relative; background-image: var(--ss-grid-paper); background-size: 22px 22px; }
 .ss .ss-hero-in { position: relative; padding-top: 24px; padding-bottom: 28px; }
 .ss .ss-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 .ss .ss-live { display: inline-flex; align-items: center; gap: 12px; }
@@ -130,18 +186,6 @@
 .ss .ss-h1 > .m-in1 { display: block; }
 .ss .ss-h1 > .m-in2 { display: flex; align-items: baseline; gap: 0.05em; }
 .ss .ss-h1 .m-slash { width: 0.47em; height: 0.71em; flex: none; }
-/* The scan that sweeps the outlined word: a copy of the word painted with a moving gradient, kept out of the text and the name. */
-.ss .ss-sense { position: relative; }
-.ss .ss-sense::after {
-  content: attr(data-text);
-  content: attr(data-text) / '';
-  position: absolute; left: 0; top: 0;
-  color: transparent; -webkit-text-stroke: 0 transparent;
-  background-image: linear-gradient(114.6deg, transparent 40%, var(--ss-orange) 46%, var(--ss-paper) 50%, transparent 55%);
-  background-size: 300% 100%; background-repeat: no-repeat;
-  -webkit-background-clip: text; background-clip: text;
-  animation: m-scanx 4.5s cubic-bezier(.7, 0, .2, 1) 1.2s infinite;
-}
 .ss .ss-hero-side { flex: 1 1 320px; max-width: 480px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 12px 0 8px; }
 .ss .ss-hero-claim { margin: 0; font-weight: 800; font-size: clamp(34px, 3.9vw, 56px); line-height: 0.94; }
 .ss .ss-hero-text { margin: 0; font-size: 17px; line-height: 1.5; }
@@ -157,79 +201,163 @@
 @media (max-width: 560px) {
   .ss .ss-actions > .ss-btn { flex: 1 1 100%; justify-content: center; }
 }
-.ss .m-feeds { margin-top: 24px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; border: 2px solid var(--ss-paper); background: var(--ss-paper); }
-.ss .ss-feed { padding: 10px 12px 12px; background: var(--ss-black); }
-.ss .ss-feed .m-mono { font-size: 10px; }
-.ss .ss-feed-track { margin-top: 8px; height: 8px; background: rgba(244, 243, 240, 0.18); }
-.ss .ss-feed-track .m-bar { background: var(--ss-paper); }
-.ss .ss-feed-hold { margin-top: 8px; height: 8px; background: var(--ss-orange); }
+/* The feeds as dark shaded blocks, each with a tower of cubes for its level (2026-12-03, Navin: the hero's animation in
+   the puzzle's 3D cubes; hatch.ts, towerFrame): the block the flow's (ss-block) in black, its top and side hatched in faint
+   paper; the tower up to four cubes, rising and falling a cube a step; the seventh four solid cubes with orange tops,
+   steady. Seven to a row from a 1180px column, four from 640px, two below, the seventh spanning what its row leaves. */
+.ss .ss-feeds { margin-top: 24px; container-type: inline-size; }
+.ss .ss-feedlist { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+/* White (2026-12-03, Navin: the hero's cube boxes white): paper fronts with ink edges and ink hatching on the top and side, as the
+   puzzle's cubes; the seventh the page's one solid block, ink with an orange top and paper edges, its label orange. */
+.ss .ss-block.ss-feed { --d: 8px; --face: var(--ss-paper); --edge: var(--ss-ink); display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 70px; padding: 8px 10px 6px; color: var(--ss-ink); }
+.ss .ss-feed .m-mono { align-self: flex-start; font-size: 10px; min-width: 0; }
+.ss .ss-block.ss-feed.is-seventh { --face: var(--ss-ink); --edge: var(--ss-paper); --top: var(--ss-orange); --side: var(--ss-black); --tex-top: none; --tex-side: none; color: var(--ss-paper); }
+.ss .ss-feed.is-seventh .m-mono { color: var(--ss-orange); }
+.ss .ss-tower { flex: none; }
+.ss .ss-tower pre { line-height: 0; }
+.ss .ss-tower svg { display: block; }
+@container (max-width: 1179.98px) {
+  .ss .ss-feedlist { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ss .ss-feed.is-seventh { grid-column: span 2; }
+}
+@container (max-width: 639.98px) {
+  .ss .ss-feedlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ---------- 01 · The puzzle ---------- */
 .ss .ss-puzzle { --ss-bg: var(--ss-charcoal); background: var(--ss-charcoal); }
 .ss .ss-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 48px 72px; align-items: center; }
 .ss .ss-puzzle .ss-lede { margin-top: 28px; }
 .ss .ss-puzzle .ss-lede + .ss-lede { margin-top: 16px; font-weight: 600; }
-.ss .ss-puzzle-art { width: 100%; max-width: 500px; margin: 0 auto; }
-.ss .ss-puzzle-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ss .ss-puzzle-art { width: 100%; max-width: 480px; margin: 0 auto; }
+/* The cubes fold, hatched after the references' Blueprint (2026-12-03; hatch.ts, puzzleFrame, on the page's clock): nine
+   isometric cubes, paper with ink outlines and hatched sides, loose, snapped into one block, the side columns sliding
+   into the middle, then the back and front rows; the one left grows into the solid cube, ink with an orange top; then it
+   unfolds. Reduced motion keeps the solid cube. */
+.ss .ss-cubes pre { line-height: 0; }
+.ss .ss-cubes svg { display: block; width: 100%; height: auto; }
 .ss .ss-ends { display: flex; justify-content: space-between; gap: 16px; padding-top: 4px; }
 
 /* ---------- 02 · How it works ---------- */
-.ss .ss-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px 72px; align-items: stretch; }
-.ss .ss-how-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-.ss .ss-how-copy .ss-lede { margin-top: 20px; max-width: 28em; }
-.ss .ss-count { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 18px; padding-top: 20px; border-top: 4px solid var(--ss-paper); }
-.ss .ss-count-n { font-size: clamp(52px, 7.2vw, 104px); line-height: 0.8; }
-.ss .ss-count-n.is-signal { color: var(--ss-orange); }
-.ss .ss-count .m-mono { margin-top: 10px; }
-.ss .ss-count > svg { flex: none; margin-bottom: 36px; }
-.ss .ss-src-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
-.ss .m-src { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; border: 2px solid var(--ss-paper); background: var(--ss-paper); }
-.ss .m-src > div { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; background: var(--ss-black); }
-.ss .m-src .m-mono { font-size: 11px; }
-.ss .ss-px { width: 8px; height: 8px; flex: none; background: var(--ss-paper); }
-.ss .ss-funnel { height: 32px; clip-path: polygon(0 0, 100% 0, calc(50% + 14px) 100%, calc(50% - 14px) 100%); background-image: repeating-linear-gradient(180deg, rgba(244, 243, 240, 0.5) 0 2px, transparent 2px 10px); }
-.ss .ss-step { width: 100%; margin: 0 auto; padding: 12px 44px 14px 18px; background: var(--ss-charcoal); clip-path: var(--ss-cut-s); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
-.ss .ss-step.is-platform { width: max(90%, min(100%, 300px)); background: var(--ss-paper); color: var(--ss-ink); }
-.ss .ss-step.is-soc { width: max(80%, min(100%, 300px)); background: var(--ss-orange); color: var(--ss-on-orange); }
-.ss .ss-step-name { display: flex; align-items: baseline; gap: 10px; flex: 0 0 auto; min-width: min(190px, 100%); }
-.ss .ss-step-name .m-d { font-weight: 800; font-size: clamp(28px, 2.4vw, 34px); line-height: 1; }
-.ss .ss-step p { margin: 0; flex: 1 1 240px; font-size: 15px; line-height: 1.45; }
-.ss .ss-step.is-soc p { font-weight: 500; }
-.ss .ss-drop { position: relative; height: 28px; }
-.ss .ss-drop::before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 100%; background: rgba(244, 243, 240, 0.35); }
-.ss .ss-drop .m-mono { position: absolute; left: calc(50% + 16px); top: 7px; }
-.ss .m-fall { position: absolute; left: calc(50% - 3px); top: 0; width: 6px; height: 6px; background: var(--ss-paper); animation: m-fall 1.4s linear infinite; }
-.ss .m-fall.is-signal { background: var(--ss-orange); }
-.ss .m-fs { animation-name: m-falls; }
-.ss .m-f1 { animation-delay: -0.35s; }
-.ss .m-f2 { animation-delay: -0.7s; }
-.ss .m-f3 { animation-delay: -1.05s; }
-.ss .ss-verdict { display: flex; align-items: center; justify-content: center; gap: 14px; }
-.ss .ss-verdict > span:first-child { width: 22px; height: 22px; flex: none; background: var(--ss-orange); }
-.ss .ss-verdict .m-d { font-weight: 800; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; }
-
+/* A bowling rack in reverse, in cubes (2026-12-03, Navin: a total redesign; pins come into layers and settle on one;
+   hatch.ts, rackFrame, RACK): the drawing on the left, the legend on the right, one column below 960px with the drawing
+   first. On the rack eight pins drop into the back row, slide forward in three groups and settle as three bigger pins,
+   which settle again as one, the solid pin with its orange head; it lifts away and the next rack comes in. The legend
+   names each layer (8 sources in, 3 stages, 1 verdict out), its marker lit orange while its layer stands (rackMarkFrame,
+   the same step as the drawing). */
+.ss .ss-rack { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; }
+.ss .ss-rack-art { max-width: 680px; align-self: start; position: sticky; top: 96px; }
+.ss .ss-rack-art pre { line-height: 0; }
+.ss .ss-rack-art svg { display: block; width: 100%; height: auto; }
+/* The legend as three panels (2026-12-03, Navin: clear sections, readable, in white with ASCII patterns, varying row
+   patterns and shades, standing up to the drawing): the section a light one (ss-light: paper and the typed + grid); each
+   layer its own shade and its own typed pattern, the words on solid ground: the sources a light warm grey under a field
+   of dots, their names on tags; the stages a deeper grey under rows of colons, each stage on its own paper plate; the
+   verdict the ink panel under faint slashes, its words large and orange. Each panel opens with its number, its label and
+   a rule; the markers keep the drawing's time. */
+.ss { --ss-pat-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%230B0C0D' fill-opacity='0.45' text-anchor='middle'%3E%3Ctext x='6' y='8'%3E.%3C/text%3E%3C/g%3E%3C/svg%3E"); --ss-pat-cols: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='18'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%230B0C0D' fill-opacity='0.3' text-anchor='middle'%3E%3Ctext x='7' y='13'%3E:%3C/text%3E%3C/g%3E%3C/svg%3E"); --ss-pat-slash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cg font-family='IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace' font-size='12' font-weight='700' fill='%23F4F3F0' fill-opacity='0.13' text-anchor='middle'%3E%3Ctext x='4' y='12'%3E/%3C/text%3E%3Ctext x='12' y='12'%3E/%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.ss .ss-rack-key { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ss .ss-layer { padding: 14px 18px 18px; background-color: var(--shade); background-image: var(--pat); color: var(--ss-ink); }
+.ss .ss-layer.is-in { --shade: #e9e6df; --pat: var(--ss-pat-dots); }
+.ss .ss-layer.is-read { --shade: #d9d5cc; --pat: var(--ss-pat-cols); }
+.ss .ss-layer.is-out { --shade: var(--ss-ink); --pat: var(--ss-pat-slash); color: var(--ss-paper); }
+.ss .ss-layer-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid currentColor; }
+.ss .ss-layer-n { font-size: 52px; line-height: 0.8; }
+.ss .ss-layer.is-out .ss-layer-n { color: var(--ss-orange); }
+.ss .ss-layer-head .m-mono { background: var(--shade); padding: 0 4px; }
+.ss .ss-layer-head .ss-mark { margin-left: auto; }
+.ss .ss-mark { flex: none; }
+.ss .ss-mark pre { font-size: 16px; font-weight: 700; }
+.ss .ss-srcnames { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ss .ss-srcnames li { padding: 5px 8px; background: var(--ss-paper); font-size: 11px; font-weight: 700; }
+.ss .ss-stagelist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ss .ss-stagelist > li { display: flex; gap: 12px; align-items: baseline; padding: 10px 14px 12px; background: var(--ss-paper); }
+.ss .ss-stage-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ss .ss-stage-head .m-d { font-weight: 800; font-size: 26px; line-height: 1; }
+.ss .ss-hand { margin-left: auto; opacity: 0.6; }
+.ss .ss-stagelist p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; }
+.ss .ss-verdict-word { margin: 0; font-weight: 800; font-size: clamp(36px, 3.6vw, 52px); line-height: 0.95; color: var(--ss-orange); }
+@media (max-width: 480px) { .ss .ss-srcnames { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 959px) {
+  .ss .ss-rack { grid-template-columns: minmax(0, 1fr); }
+  .ss .ss-rack-art { position: static; margin: 0 auto; width: 100%; }
+}
+/* The shaded block (2026-12-03, Navin: box shade like the puzzle; first for How it works' boxes, now the hero's feeds): the
+   front its content in paper with an ink outline, a top face lightly hatched and a right side densely, each --d deep,
+   skewed 45° from the front's edges (pseudo-elements; their hatches turn with the skew to lean as the cubes' do). The
+   SOC is the puzzle's last cube, solid: ink, an orange top, a dark side, paper edges. The verdict orange, hatched in ink. */
+.ss, .site-header.is-home { --ss-hv-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1.5' width='1' height='4' fill='%23F4F3F0' fill-opacity='0.45'/%3E%3C/svg%3E"); --ss-hv: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1.5' width='1' height='4' fill='%230B0C0D'/%3E%3C/svg%3E"); --ss-hh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect y='1' width='3' height='1' fill='%230B0C0D'/%3E%3C/svg%3E"); --ss-hh-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect y='1' width='3' height='1' fill='%23F4F3F0' fill-opacity='0.55'/%3E%3C/svg%3E"); }
+.ss .ss-block, .site-header.is-home .menu-btn { --d: 12px; --edge: var(--ss-ink); --face: var(--ss-paper); position: relative; box-sizing: border-box; margin: var(--d) var(--d) 0 0; background: var(--face); color: var(--ss-ink); border: 1.4px solid var(--edge); }
+.ss .ss-block::before, .site-header.is-home .menu-btn::before { content: ''; position: absolute; left: -1.4px; right: -1.4px; bottom: calc(100% + 1.4px); height: var(--d); box-sizing: border-box; border: 1.4px solid var(--edge); border-bottom: 0; background: var(--top, var(--face)) var(--tex-top, var(--ss-hv)); transform: skewX(-45deg); transform-origin: 0 100%; }
+.ss .ss-block::after, .site-header.is-home .menu-btn::after { content: ''; position: absolute; top: -1.4px; bottom: -1.4px; left: calc(100% + 1.4px); width: var(--d); box-sizing: border-box; border: 1.4px solid var(--edge); border-left: 0; background: var(--side, var(--face)) var(--tex-side, var(--ss-hh)); transform: skewY(-45deg); transform-origin: 0 0; }
 /* ---------- 03 · The platform ---------- */
 .ss .ss-platform { --ss-bg: var(--ss-ink); background: var(--ss-ink); }
 .ss .ss-platform .ss-lede { max-width: 22em; }
 /* Each card spans two rows of the grid, its art and its body, on a subgrid: the arts of a row step up from one bottom line
    and the bodies share one height, the tallest card's, so their tops stay level whatever their tags take. The 16px between
    rows of cards (when they wrap) is each card's bottom margin, taken back under the last row. */
-.ss .ss-jobs { margin: 28px 0 -16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); column-gap: 16px; row-gap: 0; }
+/* The four jobs on one orange band (2026-12-03, in place of the 80–176px staircase): the panels are one size and one
+   orange, each job told by its ink texture at about a quarter cover on one 28px module (devices, vaults, the 7's
+   hatching, a checklist), centred on the panel, and by one paper pixel in an orange clearing of two cells at the same
+   place in every panel, so the four pixels make one level line. Four cells tall.
+   Plain orange gutters over the gaps between the cards keep a row's band whole; the row's last panel takes the 7's cut.
+   Columns: one, two from 600px, four from 1180px (where the old auto-fit went to four). */
+.ss .ss-jobs { --ss-band: 112px; margin: 28px 0 -16px; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 16px; row-gap: 0; }
 .ss .ss-jobs > div { grid-row: span 2; display: grid; grid-template-rows: subgrid; margin-bottom: 16px; }
-.ss .ss-job-art { align-self: end; position: relative; clip-path: polygon(0 0, calc(100% - 37px) 0, 100% 80px, 100% 100%, 0 100%); }
-.ss .ss-job-art > svg { position: absolute; top: 0; left: 0; }
-.ss .ss-job-art > span { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; background: var(--ss-paper); outline: 12px solid var(--ss-orange); }
+.ss .ss-job-art { position: relative; height: var(--ss-band); background: var(--ss-orange); clip-path: polygon(0 0, calc(100% - 37px) 0, 100% 80px, 100% 100%, 0 100%); }
+/* Each panel's texture typed (2026-12-03, Navin: an ASCII touch for the orange band; ascii.ts, bandHTML): devices [],
+   vaults [#] in a running bond, the 7's lean in /, a checklist [x] ------, in ink at 16px on the band's 28px module (four
+   rows), whole tokens only, measured to the panel and centred on it, so none is cut at an edge and the pixel's clearing
+   sits on the middle of the pattern (ascii.ts, bandFrame; still, only the fit is measured). */
+.ss .ss-ascii.ss-job-tex { position: absolute; inset: 0; overflow: hidden; }
+.ss .ss-ascii.ss-job-tex > pre { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font-size: 16px; font-weight: 700; line-height: 28px; color: var(--ss-ink); }
+.ss .ss-job-art > span { position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; background: var(--ss-paper); outline: 12px solid var(--ss-orange); }
+.ss .ss-job-art::after { content: ''; position: absolute; top: 0; left: 100%; width: 16px; height: 100%; background: var(--ss-orange); display: none; }
+@media (min-width: 600px) {
+  .ss .ss-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ss .ss-jobs > div:nth-child(odd) .ss-job-art { clip-path: none; }
+  .ss .ss-jobs > div:nth-child(odd) .ss-job-art::after { display: block; }
+}
+@media (min-width: 1180px) {
+  .ss .ss-jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ss .ss-jobs > div:nth-child(n) .ss-job-art { clip-path: none; }
+  .ss .ss-jobs > div:nth-child(n) .ss-job-art::after { display: block; }
+  .ss .ss-jobs > div:nth-child(4n) .ss-job-art { clip-path: polygon(0 0, calc(100% - 37px) 0, 100% 80px, 100% 100%, 0 100%); }
+  .ss .ss-jobs > div:nth-child(4n) .ss-job-art::after { display: none; }
+}
 .ss .ss-job { min-height: 292px; padding: 16px 20px 28px; background: var(--ss-charcoal); clip-path: var(--ss-cut-s); }
 .ss .ss-job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.ss .ss-job-head > svg { flex: none; }
+/* Each job's mark, still, a hatched isometric drawing after the references' Blueprint (2026-12-03, Navin; hatch.ts,
+   jobIconSVG): paper bodies with ink outlines, shaded by line hatching, an orange part where the job acts: the band
+   across the shield, the keyhole in the data's lock, the cube dropping into its place, the tick on the slab. 72px. */
+.ss .ss-job-icon { flex: none; display: block; width: 72px; height: 72px; margin: -4px -4px 0 0; }
+.ss .ss-job-icon > svg { display: block; }
 .ss .ss-job h3 { margin: 6px 0 0; font-size: clamp(28px, 2.3vw, 32px); line-height: 0.96; }
 .ss .ss-job p { margin: 10px 0 0; font-size: 15px; line-height: 1.45; }
-/* What each job covers, one tag each: the artboard's m-tag, a 1px box in paper around mono caps. */
-.ss .ss-tags { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.ss .m-tag { font-family: var(--ss-mono); font-size: 11px; font-weight: 500; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid currentColor; padding: 5px 8px; }
+/* What each job covers, one tag each, in brackets (2026-12-03: the ASCII drawings' language; it was a 1px box). */
+.ss .ss-tags { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.ss .m-tag { font-family: var(--ss-mono); font-size: 11px; font-weight: 500; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; }
+.ss .m-tag::before { content: '['; margin-right: 0.15em; opacity: 0.55; }
+.ss .m-tag::after { content: ']'; margin-left: 0.15em; opacity: 0.55; }
+
+/* ---------- Light sections: every fourth, 04 Modules and 08 Customers (2026-12-03) ----------
+   Paper with the hero's and footer's 22px grid (a faint +, typed) printed in ink (--ss-dots-ink), laid from the section's bottom
+   edge so it runs on into a cut below. The type turns ink and an outlined word is an ink outline on paper. What was lit on
+   black inverts: Modules' Core is the ink card, the add-ons the orange block; Customers' receiver stays a dark panel (ink)
+   beside an ink tuner. */
+.ss .ss-light { --ss-bg: var(--ss-paper); background-color: var(--ss-paper); background-image: var(--ss-dots-ink); background-size: 22px 22px; background-position: 0 100%; color: var(--ss-ink); color-scheme: light; }
+.ss .ss-light .m-out { -webkit-text-stroke-color: var(--ss-ink); }
+.ss .ss-light .ss-core { background: var(--ss-ink); color: var(--ss-paper); }
+.ss .ss-light .ss-addons { background: var(--ss-orange); color: var(--ss-on-orange); }
+/* The add-ons stand out as the orange block (2026-12-03, Navin) with their switches stepping inside it: the stud in ink
+   off, in paper on. */
+.ss .ss-light .ss-addon { border-bottom-color: rgba(11, 12, 13, 0.25); }
+.ss .ss-light .ss-scale { border-top-color: var(--ss-ink); background-image: repeating-linear-gradient(90deg, rgba(11, 12, 13, 0.6) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, rgba(11, 12, 13, 0.6) 0 1px, transparent 1px 60px); }
+.ss .ss-light .m-chb { color: var(--ss-ink); }
+.ss .ss-light .m-chb[aria-pressed='true'] { border-top-color: var(--ss-ink); }
+.ss .ss-light .ss-car-panel { background: var(--ss-ink); color: var(--ss-paper); }
 
 /* ---------- 04 · Modules ---------- */
-.ss .ss-modules { background-image: repeating-linear-gradient(114.6deg, rgba(244, 243, 240, 0.06) 0 1px, transparent 1px 16px); }
 .ss .ss-modules .ss-lede { max-width: 20em; }
 .ss .ss-mods { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; }
 .ss .ss-core, .ss .ss-addons { padding: 20px 24px 36px; clip-path: var(--ss-cut-l); }
@@ -243,40 +371,97 @@
 /* content-box as in the design: the hairline sits under the 48px row, not inside it. */
 .ss .ss-addon { box-sizing: content-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid rgba(244, 243, 240, 0.25); }
 .ss .ss-addon .m-d { font-weight: 800; font-size: 22px; line-height: 1.05; }
-.ss .ss-switch { position: relative; flex: none; width: 46px; height: 24px; border: 2px solid var(--ss-paper); }
-.ss .ss-switch > span { position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: var(--ss-orange); }
-.ss .ss-mods-foot { margin-top: 16px; }
+/* An add-on's switch as cubes (2026-12-03, Navin: the puzzle's 3D cubes; hatch.ts, switchCubeFrame): a hatched slab
+   track, a cube knob stepping along it and, home, the puzzle's solid cube with its orange top; each on its own turn. */
+.ss .ss-switch { flex: none; }
+.ss .ss-switch pre { line-height: 0; }
+.ss .ss-switch svg { display: block; }
+.ss .ss-mods-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+/* The add-ons are switches the visitor turns (ModulePicker): each row a button, the name underlined on hover, an orange ring
+   on focus; the switch's cube shows the state. */
+.ss button.ss-addon { appearance: none; width: 100%; margin: 0; padding: 0; background: none; border-width: 0 0 1px; border-style: solid; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ss button.ss-addon:hover .m-d { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.ss button.ss-addon:focus-visible { outline: 2px solid var(--ss-orange); outline-offset: 2px; }
 
 /* ---------- 05 · Industries ---------- */
 .ss .ss-marquee { --ss-bg: var(--ss-charcoal); background: var(--ss-charcoal); border-top: 4px solid var(--ss-ink); overflow: hidden; padding: 18px 0 10px; }
 .ss .ss-marquee .m-mq { font-size: clamp(48px, 5.8vw, 84px); line-height: 0.9; white-space: nowrap; }
 .ss .ss-marquee .m-out { flex: none; padding-right: 0.3em; }
-.ss .ss-industries { background: var(--ss-charcoal); }
-.ss .ss-industries .ss-head { gap: 24px 48px; }
-.ss .ss-industries .ss-h2 { font-size: clamp(40px, 5vw, 72px); }
-.ss .ss-industries .ss-lede { max-width: 20em; }
+/* The orange section, milder (2026-12-03): the light orange with thick bands at the 7's angle printed tone on tone in ink, ink
+   type; every card led by its glyph at 96px (three times the drawing's 32, so every edge stays on the pixel) with the orange
+   offset: the industries in ink on paper cards, Not on the list? a speech bubble in paper on the one ink card. Nothing here
+   moves but a card lifting under the pointer. */
+.ss .ss-industries { --ss-bg: var(--ss-orange-mild); background-color: var(--ss-orange-mild); background-image: var(--ss-tex-bands); background-size: 76.8px 128px; color: var(--ss-ink); }
+/* The headline on two lines at the sections' size, its second clause outlined as elsewhere; on the stripes the outline is
+   open (no fill to hide the bands), 2px of ink, the width the 4px stroke shows where a fill covers its inner half. The lede
+   stands at the headline's top right, its first line on the caps of the first, wherever the two sit side by side. */
+.ss .ss-industries .ss-head { align-items: flex-start; gap: 24px 48px; }
+.ss .ss-industries .m-out { color: transparent; -webkit-text-stroke: 2px var(--ss-ink); }
+.ss .ss-industries .ss-lede { max-width: 20em; text-wrap: pretty; }
+@media (min-width: 960px) {
+  .ss .ss-industries .ss-lede { margin-top: 31px; }
+}
 .ss .ss-cards { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
-.ss .ss-card { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 16px 18px 22px; background: var(--ss-black); color: var(--ss-paper); clip-path: var(--ss-cut-s); }
-.ss .ss-card > svg { flex: none; filter: drop-shadow(3px 3px 0 var(--ss-orange)); }
+.ss .ss-card { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 18px 18px 24px; background: var(--ss-paper); color: var(--ss-ink); clip-path: var(--ss-cut-s); }
+/* The sectors' marks in the platform's hatched style, the standard (2026-12-03, Navin; hatch.ts, industryIconSVG): bank,
+   mortarboard, capitol, cross, factory, chip, bag and, on the ink card, the speech bubble; each fitted to its 96px box. */
+.ss .ss-card-icon { display: block; flex: none; width: 96px; height: 96px; margin-bottom: 12px; }
+.ss .ss-card-icon > svg { display: block; }
 .ss .ss-card-name { font-weight: 800; font-size: 28px; line-height: 1; }
 .ss .ss-card-text { font-size: 14px; line-height: 1.45; }
-.ss .ss-card.is-talk { justify-content: space-between; background: var(--ss-orange); color: var(--ss-on-orange); }
-.ss .ss-talk { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+.ss .ss-card.is-talk { background: var(--ss-ink); color: var(--ss-paper); }
+.ss .ss-talk { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
 
 /* ---------- 06 · Accountability ---------- */
-.ss .ss-acc { margin-top: 28px; padding-top: 24px; border-top: 4px solid var(--ss-paper); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; }
-.ss .ss-acc-art { flex: 0 1 360px; }
-.ss .ss-acc-art svg { display: block; width: 100%; height: auto; }
-.ss .ss-acc-art .m-mono { margin-top: 6px; text-align: center; }
-.ss .ss-acc-claim { flex: 1 1 300px; }
-.ss .ss-acc-claim p { margin: 0; font-weight: 800; font-size: clamp(32px, 3.1vw, 44px); line-height: 0.98; }
-.ss .ss-acc-text { flex: 1 1 340px; }
-.ss .ss-acc-text p { margin: 0; }
-.ss .ss-acc-text .ss-btn { margin-top: 24px; padding: 0 24px; font-size: 16px; }
+/* A stage of three (2026-12-03): YOU on the left, ranged right toward the globe; the globe in the middle; K7 on the right,
+   its name in orange; the claim and Why K7 on a closing bar under a 4px rule. Each half of the globe comes in from its own
+   side. One column below 900px: the globe first, then YOU, K7 and the bar, all ranged left. */
+.ss .ss-acc { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px) minmax(0, 1fr); align-items: center; gap: 32px 40px; }
+.ss .ss-acc-side { display: flex; flex-direction: column; gap: 14px; }
+.ss .ss-acc-side.is-you { align-items: flex-end; text-align: right; }
+.ss .ss-acc-side p { margin: 0; max-width: 19em; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.ss .ss-acc-who { font-size: clamp(56px, 6vw, 96px); line-height: 0.8; }
+.ss .ss-acc-side.is-k7 .ss-acc-who { color: var(--ss-orange); }
+.ss .ss-acc-cap { margin-top: 16px; text-align: center; }
+.ss .ss-acc-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-top: 24px; border-top: 4px solid var(--ss-paper); }
+.ss .ss-acc-foot p { margin: 0; max-width: 17em; font-weight: 800; font-size: clamp(32px, 3.1vw, 44px); line-height: 0.98; }
+.ss .ss-acc-foot .ss-btn { padding: 0 24px; font-size: 16px; }
+@media (max-width: 899px) {
+  .ss .ss-acc { grid-template-columns: minmax(0, 1fr); }
+  .ss .ss-acc-stage { order: -1; width: 100%; max-width: 540px; margin: 0 auto; }
+  .ss .ss-acc-side.is-you { align-items: flex-start; text-align: left; }
+}
+/* The bond in cubes (2026-12-03, Navin: a cube-shaded animation; hatch.ts, bondFrame, on the page's clock): YOU's cube in
+   paper, hatched; K7's the puzzle's solid cube (ink, orange top) sliding in on screen and locking against it into one
+   block, an orange seam along the join; then still. Reduced motion shows them locked. */
+.ss .ss-bond { max-width: 400px; margin: 0 auto; }
+.ss .ss-bond pre { line-height: 0; }
+.ss .ss-bond svg { display: block; width: 100%; height: auto; }
 
 /* ---------- 07 · K7 Labs ---------- */
-.ss .ss-labs { --ss-bg: var(--ss-ink); background: var(--ss-ink); }
-.ss .ss-labs-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 20px 72px; align-items: start; }
+.ss .ss-labs { --ss-bg: var(--ss-ink); position: relative; overflow: hidden; background: var(--ss-ink); }
+.ss .ss-labs > .m-wrap { position: relative; }
+/* The dotted globe rising behind the stats (2026-12-03, Navin: after the references; globe-ascii.ts, dotGlobeSVG): a dot
+   matrix of Earth, land at 45%, sea sparse at 12%, an orange rim on the lit edge, still, its top third showing above the
+   section's foot at the right. Drawn in the browser; decoration only. */
+.ss .ss-labs-globe { position: absolute; right: -8%; bottom: -64%; width: min(920px, 78%); pointer-events: none; }
+.ss .ss-labs-globe pre { line-height: 0; }
+.ss .ss-labs-globe svg { display: block; width: 100%; height: auto; }
+@media (max-width: 759px) {
+  .ss .ss-labs-globe { right: -30%; bottom: -30%; width: 130%; }
+}
+/* The top as three parts (2026-12-03, Navin: a static ASCII + lego image to fill the top right): the headline and, under it,
+   the lede and the award on the left; the sample plate on the right beside both (ascii.ts, plateHTML, drawn once on the
+   server, no motion). One column below 960px: headline, plate, then lede and award. */
+.ss .ss-labs-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: 'head plate' 'body plate'; gap: 24px 72px; align-items: start; }
+.ss .ss-labs-head { grid-area: head; }
+.ss .ss-labs-body { grid-area: body; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.ss .ss-labs-plate { grid-area: plate; align-self: center; width: 100%; max-width: 600px; margin: 0; }
+.ss .ss-labs-plate .m-mono { margin-top: 14px; text-align: center; }
+.ss .ss-labs-tray > svg { display: block; width: 100%; height: auto; }
+@media (max-width: 959px) {
+  .ss .ss-labs-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'plate' 'body'; }
+}
 .ss .ss-award { padding: 18px 44px 18px 20px; background: var(--ss-charcoal); display: flex; gap: 18px; align-items: center; clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 100%, 0 100%); }
 .ss .ss-award > svg { flex: none; filter: drop-shadow(3px 3px 0 var(--ss-ink)); }
 .ss .ss-award > span, .ss .ss-award > span > * { display: block; }
@@ -294,7 +479,11 @@
 .ss .ss-car { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 28px 56px; align-items: stretch; }
 .ss .ss-car-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
 .ss .ss-tuner { position: relative; }
-.ss .ss-tuner svg { display: block; }
+.ss .ss-tuner-wave { overflow: hidden; }
+/* The tuner's screen as a transmission in cubes (2026-12-03, Navin: a 3D cube transmission; hatch.ts, transmissionFrame):
+   a wall of shaded cube columns whose heights roll along as a travelling wave, the peaks orange-topped. */
+.ss .ss-tuner-wave pre { line-height: 0; }
+.ss .ss-tuner-wave svg { display: block; width: 100%; height: auto; }
 .ss .ss-scale { height: 26px; border-top: 2px solid var(--ss-paper); background-image: repeating-linear-gradient(90deg, rgba(244, 243, 240, 0.6) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, rgba(244, 243, 240, 0.6) 0 1px, transparent 1px 60px); background-size: 100% 9px, 100% 20px; background-repeat: no-repeat; }
 /* The needle sits over the playing channel: left = (2i + 1) / 2n, set by Customers.client.tsx. */
 .ss .m-needle { position: absolute; top: 0; left: 16.66%; width: 3px; height: 100%; margin-left: -1px; background: var(--ss-orange); transition: left 600ms cubic-bezier(.7, 0, .2, 1); }
@@ -318,7 +507,7 @@
 .ss .ss-car-note { margin: 16px 0 0; }
 
 /* ---------- 09 · Contact ---------- */
-.ss .ss-contact { background-color: var(--ss-orange); background-image: repeating-linear-gradient(114.6deg, rgba(11, 9, 8, 0.12) 0 2px, transparent 2px 20px); color: var(--ss-on-orange); }
+.ss .ss-contact { background-color: var(--ss-orange); background-image: var(--ss-tex-contact); background-size: 21.6px 36px; color: var(--ss-on-orange); }
 .ss .ss-contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px 72px; align-items: start; }
 .ss .ss-contact-row { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
 .ss .ss-contact-row p { margin: 0; max-width: 26em; font-size: 22px; font-weight: 500; line-height: 1.35; }
@@ -351,16 +540,21 @@
 /* ---------- The homepage's footer (the artboard's, fed by the Footer global) ----------
    In place of SiteFooter on this page only: the logo with the mono line, one row per Footer column (an orange slash, the heading
    in the display face, the links on a 40px line), the outlined Seventh / Sense set across the width, the legal on orange. */
-.ss .ss-foot { --ss-bg: var(--ss-ink); position: relative; flex: 1 0 auto; display: flex; flex-direction: column; overflow: hidden; background-color: var(--ss-ink); background-image: radial-gradient(circle, rgba(244, 243, 240, 0.12) 1.2px, transparent 1.8px); background-size: 22px 22px; }
+.ss .ss-foot { --ss-bg: var(--ss-ink); position: relative; flex: 1 0 auto; display: flex; flex-direction: column; overflow: hidden; background-color: var(--ss-ink); background-image: var(--ss-grid-foot); background-size: 22px 22px; }
 /* On the landing's column, as the base bar is (the artboard set this one 56px inside it on wide screens); border-box and the
    gutters in the max-width because a column flex item with auto margins would otherwise shrink to its content. */
 .ss .ss-foot > .m-wrap { position: relative; box-sizing: border-box; width: 100%; max-width: calc(1328px + 2 * var(--ss-gutter)); padding-top: 64px; }
 .ss .ss-foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-bottom: 32px; }
 .ss .ss-foot-top img { display: block; height: 44px; width: auto; }
-.ss .ss-foot-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; border-top: 1px solid rgba(244, 243, 240, 0.3); }
-.ss .ss-foot-row:first-of-type { border-top: 4px solid var(--ss-paper); }
-.ss .ss-foot-row:last-of-type { border-bottom: 1px solid rgba(244, 243, 240, 0.3); }
-.ss .ss-foot-row h2 { flex: 0 0 200px; display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.2; }
+.ss .ss-foot-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+/* Chat with us: the artboard's footer action (the orange cut button); LiveChat loads on the press. The hint under it when a blocker
+   stops the widget, in the page's mono at the paper's muted tone. */
+.ss .ss-chat { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.ss .ss-chat-hint { max-width: 36ch; font-size: 12px; line-height: 1.5; color: rgba(244, 243, 240, 0.72); }
+.ss .ss-foot-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 14px 0; background: var(--ss-rule) left top / 8px 6px repeat-x; }
+.ss .ss-foot-row:first-of-type { border-top: 4px solid var(--ss-paper); background: none; }
+.ss .ss-foot-row:last-of-type { background-image: var(--ss-rule), var(--ss-rule); background-position: left top, left bottom; background-size: 8px 6px; background-repeat: repeat-x; }
+.ss .ss-foot-row h2 { flex: 0 0 224px; display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 800; font-size: 28px; line-height: 1.2; }
 .ss .ss-foot-row h2 svg { flex: none; width: 11px; height: 17px; }
 .ss .ss-foot-links { flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
 .ss .ss-foot-links a { display: inline-flex; align-items: center; min-height: 40px; }
@@ -377,62 +571,52 @@
 .ss .ss-social .licon { width: 22px; height: 22px; }
 .ss .ss-foot-base .licon rect { fill: currentColor; }
 
-/* ---------- Motion (the design's, verbatim) ---------- */
-.ss .m-sweep { background-image: linear-gradient(114.6deg, transparent 42%, currentColor 50%, transparent 58%); background-size: 300% 100%; background-repeat: no-repeat; -webkit-mask-image: radial-gradient(circle, #000 1.6px, transparent 2.2px); mask-image: radial-gradient(circle, #000 1.6px, transparent 2.2px); -webkit-mask-size: 22px 22px; mask-size: 22px 22px; animation: m-sweep 8s linear infinite; }
-@keyframes m-sweep { 0% { background-position: 82% 0; } 72%, 100% { background-position: 16% 0; } }
+/* The footer in the page's language (2026-12-03, Navin: in sync with the design philosophy): typed rules between the rows,
+   a count in brackets after each heading, a `>` before each link (orange on hover), the 7 of seven cubes beside the rows
+   (sevenFrame; out below 640px), the wordmark's letters filled with typed slashes inside their outline, the networks as
+   small shaded blocks on the orange (a hatched top and side 5px deep, in ink). */
+.ss .ss-foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 56px; align-items: center; }
+.ss .ss-foot-art { width: clamp(132px, 12vw, 176px); }
+.ss .ss-foot-art pre { line-height: 0; }
+.ss .ss-foot-art svg { display: block; width: 100%; height: auto; }
+@media (max-width: 639px) {
+  .ss .ss-foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .ss .ss-foot-art { display: none; }
+}
+.ss .ss-foot-n { font-size: 11px; font-weight: 700; color: rgba(244, 243, 240, 0.55); }
+.ss .ss-foot-links a::before { content: '>'; display: inline-block; margin-right: 8px; font-family: var(--ss-mono); font-size: 13px; font-weight: 700; color: rgba(244, 243, 240, 0.4); text-decoration: none; }
+.ss .ss-foot-links a:hover::before { color: var(--ss-orange); }
+.ss .ss-foot-mark .m-out { color: transparent; -webkit-text-fill-color: transparent; background: var(--ss-type-slash) 0 0 / 12px 12px; -webkit-background-clip: text; background-clip: text; -webkit-text-stroke-width: 3px; }
+.ss .ss-socials { gap: 10px; }
+.ss .ss-block.ss-social { --d: 5px; --face: var(--ss-orange); --edge: var(--ss-on-orange); --tex-top: var(--ss-hv); --tex-side: var(--ss-hh); box-shadow: none; color: var(--ss-on-orange); }
+/* ---------- Calls to action (2026-12-03, Navin: many sections had none, a show piece but not functional) ----------
+   Every section ends in a way on: a page that exists (K7 Seventh Sense, Why K7 and Find a partner only once their pages are
+   published; K7 Labs' research pages always) or the enquiry form, opened on the topic the section is about with a first
+   line written in (EnquiryLink). The page's own buttons (the orange cut, the line); on a light section the line in ink.
+   The typed link (`ss-go`) a mono line after an orange `>`, for the smaller doors: a job's card, K7 Labs' pages. */
+.ss .ss-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+.ss .ss-light .ss-btn-line { border-color: var(--ss-ink); color: var(--ss-ink); }
+.ss .ss-go { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 700; }
+.ss .ss-go::before { content: '>'; color: var(--ss-orange); }
+.ss .ss-golist { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.ss .ss-job { display: flex; flex-direction: column; }
+.ss .ss-job .ss-go { align-self: flex-start; margin-top: auto; padding-top: 12px; }
+.ss .ss-verdict-cta { margin-top: 18px; }
+.ss .ss-acc-foot .ss-cta { margin-top: 0; }
+.ss .ss-acc-foot .ss-btn-signal { padding: 0 44px 0 22px; }
+/* ---------- Motion ---------- */
+/* Lego + ASCII (2026-12-03, Navin: one language for every animation, subtly): the drawings that move are monospace
+   characters stepping a whole character at a time on one clock (Ascii.client.tsx, ascii.ts; the globe in Globe.client.tsx).
+   Studs (o) are the lego; dim characters at 45%, orange for what matters. Each rests off screen, and reduced motion keeps
+   the still frame the server draws. What stays CSS: the live pixels' blink, the headline's rise and slash, the marquee. */
+.ss .ss-ascii pre { margin: 0; font-family: var(--ss-mono); font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0; font-variant-ligatures: none; white-space: pre; }
+.ss .ss-ascii.is-fluid { container-type: inline-size; }
+.ss .ss-ascii.is-fluid pre { font-size: calc(100cqw / var(--w) / 0.6); }
+.ss .ss-ascii .a-d { opacity: 0.45; }
+.ss .ss-ascii .a-o { color: var(--ss-orange); }
+.ss .ss-ascii .a-p { color: var(--ss-paper); }
 .ss .m-blink { animation: m-blink 1.4s steps(1) infinite; }
 @keyframes m-blink { 50% { opacity: 0.25; } }
-.ss .m-march { animation: m-march 0.9s linear infinite; }
-@keyframes m-march { to { background-position: 13.2px 0; } }
-.ss .m-pz { transform-box: fill-box; transform-origin: center; animation: m-asm 9s cubic-bezier(.7, 0, .2, 1) infinite; }
-.ss .m-pz1 { --tx: -70px; --ty: -70px; --r: -14deg; }
-.ss .m-pz2 { --tx: 10px; --ty: -88px; --r: 8deg; }
-.ss .m-pz3 { --tx: 84px; --ty: -62px; --r: 17deg; }
-.ss .m-pz4 { --tx: -88px; --ty: 4px; --r: 9deg; }
-.ss .m-pz5 { --tx: 16px; --ty: -8px; --r: -21deg; }
-.ss .m-pz6 { --tx: 92px; --ty: 12px; --r: -11deg; }
-.ss .m-pz7 { --tx: -62px; --ty: 78px; --r: 12deg; }
-.ss .m-pz8 { --tx: -8px; --ty: 92px; --r: -9deg; }
-.ss .m-pz9 { --tx: 72px; --ty: 70px; --r: 15deg; }
-@keyframes m-asm { 0%, 10% { transform: translate(var(--tx), var(--ty)) rotate(var(--r)); } 34%, 88% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(var(--tx), var(--ty)) rotate(var(--r)); } }
-.ss .m-fuse { animation: m-fuse 9s linear infinite; }
-@keyframes m-fuse { 0%, 52% { opacity: 0; } 60%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
-.ss .m-scan { animation: m-scan 2.6s cubic-bezier(.7, 0, .2, 1) infinite; }
-@keyframes m-scan { 0% { transform: translateY(0); } 100% { transform: translateY(38px); } }
-.ss .m-lock { animation: m-lock 3s cubic-bezier(.7, 0, .2, 1) infinite; }
-@keyframes m-lock { 0%, 30% { transform: translateY(-3px); } 40%, 90% { transform: translateY(0); } 100% { transform: translateY(-3px); } }
-.ss .m-drop { animation: m-drop 3s cubic-bezier(.7, 0, .2, 1) infinite; }
-@keyframes m-drop { 0%, 20% { transform: translate(4px, -8px); } 45%, 85% { transform: translate(0, 0); } 100% { transform: translate(4px, -8px); } }
-.ss .m-tick { stroke-dasharray: 18; animation: m-tick 3s cubic-bezier(.7, 0, .2, 1) infinite; }
-@keyframes m-tick { 0%, 20% { stroke-dashoffset: 18; } 50%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 18; } }
-.ss .m-mq { display: flex; width: max-content; animation: m-mq 38s linear infinite; }
-@keyframes m-mq { to { transform: translateX(-50%); } }
-.ss .m-stream { background-image: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 22px); animation: m-stream 1.1s linear infinite; }
-@keyframes m-stream { to { background-position: 22px 0; } }
-.ss .m-flag { background-image: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 286px); animation: m-flag 14.3s linear infinite; }
-@keyframes m-flag { to { background-position: 286px 0; } }
-@keyframes m-falls { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
-@keyframes m-fall { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateY(50px); opacity: 0; } }
-.ss .m-sw { animation: m-sw 11s cubic-bezier(.7, 0, .2, 1) infinite; }
-.ss .m-w2 { animation-delay: 1s; }
-.ss .m-w3 { animation-delay: 2s; }
-.ss .m-w4 { animation-delay: 3s; }
-.ss .m-w5 { animation-delay: 4s; }
-.ss .m-w6 { animation-delay: 5s; }
-.ss .m-w7 { animation-delay: 6s; }
-@keyframes m-sw { 0%, 6% { transform: translateX(0); opacity: 0.4; } 10%, 76% { transform: translateX(22px); opacity: 1; } 82%, 100% { transform: translateX(0); opacity: 0.4; } }
-.ss .m-tl { animation: m-tl 6s cubic-bezier(.7, 0, .2, 1) infinite; }
-.ss .m-tr { animation: m-tr 6s cubic-bezier(.7, 0, .2, 1) infinite; }
-.ss .m-bond { transform-box: fill-box; transform-origin: center; animation: m-bond 6s cubic-bezier(.7, 0, .2, 1) infinite; }
-@keyframes m-tl { 0%, 12% { transform: translateX(-26px); } 34%, 88% { transform: translateX(0); } 100% { transform: translateX(-26px); } }
-@keyframes m-tr { 0%, 12% { transform: translateX(26px); } 34%, 88% { transform: translateX(0); } 100% { transform: translateX(26px); } }
-@keyframes m-bond { 0%, 36% { transform: scaleX(0); } 48%, 86% { transform: scaleX(1); } 92%, 100% { transform: scaleX(0); } }
-.ss .m-rfa { animation: m-rfa 1.1s linear infinite; }
-.ss .m-rfb { animation: m-rfb 3.2s linear infinite; }
-.ss .m-rfc { animation: m-rfc 0.7s linear infinite; }
-@keyframes m-rfa { to { transform: translateX(48px); } }
-@keyframes m-rfb { to { transform: translateX(-96px); } }
-@keyframes m-rfc { to { transform: translateX(32px); } }
 .ss .m-k2 { animation-delay: -0.2s; }
 .ss .m-k3 { animation-delay: -0.9s; }
 .ss .m-k4 { animation-delay: -0.5s; }
@@ -440,32 +624,14 @@
 .ss .m-k6 { animation-delay: -0.35s; }
 .ss .m-k7 { animation-delay: -0.75s; }
 .ss .m-k8 { animation-delay: -1.25s; }
-.ss .m-down { animation: m-down 0.8s linear infinite; }
-@keyframes m-down { to { background-position: 0 10px; } }
+.ss .m-mq { display: flex; width: max-content; animation: m-mq 38s linear infinite; }
+@keyframes m-mq { to { transform: translateX(-50%); } }
 .ss .m-in1 { animation: m-in 0.8s cubic-bezier(.2, .7, .2, 1) both; }
 .ss .m-in2 { animation: m-in 0.8s cubic-bezier(.2, .7, .2, 1) 0.15s both; }
 @keyframes m-in { from { transform: translateY(0.3em); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .ss .m-slash { transform-origin: 50% 100%; animation: m-slash 0.6s cubic-bezier(.7, 0, .2, 1) 0.5s both; }
 @keyframes m-slash { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes m-scanx { 0% { background-position: 85% 0; } 60%, 100% { background-position: 15% 0; } }
-.ss .m-bar { display: block; height: 100%; transform-origin: 0 50%; animation: m-bar 2.6s ease-in-out infinite; }
-.ss .m-b2 { animation-duration: 3.3s; animation-delay: -1.1s; }
-.ss .m-b3 { animation-duration: 2.9s; animation-delay: -0.6s; }
-.ss .m-b4 { animation-duration: 3.7s; animation-delay: -2s; }
-.ss .m-b5 { animation-duration: 2.3s; animation-delay: -1.5s; }
-.ss .m-b6 { animation-duration: 3.1s; animation-delay: -0.3s; }
-@keyframes m-bar { 0% { transform: scaleX(0.2); } 18% { transform: scaleX(0.78); } 34% { transform: scaleX(0.36); } 55% { transform: scaleX(0.92); } 72% { transform: scaleX(0.28); } 88% { transform: scaleX(0.64); } 100% { transform: scaleX(0.2); } }
-.ss .m-hold { animation: m-hold 2.4s ease-in-out infinite; }
-@keyframes m-hold { 50% { opacity: 0.8; } }
 
-/* ---------- Widths ---------- */
-@media (max-width: 1100px) {
-  .ss .m-feeds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ss .m-f7 { grid-column: span 2; }
-}
-@media (max-width: 520px) {
-  .ss .m-src, .ss .m-feeds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (prefers-reduced-motion: reduce) {
   .ss *, .ss *::after { animation: none !important; transition: none !important; }
 }

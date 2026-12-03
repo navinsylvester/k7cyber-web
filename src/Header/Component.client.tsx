@@ -9,6 +9,7 @@ import { Logo } from '@/components/Logo/Logo'
 import { useTheme } from '@/providers/Theme'
 import { linkHref, navHref } from '@/utilities/linkHref'
 import { Icon } from '@/components/k7/Icon'
+import { MenuDropdown } from '@/components/home/MenuDropdown.client'
 
 type NavItem = NonNullable<Header['navItems']>[number]
 
@@ -66,16 +67,28 @@ export const SiteHeader: React.FC<{ data: Header }> = ({ data }) => {
           {items.map((item, i) => {
             const hasPanel = (item.columns?.length ?? 0) > 0
             const current = isCurrent(item) ? { 'aria-current': 'page' as const } : {}
-            return hasPanel ? (
+            const toggle = (
               <button
                 key={item.id ?? i}
                 type="button"
                 aria-expanded={open === i}
+                {...(home ? { 'aria-controls': `dd-${i}` } : {})}
                 onClick={() => setOpen(open === i ? null : i)}
                 {...current}
               >
                 {item.label} <i className="chev" />
               </button>
+            )
+            // On the homepage an item's options drop down under it (MenuDropdown); elsewhere they fill the mega panel.
+            return hasPanel ? (
+              home ? (
+                <div className="dd-item" key={item.id ?? i}>
+                  {toggle}
+                  {open === i && <MenuDropdown id={`dd-${i}`} columns={item.columns ?? []} />}
+                </div>
+              ) : (
+                toggle
+              )
             ) : (
               <Link
                 key={item.id ?? i}
@@ -119,7 +132,7 @@ export const SiteHeader: React.FC<{ data: Header }> = ({ data }) => {
         </div>
       </div>
 
-      {panel && (
+      {panel && !home && (
         <div className="mega g-panel" id={`mega-${open}`}>
           {(panel.columns ?? []).map((col, c) => {
             const rows = col.items ?? []
@@ -160,7 +173,12 @@ export const SiteHeader: React.FC<{ data: Header }> = ({ data }) => {
                   {current && <i className="pixel" />}
                 </Link>
                 {columns.map((col, c) => (
-                  <Link href={navHref(col)} key={col.id ?? c} style={{ fontSize: 17, fontWeight: 500, paddingLeft: 20 }}>
+                  <Link
+                    href={navHref(col)}
+                    key={col.id ?? c}
+                    className="sub"
+                    style={{ fontSize: 17, fontWeight: 500, paddingLeft: 20 }}
+                  >
                     <span>{col.label}</span>
                     <span className="label muted">{col.items?.length ? String(col.items.length).padStart(2, '0') : ''}</span>
                   </Link>

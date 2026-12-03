@@ -1,6 +1,8 @@
 'use client'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
+import { Ascii } from './Ascii.client'
+
 export type HomeQuote = { channel: string; quote: string; name: string; role: string }
 
 const ArrowL = () => (
@@ -52,22 +54,7 @@ export const Customers: React.FC<{ quotes: HomeQuote[]; note?: string }> = ({ qu
           </div>
           <div>
             <div className="ss-tuner" aria-hidden="true">
-              <svg width="100%" height="72">
-                <defs>
-                  <pattern id="m-rf1" width="48" height="72" patternUnits="userSpaceOnUse">
-                    <path d="M0 36q12 -56 24 0t24 0" fill="none" stroke="#F4F3F0" strokeWidth="2" />
-                  </pattern>
-                  <pattern id="m-rf2" width="96" height="72" patternUnits="userSpaceOnUse">
-                    <path d="M0 36q24 -66 48 0t48 0" fill="none" stroke="#F4F3F0" strokeOpacity="0.35" strokeWidth="1.5" />
-                  </pattern>
-                  <pattern id="m-rf3" width="32" height="72" patternUnits="userSpaceOnUse">
-                    <path d="M0 36q8 -28 16 0t16 0" fill="none" stroke="#EC6A23" strokeWidth="2.5" />
-                  </pattern>
-                </defs>
-                <rect className="m-rfb" x="-200" y="0" width="4400" height="72" fill="url(#m-rf2)" />
-                <rect className="m-rfa" x="-200" y="0" width="4400" height="72" fill="url(#m-rf1)" />
-                <rect className="m-rfc" x="-200" y="0" width="4400" height="72" fill="url(#m-rf3)" />
-              </svg>
+              <Ascii kind="tuner" className="ss-tuner-wave" />
               <div className="ss-scale" />
               <div className="m-needle" style={{ left: `${((2 * ch + 1) / (2 * n)) * 100}%` }} />
             </div>
