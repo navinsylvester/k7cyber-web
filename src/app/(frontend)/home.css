@@ -600,7 +600,13 @@
 .ss .ss-go::before { content: '>'; color: var(--ss-orange); }
 .ss .ss-golist { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .ss .ss-job { display: flex; flex-direction: column; }
-.ss .ss-job .ss-go { align-self: flex-start; margin-top: auto; padding-top: 12px; }
+/* A job's way on as a white patch at the card's foot (2026-12-03, Navin: to stand out): paper, ink type, the orange `>`;
+   hover inverts it to orange. The tags keep 16px clear above it on the shortest card. */
+.ss .ss-job .ss-tags { margin-bottom: 16px; }
+.ss .ss-job .ss-go { align-self: flex-start; margin-top: auto; min-height: 36px; padding: 0 12px; background: var(--ss-paper); color: var(--ss-ink); text-decoration: none; }
+.ss .ss-job .ss-go:hover { background: var(--ss-orange); color: var(--ss-on-orange); text-decoration: none; }
+.ss .ss-job .ss-go:hover::before { color: var(--ss-on-orange); }
+.ss .ss-job .ss-go:focus-visible { outline: 2px solid var(--ss-orange); outline-offset: 2px; }
 .ss .ss-verdict-cta { margin-top: 18px; }
 .ss .ss-acc-foot .ss-cta { margin-top: 0; }
 .ss .ss-acc-foot .ss-btn-signal { padding: 0 44px 0 22px; }
