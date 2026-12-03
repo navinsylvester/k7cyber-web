@@ -18,7 +18,6 @@ import {
   rackStageAt,
   sevenFrame,
   switchCubeFrame,
-  towerFrame,
   transmissionFrame,
 } from './hatch'
 
@@ -148,7 +147,6 @@ export type Spec = {
 }
 export const SPECS = {
   cubes: { every: 2, still: PUZZLE_STILL(), start: 0, frame: (n) => puzzleFrame(n) },
-  tower: { every: 5, still: 0, frame: (n, s) => towerFrame(n, s) },
   march: { every: 3, still: 0, frame: (n) => marchFrame(n) },
   wire: { every: 2, still: 0, frame: (n) => wireFrame(n) },
   band: { every: 1, still: 0, stillOnly: true, fit: () => 34, frame: (_n, s, w) => bandFrame(s, w) },

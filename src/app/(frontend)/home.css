@@ -201,28 +201,7 @@
 @media (max-width: 560px) {
   .ss .ss-actions > .ss-btn { flex: 1 1 100%; justify-content: center; }
 }
-/* The feeds as dark shaded blocks, each with a tower of cubes for its level (2026-12-03, Navin: the hero's animation in
-   the puzzle's 3D cubes; hatch.ts, towerFrame): the block the flow's (ss-block) in black, its top and side hatched in faint
-   paper; the tower up to four cubes, rising and falling a cube a step; the seventh four solid cubes with orange tops,
-   steady. Seven to a row from a 1180px column, four from 640px, two below, the seventh spanning what its row leaves. */
-.ss .ss-feeds { margin-top: 24px; container-type: inline-size; }
-.ss .ss-feedlist { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-/* White (2026-12-03, Navin: the hero's cube boxes white): paper fronts with ink edges and ink hatching on the top and side, as the
-   puzzle's cubes; the seventh the page's one solid block, ink with an orange top and paper edges, its label orange. */
-.ss .ss-block.ss-feed { --d: 8px; --face: var(--ss-paper); --edge: var(--ss-ink); display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 70px; padding: 8px 10px 6px; color: var(--ss-ink); }
-.ss .ss-feed .m-mono { align-self: flex-start; font-size: 10px; min-width: 0; }
-.ss .ss-block.ss-feed.is-seventh { --face: var(--ss-ink); --edge: var(--ss-paper); --top: var(--ss-orange); --side: var(--ss-black); --tex-top: none; --tex-side: none; color: var(--ss-paper); }
-.ss .ss-feed.is-seventh .m-mono { color: var(--ss-orange); }
-.ss .ss-tower { flex: none; }
-.ss .ss-tower pre { line-height: 0; }
-.ss .ss-tower svg { display: block; }
-@container (max-width: 1179.98px) {
-  .ss .ss-feedlist { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ss .ss-feed.is-seventh { grid-column: span 2; }
-}
-@container (max-width: 639.98px) {
-  .ss .ss-feedlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* The feeds under the hero went on 2026-12-03 (Navin: no value added): the hero ends on its actions. */
 
 /* ---------- 01 · The puzzle ---------- */
 .ss .ss-puzzle { --ss-bg: var(--ss-charcoal); background: var(--ss-charcoal); }

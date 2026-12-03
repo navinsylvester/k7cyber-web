@@ -398,37 +398,6 @@ export function switchSVG(pos: number, seed: number) {
   return sc.svg(56, 52, { view: [-11, -16, 41, 38] })
 }
 
-/* ---------- 00 · The hero's feeds: towers of cubes ---------- */
-
-/**
- * A feed's level as a tower of cubes (2026-12-03, Navin: the hero's animation in the puzzle's 3D cubes): up to four
- * stacked, rising and falling a cube at a time toward a target that moves every six steps (`seed` the feed, 1–6). The
- * seventh (`seed` 0) holds steady: four of the puzzle's solid cubes, ink with orange tops.
- */
-export function towerFrame(n: number, seed: number) {
-  const a = 7
-  const max = 4
-  let level = max
-  if (seed > 0) {
-    const j = Math.floor(n / 6)
-    const t0 = 1 + Math.floor(hash01(seed, j) * max)
-    const t1 = 1 + Math.floor(hash01(seed, j + 1) * max)
-    level = Math.round(t0 + ((t1 - t0) * (((n % 6) + 6) % 6)) / 6)
-  }
-  const sc = new IsoScene(`tw${seed}`)
-  for (let k = 0; k < level; k++)
-    sc.box(0, 0, k * a, a, a, a, seed === 0 ? { top: ORANGE, left: INK, right: '#1b1d20', edge: PAPER } : {})
-  return sc.svg(22, 61, { view: [-7, -31, 14, 39] })
-}
-
-/** A deterministic 0–1 hash of two integers (as ascii.ts's), so the server's frame is the client's. */
-function hash01(a: number, b: number) {
-  let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0
-  x = Math.imul(x ^ (x >>> 13), 1274126177)
-  x ^= x >>> 16
-  return (x >>> 0) / 4294967296
-}
-
 /* ---------- 02 · How it works: the rack, a bowling game in reverse ---------- */
 
 /**

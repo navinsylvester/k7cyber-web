@@ -45,7 +45,6 @@ const Slash: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 )
 
-const FEEDS = ['Endpoints', 'Servers', 'OT', 'Network', 'Mobile', 'Cloud']
 const SOURCES = ['Endpoints', 'Servers', 'OT', 'Network', 'Mobile', 'Cloud', 'Identities', 'Data']
 
 const STEPS = [
@@ -286,24 +285,6 @@ export async function SeventhSenseHome() {
                   </div>
                 </div>
               </div>
-            </div>
-            <div
-              className="ss-feeds"
-              role="img"
-              aria-label="Six signal feeds flicker while the seventh, Seventh Sense, holds steady"
-            >
-              <ul className="ss-feedlist">
-                {FEEDS.map((f, i) => (
-                  <li className="ss-block ss-feed" key={f}>
-                    <span className="m-mono">{f}</span>
-                    <Ascii kind="tower" seed={i + 1} className="ss-tower" />
-                  </li>
-                ))}
-                <li className="ss-block ss-feed is-seventh">
-                  <span className="m-mono">The 7th · Seventh Sense</span>
-                  <Ascii kind="tower" seed={0} className="ss-tower" />
-                </li>
-              </ul>
             </div>
           </div>
         </section>
