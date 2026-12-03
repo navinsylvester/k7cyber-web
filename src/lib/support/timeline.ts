@@ -32,7 +32,9 @@ export type TimelineEntry = {
 /** Notes written from the portal carry these subjects; everything else is internal to the desk. */
 export const NOTE_FROM_CUSTOMER = 'Portal: reply from customer'
 export const NOTE_TO_CUSTOMER = 'Reply to customer'
-export const isCustomerVisibleNote = (subject: string | null | undefined): boolean => !!subject && (subject.startsWith('Portal:') || subject.startsWith(NOTE_TO_CUSTOMER))
+/** A chat transcript the portal wrote from LiveChat (livechat-model.ts): the customer was in the conversation, so it is theirs to see. */
+export const NOTE_CHAT_PREFIX = 'Chat with K7 Support'
+export const isCustomerVisibleNote = (subject: string | null | undefined): boolean => !!subject && (subject.startsWith('Portal:') || subject.startsWith(NOTE_TO_CUSTOMER) || subject.startsWith(NOTE_CHAT_PREFIX))
 
 export const getTimeline = async (auth: DataverseAuth, incidentId: string, audience: 'agent' | 'customer'): Promise<TimelineEntry[]> => {
   const id = guid(incidentId)
@@ -93,11 +95,11 @@ export const getTimeline = async (auth: DataverseAuth, incidentId: string, audie
       id: String(n.annotationid),
       kind: 'note',
       when: String(n.createdon),
-      subject: subject.startsWith('Portal:') ? 'Your reply' : subject.startsWith(NOTE_TO_CUSTOMER) ? 'Reply from K7 Support' : subject,
+      subject: subject.startsWith('Portal:') ? 'Your reply' : subject.startsWith(NOTE_TO_CUSTOMER) ? 'Reply from K7 Support' : subject.startsWith(NOTE_CHAT_PREFIX) && audience === 'customer' ? NOTE_CHAT_PREFIX : subject,
       html,
       text,
       preview: truncate(text || (isDoc ? `Attachment: ${n.filename}` : ''), 160),
-      by: { id: by?.id ?? '', name: subject.startsWith('Portal:') ? 'You' : (by?.name ?? '') },
+      by: { id: by?.id ?? '', name: subject.startsWith('Portal:') ? 'You' : subject.startsWith(NOTE_CHAT_PREFIX) && audience === 'customer' ? 'K7 Support' : (by?.name ?? '') },
       attachments: isDoc ? [{ id: String(n.annotationid), name: String(n.filename), size: Number(n.filesize ?? 0), mime: String(n.mimetype ?? ''), kind: 'note' }] : [],
       customerVisible: visible,
       fromCustomer: subject.startsWith('Portal:'),

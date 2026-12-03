@@ -94,6 +94,11 @@ generic OIDC provider in `src/auth.ts` and reuse `registerContact`/`findContactB
   …/at-risk                   the prevention board: cases past target, at risk or unanswered, the rules' verdicts, quick actions, sweep log (?state=&owner=&page=)
   …/kpis                      configuring support KPIs: targets, business hours, KPI cards and their targets, prevention rules, CSAT, who is a manager
   …/no-access                 where a non-manager agent lands
+/support/workspace/chats      the live chat inbox (§4h): support chats that named no case; put on a case, file a case, set aside
+/api/support/livechat/webhook POST from LiveChat (`chat_deactivated`, LIVECHAT_WEBHOOK_SECRET): records the chat, reads and routes it after the answer (§4h)
+/api/support/livechat/drain   POST with the cron secret: retries chats the webhook could not finish (§4h)
+/support/livechat/sidebar     the agent sidebar LiveChat's agent app frames beside a chat (§4h); its own root layout, group (livechat)
+/api/support/livechat/sidebar/session|chat|link|case   the sidebar's API: a LiveChat token for a pass, then the pass as a bearer (§4h)
 /api/support/sla/sweep        POST with `Authorization: Bearer $CRON_SECRET` (body `{"live":true}` for a live run): the scheduled prevention sweep, which also runs the CSAT pass (§4d)
 ```
 Code: `src/lib/dataverse/` (client with the production guard, token sources, OData and FetchXML
@@ -378,6 +383,154 @@ SRN #; a 13:41–13:44 test shift: the shift's own report (08:14:21Z). The bell,
 Pick-up and Lab cards (0 %, n = 1) showed each. Afterwards the settings were put back through the same pages and the test rows, runs and
 rating removed from Payload; CS-01225-H8W2 stays in UAT, Closed-Remote, with its three notes.
 
+## 4h. Live chat (built 2026-12-02)
+The design and the account as found are `14-live-chat.md`; decisions D-L0…D-L2 there (build, not the marketplace connector; a chat
+becomes a CRM record only on a named case or by an agent; support groups only). Configuration is the environment (`.env.example`,
+`LIVECHAT_*`): without `LIVECHAT_LICENSE` or `LIVECHAT_ORGANIZATION_ID` there is no button, no Chats tab and the webhook answers 404.
+- **The chat button** (`LiveChat.client.tsx`, SupportParts S38) for a signed-in customer in the help centre, on *My cases* and on an
+  open case. LiveChat's v2 loader runs only on the click (no request to LiveChat before it, checked in Chrome), so the portal sets no
+  chat cookies on a visit that does not ask for chat. The chat starts in Technical Support, or Enterprise Support for an enterprise
+  contact (`groupFor`), with the customer's name, email and the **hint** as session variables: `k7_contact`, `k7_account`, `k7_case`
+  (on a case page), `k7_exp` (12 hours) and `k7_sig`, an HMAC-SHA256 with `LIVECHAT_SIGNING_SECRET` or a key derived from
+  `AUTH_SECRET` (`livechat-model.ts`). A changed value, a forged contact or an expired hint reads as unverified.
+- **The webhook** `POST /api/support/livechat/webhook` (registered for `chat_deactivated` with `LIVECHAT_WEBHOOK_SECRET` as its
+  secret_key, compared in constant time) writes a `pending` row in the Payload collection `support-chats`, one per thread (a repeated
+  delivery finds it), answers at once and reads the chat after the response (`after()`): `get_chat` and `get_customer` with the
+  personal access token (two metered calls per chat). Routing (`routeChat`): a chat outside `LIVECHAT_SUPPORT_GROUPS`, without a
+  message, or in which the customer wrote nothing (the account's automatic greeting is the agent's; added 2026-12-02 after the
+  trial's greeting put empty chats in the inbox, checked on TP7FLD38HT) is `ignored` and keeps no content; a verified hint naming a case that `getCustomerCase` confirms is the customer's puts
+  the transcript on it as the service identity (`attached`, note subject `Chat with K7 Support · date · thread`, customer-visible,
+  written once per thread); everything else goes to the inbox with the contact from the hint or matched by email
+  (`findContactByEmail`) and the first case number the chat mentions as a suggestion. Messages LiveChat marks for agents only are kept
+  apart (`agentNotes`) and never reach a case.
+- **The drain** `POST /api/support/livechat/drain` (cron secret) retries `pending` and `failed` rows, at most five attempts each;
+  `scripts/support-watch.sh` calls it every minute with the watch.
+- **The inbox** `/support/workspace/chats` (SupportParts S39, the *Chats* tab with a count while chats wait): per chat the customer,
+  the matched contact (or *Create the contact*, which returns here), the pre-chat answers and the transcript; *Put on case* (a note as
+  the agent), *File a case* (origin Chat 696720000, the contact as customer, the transcript as description; the case sheet says so) and
+  *Set aside* (nothing written to Dynamics). An agent-attached transcript is customer-visible only when the chat's contact is the
+  case's customer or primary contact (`transcriptVisibleOnCase`); otherwise it is an internal note `Chat transcript (internal) · …`,
+  so a mistyped case number never shows one customer another person's chat.
+- **The customer's case** shows `Chat with K7 Support` notes in the conversation as *K7 Support* (`timeline.ts`).
+- Tests: `tests/int/support-livechat.int.spec.ts` (hint, webhook, chat facts from v3.6-shaped payloads, routing, visibility).
+- Verified 2026-12-02 on 127.0.0.1:3100 (dev server) against UAT with a local stand-in for LiveChat's API (`LIVECHAT_API_URL`):
+  - Webhooks for seven chats: wrong secret 401, another action ignored, a repeated delivery read once.
+  - A verified chat put on CS-01211-N8N4 by itself (note `204325d3-…`, 09:00:38Z).
+  - A renewal-group chat ignored. An unknown chat failed, retried by the drain and stopped at five attempts.
+  - Inbox actions:
+    - CS-01226-J2M1 filed from a chat (14:33 IST).
+    - A stranger's chat put on CS-01211-N8N4 as an internal note.
+    - The customer's own chat put there visibly.
+    - A chat set aside.
+  - Signed in as Portal Test: only that customer's two chats in the conversation, no agents-only line.
+  - The button: no LiveChat request before the click; on the click `tracking.js` and the configuration with `group_id=3`; with the
+    made-up licence used for the test, the hint after 15 s.
+  - Both themes; the inbox in a 390px frame.
+  - The test rows in `support-chats` were deleted afterwards. The UAT notes and CS-01226-J2M1 stay as test data on Portal Test.
+- **End to end on a real LiveChat licence (2026-12-02, 15:15–15:20 IST):** the development trial (a Text account made by Navin with
+  Google, `navin.sylvester@k7computing.com`, 14 days; organisation `b1c45fd7-acb0-4e7a-8b32-b9ff6792eeed`, region `us-south1`) with a
+  *Technical Support* team (group 1, Navin only, so the trial's AI agent in the default team never takes these chats), a read-only
+  personal access token (*Chats* View, *Customers* View) and a `chat_deactivated` webhook made in Settings → API access → Webhooks (the
+  form has no secret field: LiveChat generates the secret and shows it once). The webhook reached the local server through a quick
+  tunnel to a relay that forwards only `POST /api/support/livechat/webhook` (every other path 404, so no page or sign-in door was
+  public). Two chats:
+  - **Portal Test, signed in.** The chat opened from CS-01211-N8N4 in the real widget (organisation id, group 1). The agent saw the name,
+    the email, the team and *Started on …/CS-01211-N8N4*, and `get_customer` held `k7_contact`, `k7_account`, `k7_case`, `k7_exp`
+    and `k7_sig`. Agent reply, customer reply, an internal note, then *Close chat*. The webhook arrived at 09:47:00Z, and the
+    transcript went onto CS-01211-N8N4 by itself, visible to the customer without the note.
+  - **The same person on a plain web page,** not signed in. LiveChat made a separate customer with no session variables, so the
+    chat was unverified. It landed in the inbox with the contact matched by email and CS-01211-N8N4 suggested; *Put on case* made it
+    visible on the case.
+
+  What the real API showed:
+  - The chat's customer in `get_chat` already carries `email` and `session_fields`, so `get_customer` is only called when they are
+    missing.
+  - Session variables come back as a list of one-key objects.
+  - The thread's `access.group_ids` holds the team.
+  - Accounts made as Text load the widget by `__lc.organizationId` (`LIVECHAT_ORGANIZATION_ID`) with `product_name: 'text'`, not a
+    licence number.
+- **The agent sidebar** (piece 2, built 2026-12-02 evening; SupportParts S40): `/support/livechat/sidebar`, a page in its own root
+  layout (route group `(livechat)`, no site chrome, `g-paper`, the theme LiveChat's) for the agent app's Details column. Config:
+  `LIVECHAT_CLIENT_ID` (an OAuth client of K7's LiveChat account, *Web app*, redirect URI the portal's origin, one scope: *My account*
+  View, `accounts--my:ro`) and `LIVECHAT_ORGANIZATION_ID` (also for a licence account: the token check needs it). Without both, the
+  page says it is not configured and the API answers 404. Code: `LiveChatSidebar.client.tsx`, `src/lib/support/livechat-sidebar.ts`,
+  the pure parts in `livechat-model.ts` (`checkTokenInfo`, `signAgentPass` / `readAgentPass`, `routeChat`'s `link`).
+  - **Frame.** `@livechat/agent-app-sdk` `createDetailsWidget()`: `customer_profile` (customer id, name, email, chat id, group; **no
+    session variables**, so the server reads them with `get_chat`) and `change_theme`; `putMessage` for *Send the link*. Outside
+    LiveChat the page says what it is. `next.config.ts` sends `frame-ancestors 'self' https://*.livechatinc.com https://*.livechat.com
+    https://*.text.com` on `/support/livechat/*` (plus `http://localhost:*` and `http://127.0.0.1:*` outside production).
+  - **Sign-in.** *Sign in with LiveChat* (`@livechat/accounts-sdk`, token flow): a silent hidden-frame try first, then a button that opens
+    LiveChat's sign-in window inside the click (the SDK's own popup waits on `requestStorageAccess()` first and inside a frame never
+    opened: seen the same day). `POST …/sidebar/session` checks the token with `GET accounts.livechat.com/v2/info` (this client id, K7's
+    organisation) and `GET /v2/accounts/me` (email, name), and answers a **pass**: HMAC over account id, email, name and expiry (a key
+    derived from `AUTH_SECRET`), at most eight hours and never longer than the LiveChat token. The frame keeps it in its session
+    storage and sends it as `Authorization: Bearer`, not a cookie (a framed page on another site cannot count on its cookies).
+  - **Shows** (`POST …/sidebar/chat`, one `get_chat` per chat, kept a minute): the match (*Verified portal customer* by the signed hint,
+    *Matched by the chat's email*, or *No contact found*), the contact (name, email, mobile, organisation, vertical, *Portal account*,
+    the care band with its reason), where the chat goes when it ends, and the contact's cases (open first, eight, each with *Put this
+    chat on it* while open and *Send the link*), then *Another case* (by number) and *New case from this chat*. A chat outside the support
+    groups shows nothing (D-L2).
+  - **Writes nothing while the chat runs.** *Put this chat on it* records the choice on the thread's `support-chats` row (new state `open`,
+    fields `linkedCaseId`, `linkedTicket`, `linkedByName`, `linkedByEmail`, `linkedAt`); *Take back* removes it. The webhook turns an
+    `open` row `pending`, and `routeChat` sends a linked chat to its case before the customer's hint (`linked`), with the same visibility
+    rule as the inbox and the note done by `<agent> (LiveChat sidebar)`. On an ended chat still in the inbox (an agent reading it in
+    Archives) the transcript goes on at once. *New case from this chat* creates the case for the chat's contact (origin Chat, the
+    description says it came from chat <id> and the transcript follows), assigns it to the agent's Dynamics user when one has the same
+    email or, failing that, the one licensed user with the same name before the @ (`dynamicsUserFor`), and links the chat to it.
+    Every Dynamics read and write is the service identity (the probe on UAT).
+  - **Verified 2026-12-02, 19:38–19:44 IST** on 127.0.0.1:3100 against UAT and the development trial, with the sidebar framed by a local
+    stand-in for the agent app (`scratchpad/lc-mock/agent-app/`, `localhost:3196`: the same postmessage library the SDK connects with,
+    sending `customer_profile` and `change_theme` and showing what the sidebar puts in the reply box), because the trial cannot host it
+    (below):
+    - *Sign in with LiveChat* for real: LiveChat's window opened, saw Navin's session, closed; `/v2/info` and `/v2/accounts/me` checked
+      on the server; the panel named *Navin Sylvester*.
+    - Trial chat TP7EIWRFK6 (ended): *Verified portal customer*, Portal Test, *Watch* with its reason, eight of nine cases, *Transcript
+      on CS-01211-N8N4*.
+    - A live chat on the trial (TP7EIWSKAR, new thread TP7FK8AOOI, from the plain test page, so matched by email): *Put this chat on it*
+      CS-01227-M2F9, the choice kept across a reload, *Take back* (row removed). *New case from this chat* opened **CS-01228-V4B5**
+      assigned to Navin Sylvester; *Send the link* put `Your case CS-01228-V4B5: …/support/cases/CS-01228-V4B5` in the reply box. Agent
+      reply in the Text inbox, *Close chat*: the webhook at 14:13:26Z, `TP7FK8AOOI attached: CS-01228-V4B5 (linked)`, the transcript on
+      the case timeline as a customer-visible note.
+    - Refusals: no pass, a forged pass, a made-up LiveChat token, link and case without a pass: all 401. Light theme at 300px.
+  - **Not verified: the frame inside LiveChat's own agent app.** A Text account cannot open the Developer Console (platform.text.com/console
+    sends it back to the Text app), and Text's settings make OAuth clients, personal access tokens and webhooks but no Agent App widgets.
+    The widget needs a Developer Console app (*Agent App Widgets* block, placement *Details*, source URL the sidebar) on a LiveChat
+    licence: K7's 6189501 at the pilot, or a LiveChat-product development licence if LiveChat will issue one.
+- **The website's chat button** (2026-12-02, HomeLanding README): *Chat with us* in the landing page footer's top row
+  (`HomeFooter`, `siteLauncher()` in `livechat.ts`, the same `LiveChatButton`), for anonymous visitors: no name, email or hint, so
+  LiveChat's pre-chat form asks for them and the chat arrives unverified in the inbox. It starts in `LIVECHAT_GROUP_SITE`, else the
+  consumer group (`14-live-chat.md` D-L4 is open). LiveChat loads only on the press. The homepage is static, so a change of the
+  settings takes a rebuild.
+- **On the testers' server** (`scripts/serve.sh`, from 2026-12-02 20:27 IST): the `LIVECHAT_*` settings in `.env` point at the
+  development trial (organisation id, team 1 for every group, the read-only token), and `portal.test@example.com` is on
+  `SUPPORT_MAIL_ALLOWLIST`, so the test customer's code shows on screen. On the trial:
+  - Technical Support's pre-chat form (name and email, both required) is on.
+  - Chats that match no routing rule go to Technical Support, not the AI agent's default team, so Text's chat page
+    (`https://text.at/<organisation id>`) also lands in support.
+
+  The webhook (`chat_deactivated`, made in Text's Settings → API access → Webhooks) points at the testers' tunnel,
+  `<tunnel>/api/support/livechat/webhook`, and its secret is `LIVECHAT_WEBHOOK_SECRET` in `.env`. **Text webhooks cannot be
+  edited, so a new tunnel means:**
+  1. a new webhook, whose secret is shown once (copy it into `.env`);
+  2. deleting the old one;
+  3. `scripts/serve.sh down && up`, the same restart the new `AUTH_URL` needs.
+
+  The development relay and its webhook were retired on 2026-12-02.
+  Testers on the trial (2026-12-02, Member role, Technical Support team):
+  - **Invited:** five Level 1 support engineers from UAT's support-role users, `@k7computing.com` only; no customer or personal
+    address.
+  - **Refused by LiveChat:** five more, because their addresses are already in another organisation (presumably K7's live
+    LiveChat). A LiveChat login belongs to one organisation, so they pair with an invited colleague for the LiveChat side.
+  - Verified 20:48 IST, before the tunnel was back (through the relay): *Chat with us* on `localhost:3000/` (no LiveChat request
+    before the press) → the pre-chat form → a chat in Technical Support → closed → webhook 15:18:21Z → `TP7FKBUT6F inbox:
+    contact matched`. The footer at 390px: the button under the tagline, no sideways scroll.
+  - Verified 20:58 IST through the new tunnel `mines-via-lopez-stewart` (up 15:22Z; callback added in Entra, no AADSTS error):
+    1. Portal Test signed in with the on-screen code.
+    2. *Chat about CS-01228-V4B5*: the pre-chat form already filled in, *Start the chat*.
+    3. A reply from the Text inbox, then *Close chat*.
+    4. `TP7FKCX96I attached: CS-01228-V4B5`, verified. The customer sees it on the case as *K7 Support*, with the pre-chat answers.
+- Not built yet: chat figures in the manager view (piece 4).
+
 ## 4b. Verified on 2026-10-13 (UAT, development sign-ins)
 - Agent: workspace home, My Active Cases view (columns from the view's layoutxml, sort, search), a case sheet
   (timeline with emails and notes, details, related), one internal note added on the test case CS-431163-Y0L7,
@@ -408,6 +561,10 @@ rating removed from Payload; CS-01225-H8W2 stays in UAT, Closed-Remote, with its
   no longer needs them (mass deletes stay the CRM owner's call).
 
 ## 5. What is not done
+- **Live chat (§4h):** the sidebar inside LiveChat's own agent app (a Developer Console app with the *Agent App Widgets* block, which a
+  Text account cannot make: on 6189501 at the pilot, or on a LiveChat-product development licence); a stable webhook address in place
+  of the quick tunnel; the pilot on licence 6189501 with Technical Support; chat figures for managers (piece 4). Production needs the
+  service identity (§B of `06-entra-setup.md`) like the customer side.
 - **Tester round 1 (2026-10-24):** the fixes are built and verified (`13-tester-round-1.md`); what remains there are the decisions
   D-1…D-4 (with TR-13, which waits on D-4), TR-15 (a screenshot from the tester) and U-1.
 - Product desk phases B and C (`10-product-desk.md` §10): the Yodiz adapter and status map, the CRM rows at raise and `k7_yodizid`, the

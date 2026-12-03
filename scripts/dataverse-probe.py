@@ -80,9 +80,12 @@ def _device_token():
 
 def _save_token(t):
     exp = time.time() + int(t["expires_in"])
-    json.dump({"access_token": t["access_token"], "refresh_token": t.get("refresh_token"), "exp": exp},
-              open(TOKEN_CACHE, "w"))
-    os.chmod(TOKEN_CACHE, 0o600)
+    # Temporary file renamed over the cache: the portal's servers refresh the same file, and two in-place writes at once
+    # once left stray bytes after the JSON.
+    tmp = f"{TOKEN_CACHE}.{os.getpid()}.tmp"
+    with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+        json.dump({"access_token": t["access_token"], "refresh_token": t.get("refresh_token"), "exp": exp}, f)
+    os.replace(tmp, TOKEN_CACHE)
     return t["access_token"], exp
 
 def token():

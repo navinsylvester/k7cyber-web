@@ -46,5 +46,7 @@ export async function createContactAction(form: FormData): Promise<void> {
   if (error || !id) again(error ?? 'Could not create the contact.')
   // Back on the case form with this contact chosen: `sel` is what the case form reads (TR-06).
   if (ret === 'cases/new') redirect(`${WS}/cases/new?customer=${encodeURIComponent(v.email)}&sel=${encodeURIComponent(`contact:${id}`)}`)
+  // From the chat inbox (09-portal-guide.md §4h): back to the chat, which now finds the contact by its email.
+  if (ret === 'chats') redirect(`${WS}/chats?ok=contact`)
   redirect(`${WS}/customers/contacts/${id}?ok=${encodeURIComponent('Contact created.')}`)
 }

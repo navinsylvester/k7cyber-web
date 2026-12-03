@@ -5,6 +5,8 @@ import React from 'react'
 import { Icon } from '@/components/k7/Icon'
 import { countCustomerCases } from '@/lib/support/cases'
 import { listArticles } from '@/lib/support/kb'
+import { LiveChatButton } from '@/components/support/LiveChat.client'
+import { launcherFor } from '@/lib/support/livechat'
 import { optionalSession } from '@/lib/support/session'
 
 export const metadata: Metadata = { title: 'K7 Support', description: 'Open a case, follow its progress and find answers about your K7 products.' }
@@ -13,9 +15,10 @@ export const metadata: Metadata = { title: 'K7 Support', description: 'Open a ca
 export default async function SupportHome() {
   const user = await optionalSession()
   const customer = user?.kind === 'customer' && user.contactId ? { contactId: user.contactId, accountId: user.accountId ?? null, email: user.email ?? '' } : null
-  const [counts, articles] = await Promise.all([
+  const [counts, articles, chat] = await Promise.all([
     customer ? countCustomerCases({ kind: 'service' }, customer).catch(() => null) : Promise.resolve(null),
     listArticles({ kind: 'service' }, { audience: 'customer', top: 6 }).catch(() => []),
+    customer ? launcherFor({ kind: 'customer', scope: customer, name: user?.name ?? '', auth: { kind: 'service' } }).catch(() => null) : Promise.resolve(null),
   ])
   const first = (user?.name ?? '').split(' ')[0]
   return (
@@ -39,6 +42,12 @@ export default async function SupportHome() {
             </button>
           </span>
         </form>
+        {customer && chat && (
+          <p className="chat-line">
+            <span>Rather talk it through with an engineer now?</span>
+            <LiveChatButton launcher={chat} />
+          </p>
+        )}
         {customer && counts ? (
           <div className="mine-strip">
             <Link href="/support/cases">

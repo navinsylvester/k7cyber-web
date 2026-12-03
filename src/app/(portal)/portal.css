@@ -337,7 +337,7 @@ a.kpi:hover { background: var(--tn); color: inherit; }
 .g-signal .sub-head::after { background: var(--on-signal); }
 /* Over a block that opens on its own ink rule (a ledger, rows, facts, a thread, the empty state) the heading stands on that rule
    instead: no hairline of its own, the segment lies on the rule. The class is doubled to outrank a context's margin. */
-.sub-head.sub-head:has(+ :is(.acts, .board, .case-list, .conf-list, .convo, .dthread, .empty, .events, .facts, .impact, .kpi-rows, .kpis, .ledit, .meta-rows, .mini-rows, .mods, .ntf, .rate-block, .rule-lines, .rules, .slastrip, .suggest, .sweep-box, .table-wrap, .item-rows, .tl)) { border-bottom: 0; margin-bottom: 0; }
+.sub-head.sub-head:has(+ :is(.acts, .board, .case-list, .chat-rows, .conf-list, .convo, .dthread, .empty, .events, .facts, .impact, .kpi-rows, .kpis, .ledit, .meta-rows, .mini-rows, .mods, .ntf, .rate-block, .rule-lines, .rules, .slastrip, .suggest, .sweep-box, .table-wrap, .item-rows, .tl)) { border-bottom: 0; margin-bottom: 0; }
 .mini-rows { border-top: 1px solid var(--fg); }
 .mini-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--ln); text-decoration: none; transition: background .24s var(--ease), color .24s, padding .24s var(--ease); }
 a.mini-row:hover { background: var(--fg); color: var(--bg); padding-left: 10px; padding-right: 10px; }
@@ -703,3 +703,73 @@ details.classify[open] summary::after { content: "close"; }
 .case-sum-acts form { display: contents; }
 .case-sum-acts .hint { margin: 0; }
 
+/* ---------- Live chat (SupportParts S38, S39; 09-portal-guide.md §4h) ---------- */
+/* S38 The chat line: one sentence and the chat button on a wrapping row. LiveChat loads only when the button is pressed. */
+.chat-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: clamp(20px, 2.5cqw, 28px) 0 0; font-size: 15px; color: var(--mu); }
+.chat-line > span:first-child { max-width: 56ch; }
+.chat-launch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.chat-launch .hint { color: var(--acc); }
+
+/* S39 The chat inbox: one row per support chat waiting for an answer, on an ink rule like the case list. */
+.chat-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
+.chat-row { display: grid; gap: 14px; padding: clamp(20px, 2.5cqw, 28px) 0; border-bottom: 1px solid var(--ln); }
+.chat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 24px; }
+.chat-who { margin: 6px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.chat-ids { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 0; font: 400 13px/1.5 var(--font-mono); color: var(--mu); }
+.chat-contact { margin: 0; font-size: 15px; }
+.chat-read > summary { width: max-content; cursor: pointer; }
+.chat-form { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 14px 0 0; font-size: 14px; }
+.chat-form dt { color: var(--mu); }
+.chat-form dd { margin: 0; overflow-wrap: anywhere; }
+.chat-text { max-height: 420px; margin: 12px 0 0; padding: 14px 16px; overflow: auto; box-shadow: inset 0 0 0 1px var(--ln); font: 400 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Messages agents wrote for agents only: the signal edge says they never reach the customer. */
+.chat-text.is-internal { box-shadow: inset 2px 0 0 var(--signal), inset 0 0 0 1px var(--ln); }
+.chat-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 28px; align-items: start; }
+.chat-act { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.chat-act-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+.chat-act-row .field { flex: 1 1 200px; }
+.chat-act-row .btn { flex: 0 0 auto; }
+.chat-act-end { align-self: end; align-items: flex-start; }
+.chat-err { display: block; margin: 0; }
+/* The workspace tab's count: the bell's block (S35) at the tab's size, shown only while chats wait. */
+.rtab-n { display: inline-block; min-width: 20px; margin-left: 8px; padding: 1px 4px; text-align: center; background: var(--signal); color: var(--contrast-ink, #0a0a09); font: 500 10px/1.4 var(--font-mono); letter-spacing: .04em; }
+
+/* S40 The agent sidebar in LiveChat: a portal page in the agent app's Details column (about 300–400px), its own root layout with no
+   site chrome, the theme LiveChat's. One column: who (the match line, the name, the ids, the tags), where the chat goes, the cases on
+   an ink rule, then two small forms. */
+.lcs-body { margin: 0; background: var(--bg); color: var(--fg); }
+.lcs { display: grid; gap: 16px; padding: 12px 14px 28px; font-size: 14px; line-height: 1.45; }
+.lcs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.lcs-me { min-width: 0; font: 400 12px/1.4 var(--font-mono); color: var(--mu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lcs-quiet { margin: 0; color: var(--mu); }
+.lcs-sign { display: grid; gap: 12px; justify-items: start; }
+.lcs-who { display: grid; gap: 4px; justify-items: start; }
+.lcs-match { margin: 0; display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mu); }
+.lcs-match::before { content: ''; width: 8px; height: 8px; box-shadow: inset 0 0 0 1px currentColor; }
+.lcs-match.is-verified { color: var(--fg); }
+.lcs-match.is-verified::before { background: currentColor; box-shadow: none; }
+.lcs-name { margin: 2px 0 0; font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lcs-ids { margin: 0; font: 400 12px/1.5 var(--font-mono); color: var(--mu); overflow-wrap: anywhere; }
+.lcs-org { margin: 0; }
+.lcs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.lcs-tags:empty { display: none; }
+.lcs-care { margin: 0; font-size: 13px; }
+.lcs-open { margin-top: 4px; font-size: 13px; }
+/* Where the chat goes when it ends: the signal edge, as on the agents-only messages (S39), because it is a promise about a write. */
+.lcs-route { margin: 0; padding: 10px 12px; box-shadow: inset 2px 0 0 var(--signal), inset 0 0 0 1px var(--ln); font-size: 13px; }
+.lcs-route.is-quiet { box-shadow: inset 0 0 0 1px var(--ln); color: var(--mu); }
+.lcs-route .textbtn { font-size: 13px; }
+.lcs-done, .lcs-err { margin: 0; padding: 10px 12px; font-size: 13px; box-shadow: inset 0 0 0 1px var(--fg); }
+.lcs-err { color: var(--acc); box-shadow: inset 0 0 0 1px currentColor; }
+.lcs-h { margin: 0 0 6px; }
+.lcs-cases { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
+.lcs-case { display: grid; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--ln); }
+.lcs-case.is-chosen { padding-left: 10px; box-shadow: inset 2px 0 0 var(--signal); }
+.lcs-case-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lcs-tid { font: 500 13px/1.4 var(--font-mono); color: inherit; }
+.lcs-case-title { margin: 0; overflow-wrap: anywhere; }
+.lcs-case-meta { margin: 0; font: 400 11px/1.4 var(--font-mono); color: var(--mu); }
+.lcs-case-acts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+.lcs-case-acts:empty { display: none; }
+.lcs-act { display: grid; gap: 8px; justify-items: start; }
+.lcs-act .field { width: 100%; }

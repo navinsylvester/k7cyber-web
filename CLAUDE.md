@@ -72,6 +72,18 @@ Local dev uses Payload's push mode (schema synced on start). Credentials in `.en
   notify (plus case events: assigned, the customer wrote, escalated, a low rating); five clocks counted in shift hours (`sla.ts` shifts;
   follow-up, pick-up and Lab in `clocks.ts`). The watch (`watch.ts`, `POST /api/support/notify/watch` every minute, started by
   `scripts/serve.sh up`) compares each active case with `support-case-watch` and tells; who hears what is set on `/manage/notifications`.
+- Live chat (09 §4h, built 2026-12-02; `docs/support-portal/14-live-chat.md` is the study and the decisions): K7's LiveChat licence
+  6189501 (Business, 9 seats, about 5,500 chats a month) joined to support by a custom build, not the marketplace connector. Pieces:
+  - the customer's chat button, which loads LiveChat only on click and carries a signed hint (contact, account, case);
+  - `POST /api/support/livechat/webhook` (`chat_deactivated`) → Payload `support-chats` → a verified case chat onto its case, the
+    rest into `/support/workspace/chats`;
+  - the drain every minute with the watch;
+  - the agent sidebar `/support/livechat/sidebar` (route group `(livechat)`, framed by LiveChat's agent app): Sign in with LiveChat for
+    a pass sent as a bearer, the customer's contact and cases, *Put this chat on it* (the transcript follows at the chat's end) and *New
+    case from this chat*. A Text account cannot install it (no Developer Console), so it was tested in a local stand-in for the agent app;
+  - *Chat with us* in the landing page footer (`HomeFooter`, `siteLauncher()`, `LIVECHAT_GROUP_SITE`): anonymous chats, loaded on the press.
+
+  Config is `LIVECHAT_*` in `.env`. Development uses a separate LiveChat trial licence, never 6189501, until the pilot.
 - Product desk (support → principal support → engineering and Lab in Yodiz): designed in `docs/support-portal/10-product-desk.md`,
   **phase A built 2026-10-14** (09 §4f): `/support/product` (principal support's inbox, items, settings) and `/support/workspace/product`
   (the desk's side), the *Escalate to product* panel and band on the case sheet. Items are a bridge record in Payload (`product-*`

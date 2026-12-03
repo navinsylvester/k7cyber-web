@@ -5,11 +5,13 @@ import React from 'react'
 
 import { RateScale, ReasonSelect, ScoreTag } from '@/components/support/Csat'
 import { Field, Flash, MetaRows, StateTag, Tid, Track } from '@/components/support/Parts'
+import { LiveChatButton } from '@/components/support/LiveChat.client'
 import { Conversation } from '@/components/support/Timeline'
 import { fv } from '@/lib/dataverse/types'
 import { customerMergedInto, getCustomerCase } from '@/lib/support/cases'
 import { csatForCase } from '@/lib/support/csat'
 import { dmy, dmyHm, htmlToText } from '@/lib/support/format'
+import { launcherFor } from '@/lib/support/livechat'
 import { getSettings } from '@/lib/support/kpi-config'
 import { STATE } from '@/lib/support/options'
 import { requireCustomer } from '@/lib/support/session'
@@ -48,7 +50,13 @@ export default async function CustomerCasePage({ params, searchParams }: { param
     if (into && into !== ticket) redirect(`/support/cases/${encodeURIComponent(into)}?merged=${encodeURIComponent(ticket)}`)
     notFound()
   }
-  const [timeline, settings, rating] = await Promise.all([getTimeline(ctx.auth, c.incidentid, 'customer'), getSettings(), csatForCase(c.incidentid)])
+  const closedNow = c.statecode === STATE.RESOLVED || c.statecode === STATE.CANCELED
+  const [timeline, settings, rating, chat] = await Promise.all([
+    getTimeline(ctx.auth, c.incidentid, 'customer'),
+    getSettings(),
+    csatForCase(c.incidentid),
+    closedNow ? Promise.resolve(null) : launcherFor(ctx, c.ticketnumber).catch(() => null),
+  ])
   const canRate = settings.csat.enabled && c.statecode === STATE.RESOLVED
   const ratedLow = sp.rated === '1' && rating?.score !== null && rating?.score !== undefined && rating.score <= settings.csat.unhappyAtOrBelow
 
@@ -180,6 +188,12 @@ export default async function CustomerCasePage({ params, searchParams }: { param
                     </button>
                   </div>
                 </form>
+              )}
+              {chat && (
+                <p className="chat-line">
+                  <span>Rather talk it through? The engineer on chat sees this case.</span>
+                  <LiveChatButton launcher={chat} label={`Chat about ${c.ticketnumber}`} />
+                </p>
               )}
               {closed && reopenable && (
                 <form action={reopenCase} className="actions" style={{ marginTop: 16 }}>

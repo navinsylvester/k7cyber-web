@@ -8,6 +8,8 @@ import { CUSTOMER_PAGE, listCustomerCases } from '@/lib/support/cases'
 import { ratedCases } from '@/lib/support/csat'
 import { htmlToText, truncate } from '@/lib/support/format'
 import { getSettings } from '@/lib/support/kpi-config'
+import { LiveChatButton } from '@/components/support/LiveChat.client'
+import { launcherFor } from '@/lib/support/livechat'
 import { requireCustomer } from '@/lib/support/session'
 
 export const metadata: Metadata = { title: 'My cases' }
@@ -21,7 +23,7 @@ export default async function MyCasesPage({ searchParams }: { searchParams: Prom
   const page = Math.max(1, Number(sp.page) || 1)
   const ctx = await requireCustomer(PATH)
   const r = await listCustomerCases(ctx.auth, ctx.scope, { state, page })
-  const settings = await getSettings()
+  const [settings, chat] = await Promise.all([getSettings(), launcherFor(ctx).catch(() => null)])
   const ratings = state === 'closed' && settings.csat.enabled ? await ratedCases(r.value.map((c) => c.incidentid)) : new Map()
   const totalPages = r.total !== undefined ? Math.max(1, Math.ceil(r.total / CUSTOMER_PAGE)) : r.page + (r.nextLink ? 1 : 0)
   const base = { state: state === 'closed' ? 'closed' : undefined }
@@ -35,6 +37,7 @@ export default async function MyCasesPage({ searchParams }: { searchParams: Prom
           <p className="lede">Every case you have opened with us, with where it stands. Open one to read the replies or add something.</p>
         </div>
         <div className="ws-actions">
+          {chat && <LiveChatButton launcher={chat} small />}
           <Link className="btn btn-primary btn-sm" href="/support/cases/new">
             Open a case →
           </Link>

@@ -1,5 +1,5 @@
 import 'server-only'
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, rename, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { NotAuthenticated } from './errors'
@@ -108,8 +108,9 @@ export const probeToken = async (): Promise<AgentTokens> => {
   let cache: { access_token?: string; refresh_token?: string; exp?: number } = {}
   try {
     cache = JSON.parse(await readFile(probeCachePath(), 'utf8'))
-  } catch {
-    throw new NotAuthenticated('scripts/.token_cache.json is missing: run `python3 -I scripts/dataverse-probe.py get WhoAmI` once to sign in.')
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') throw new NotAuthenticated('scripts/.token_cache.json is missing: run `python3 -I scripts/dataverse-probe.py get WhoAmI` once to sign in.')
+    throw new NotAuthenticated(`scripts/.token_cache.json is unreadable (${(e as Error).message.slice(0, 80)}): sign in with the probe again.`)
   }
   if (cache.access_token && cache.exp && Date.now() / 1000 < cache.exp - 300) {
     probeMemo = { accessToken: cache.access_token, refreshToken: cache.refresh_token, expiresAt: cache.exp }
@@ -124,7 +125,11 @@ export const probeToken = async (): Promise<AgentTokens> => {
   })
   if (!t.access_token) throw new NotAuthenticated(`Probe token refresh failed${t.error ? ` (${t.error})` : ''}; sign in with the probe again.`)
   const exp = Date.now() / 1000 + (t.expires_in ?? 3600)
-  await writeFile(probeCachePath(), JSON.stringify({ access_token: t.access_token, refresh_token: t.refresh_token ?? cache.refresh_token, exp }), { mode: 0o600 })
+  // Written to a temporary file and renamed over the cache: the servers and the python scripts all refresh this one file, and two
+  // in-place writes at once left stray bytes after the JSON (2026-11-28 to 2026-12-02, every probe-backed call refused).
+  const tmp = `${probeCachePath()}.${process.pid}.tmp`
+  await writeFile(tmp, JSON.stringify({ access_token: t.access_token, refresh_token: t.refresh_token ?? cache.refresh_token, exp }), { mode: 0o600 })
+  await rename(tmp, probeCachePath())
   probeMemo = { accessToken: t.access_token, refreshToken: t.refresh_token ?? cache.refresh_token, expiresAt: exp }
   return probeMemo
 }

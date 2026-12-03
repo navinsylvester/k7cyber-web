@@ -76,6 +76,16 @@ const nextConfig: NextConfig = {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
       ],
     },
+    // The LiveChat sidebar (09-portal-guide.md §4h) is framed by LiveChat's agent app and by nothing else. In development a local
+    // stand-in for the agent app may frame it too.
+    {
+      source: '/support/livechat/:path*',
+      headers: [
+        { key: 'Content-Security-Policy', value: `frame-ancestors 'self' https://*.livechatinc.com https://*.livechat.com https://*.text.com${process.env.NODE_ENV === 'production' ? '' : ' http://localhost:* http://127.0.0.1:*'}` },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      ],
+    },
     {
       source: '/api/partners/:path*',
       headers: [

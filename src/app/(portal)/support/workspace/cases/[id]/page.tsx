@@ -38,6 +38,7 @@ export const metadata: Metadata = { title: 'Case' }
 
 const OK: Record<string, string> = {
   created: 'Case created.',
+  'created-chat': 'Case created from the chat, with the transcript as its description. The chat is out of the inbox.',
   note: 'Note added.',
   reply: 'Reply sent to the customer.',
   status: 'Status reason updated.',

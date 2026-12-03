@@ -82,6 +82,7 @@ export interface Config {
     'support-case-watch': SupportCaseWatch;
     'support-clock-runs': SupportClockRun;
     'support-case-summaries': SupportCaseSummary;
+    'support-chats': SupportChat;
     'support-csat': SupportCsat;
     'support-care-flags': SupportCareFlag;
     'product-items': ProductItem;
@@ -157,6 +158,7 @@ export interface Config {
     'support-case-watch': SupportCaseWatchSelect<false> | SupportCaseWatchSelect<true>;
     'support-clock-runs': SupportClockRunsSelect<false> | SupportClockRunsSelect<true>;
     'support-case-summaries': SupportCaseSummariesSelect<false> | SupportCaseSummariesSelect<true>;
+    'support-chats': SupportChatsSelect<false> | SupportChatsSelect<true>;
     'support-csat': SupportCsatSelect<false> | SupportCsatSelect<true>;
     'support-care-flags': SupportCareFlagsSelect<false> | SupportCareFlagsSelect<true>;
     'product-items': ProductItemsSelect<false> | ProductItemsSelect<true>;
@@ -2294,6 +2296,70 @@ export interface SupportCaseSummary {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-chats".
+ */
+export interface SupportChat {
+  id: number;
+  threadId: string;
+  chatId: string;
+  state: 'open' | 'pending' | 'attached' | 'filed' | 'inbox' | 'dismissed' | 'ignored' | 'failed';
+  attempts?: number | null;
+  groupId?: number | null;
+  lastError?: string | null;
+  customerName?: string | null;
+  customerEmail?: string | null;
+  customerPhone?: string | null;
+  contactId?: string | null;
+  accountId?: string | null;
+  /**
+   * The chat carried a hint signed by the portal for a signed-in customer.
+   */
+  verified?: boolean | null;
+  caseId?: string | null;
+  ticket?: string | null;
+  suggestedTicket?: string | null;
+  noteId?: string | null;
+  /**
+   * The case an agent chose in the LiveChat sidebar during the chat.
+   */
+  linkedCaseId?: string | null;
+  linkedTicket?: string | null;
+  linkedByName?: string | null;
+  linkedByEmail?: string | null;
+  linkedAt?: string | null;
+  agents?: string | null;
+  tags?: string | null;
+  messages?: number | null;
+  /**
+   * What the customer saw. The case note is made from this.
+   */
+  transcript?: string | null;
+  /**
+   * Messages agents wrote for agents only; never on the case.
+   */
+  agentNotes?: string | null;
+  /**
+   * The pre-chat answers as [{ label, answer }].
+   */
+  prechat?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  startedAt?: string | null;
+  endedAt?: string | null;
+  doneById?: string | null;
+  doneByName?: string | null;
+  doneAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "support-csat".
  */
 export interface SupportCsat {
@@ -4294,6 +4360,10 @@ export interface PayloadLockedDocument {
         value: number | SupportCaseSummary;
       } | null)
     | ({
+        relationTo: 'support-chats';
+        value: number | SupportChat;
+      } | null)
+    | ({
         relationTo: 'support-csat';
         value: number | SupportCsat;
       } | null)
@@ -5496,6 +5566,46 @@ export interface SupportCaseSummariesSelect<T extends boolean = true> {
   partial?: T;
   byId?: T;
   byName?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-chats_select".
+ */
+export interface SupportChatsSelect<T extends boolean = true> {
+  threadId?: T;
+  chatId?: T;
+  state?: T;
+  attempts?: T;
+  groupId?: T;
+  lastError?: T;
+  customerName?: T;
+  customerEmail?: T;
+  customerPhone?: T;
+  contactId?: T;
+  accountId?: T;
+  verified?: T;
+  caseId?: T;
+  ticket?: T;
+  suggestedTicket?: T;
+  noteId?: T;
+  linkedCaseId?: T;
+  linkedTicket?: T;
+  linkedByName?: T;
+  linkedByEmail?: T;
+  linkedAt?: T;
+  agents?: T;
+  tags?: T;
+  messages?: T;
+  transcript?: T;
+  agentNotes?: T;
+  prechat?: T;
+  startedAt?: T;
+  endedAt?: T;
+  doneById?: T;
+  doneByName?: T;
+  doneAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@livechat/accounts-sdk':
+        specifier: 3.1.0
+        version: 3.1.0
+      '@livechat/agent-app-sdk':
+        specifier: 1.16.0
+        version: 1.16.0
       '@payloadcms/admin-bar':
         specifier: 3.90.2
         version: 3.90.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -1369,6 +1375,32 @@ packages:
       typescript:
         optional: true
 
+  '@livechat/accounts-sdk@3.1.0':
+    resolution: {integrity: sha512-72x2lQWq1SefWeF68KtLdFLkZJllb9qTUbtUTBmqHBjt7M9uF+gsV3LRaPwafT5oTGMxP86m0UmGkU4qwmb9Vg==}
+    engines: {node: ^22.21.1 || ^24.0.0 || ^26.0.0}
+
+  '@livechat/agent-app-sdk@1.16.0':
+    resolution: {integrity: sha512-ef1KFgfm0kzITBjN46qFmMDVH8s4aTlxo7D8zCsvXPtLZJpb/+9mpJi3MjWDxm9M1R9lsVhrZTMXlnRSU8FCzg==}
+
+  '@livechat/data-utils@0.2.17':
+    resolution: {integrity: sha512-QbjW6D8AMm2VDGZJiYs5Cz3dMWOES8rQLLob6MLYwnZvBFqi6186sx2Ca+4o4DnRXCFiYZYJIYhwcgFcwbi+Kw==}
+
+  '@livechat/dom-utils@0.2.6':
+    resolution: {integrity: sha512-900OpCS7VA9hC9iUSQWdxEGO2aInAUvkfh3klvacVGr30tEzfKNxXTfQVfAypgAWz1213ScUWPztPpogVBV3Rw==}
+
+  '@livechat/mitt@0.1.2':
+    resolution: {integrity: sha512-untvSyMczGashMP2osoO1SAPoOpqJwTjLNwFD1LXu+8G3g8fbfDj5rYGwxFUXPXW38HhMBZqCzFOLp4FecpwjQ==}
+
+  '@livechat/postmessage@0.3.2':
+    resolution: {integrity: sha512-rIZbPGKaoUkhST7ALG9Nz4/lCT2UBvX98IwxkqpFz1ueNXC8HkY5Ewz4dkJHesVG4IQjpBsERBdN8iRQePyosA==}
+
+  '@livechat/promise-try@0.1.0':
+    resolution: {integrity: sha512-dqOKtFemgv8xGFHlCc6W4lfPXCzmzmgdNGhwAadftdCQCWLoLqwZVAyh5AvGuZ9pSFzg7H+/lOhNlt25+u2FVA==}
+    deprecated: Package no longer supported. Please use @livechat/promise-utils instead.
+
+  '@livechat/widget-core-sdk@1.5.1':
+    resolution: {integrity: sha512-pHa30xSFBlqaw/z5YkowZqiX6A6tieLSJJj4MiazPjdtp13hhyxMbMnKNXwJZjhJHrUw7UbczaZvSo/QWqapQA==}
+
   '@monaco-editor/loader@1.7.0':
     resolution: {integrity: sha512-gIwR1HrJrrx+vfyOhYmCZ0/JcWqG5kbfG7+d3f/C1LXk2EvzAbHSg3MQ5lO2sMlo9izoAZ04shohfKLVT6crVA==}
 
@@ -2373,6 +2405,72 @@ packages:
     resolution: {integrity: sha512-+ys997U96po4Kx/ABpBCqhA9EuxJaQWDQg7295H4hBphv3IZg0boBKuwYpt4YXp6MZ5AmZQnU/tyMTlRpaSejg==}
     engines: {node: '>= 0.4'}
 
+  callbag-create@2.1.3:
+    resolution: {integrity: sha512-Md8MwUCqLcZfFc5jgC0/RYjBRcvCdIX87kpGZ819mLzQ+tXK6ozWSt8Mcj9sgQ+fWAGsttnrlmTk+qFeznHL1A==}
+
+  callbag-debounce@2.1.3:
+    resolution: {integrity: sha512-iLMpXU9x5XyC8InJwUtqptOMsF//0j2IksOUu0hugyKjvpZYsRplRFOaO4x35Ni88E0KAoNxYS1PFwQcJgZvqQ==}
+
+  callbag-defer@1.1.0:
+    resolution: {integrity: sha512-hRW/2CiLZjaKy5IOT1htcZOgwQut+E2gwjVRXDdoLgTrzce9WNK5PUmNhG/oZDEo2DFASiKU3tPBJ6A4iDzjXQ==}
+
+  callbag-filter@1.1.0:
+    resolution: {integrity: sha512-m6ZHEd9JYHBAYJAdeqgt3gIKSoZOizfJTxIPd8EvDwY8Dr44+slm090WvCrrlz2SZoU8mCqpmZ8TFrGKXHo/yw==}
+
+  callbag-flatten@1.7.0:
+    resolution: {integrity: sha512-1nekVS5GwI38CRcIzmLFRFmXeoHkLG/SkUAwwvarwL4srmHW994UzFAcwwQbZjI9gudqfVDvY+LnopNb4Dtc4w==}
+
+  callbag-for-each@1.1.0:
+    resolution: {integrity: sha512-/FKC/dd3hnw/M1G5mlZrz/+UbtHYPz5PsmmBvpthNb67v6XuQlT93BzxQDxRHAalAjsOci8ZqoYFgmmJxwGhvg==}
+
+  callbag-from-event@1.3.0:
+    resolution: {integrity: sha512-cAu82hKKFmMtKTmd50p/nlMfs1oKz+PGUZmmwhbzPbw4YtjNgTKg6pXjpcQprhBQdrqg/v8pHcAS8Qs6X7r8fw==}
+
+  callbag-last-element@1.0.1:
+    resolution: {integrity: sha512-7tscL6VtVtFUzKHXbFm9n7FFlO0ELgg1F/UXtiPlPlttPSJtDVt/SbH6tQGpQNBqBx9ExYwM92uLIOM8CemSKA==}
+
+  callbag-lazy@2.0.2:
+    resolution: {integrity: sha512-UJ/Rcq+p9Pi5t8lJx9U2CrK3j6UPZXzlM3P2DiroPZ1MTfWKBx/+GbmDWBnYfGkmzxAsdKCn4S5Ek0xbZUjR5g==}
+
+  callbag-map@1.1.0:
+    resolution: {integrity: sha512-/xFzvJCtx1xulZpFeI4wq+ZD7tkg417XOeJ3wS9v8bHLLpt+fHKXgbZ8TBnnIxywJN6Uu/ZhL+c1DzUG6KXYFQ==}
+
+  callbag-merge@2.0.1:
+    resolution: {integrity: sha512-Kl6JQ8Swc7DBuIL+Yjkgm92l82vrD2yQCNZHO8M8o6zVI+a0/RAAPLD5qrnGA1WwHLOOD6xAYsm0gzfzAJ3hkA==}
+
+  callbag-retry@1.0.0:
+    resolution: {integrity: sha512-5FpDcWPHd4zM91lMPlsh9XpeOo8fCKZNSAdAtBiObUJLfSyi36Ym8taQs3PR2Afdr8TPM9wNALwRseZGHBiMXQ==}
+
+  callbag-share@1.3.0:
+    resolution: {integrity: sha512-KqM16UzlvK3DcYRsT6Myabm4GqvsMQIoGLWmawVVoMAw3534O0XCa+6Sai0mjFKenC3tqTacyChlusoZoZmdsg==}
+
+  callbag-subject@1.0.2:
+    resolution: {integrity: sha512-pMIKoXxJdO6SypymWQyLJHW/idY0esgT68I6xjYQjGZch0IVPlM5Bd+YSJaQ17fGLJEvK3HsaRaDuU8nmAqWOQ==}
+
+  callbag-subscribe@1.5.1:
+    resolution: {integrity: sha512-CRj2jKfcRvG8gap2ehsm/NxZVAjnwUApI+0ZY3bu6nyFfhhOzH+4RWpB/4RSJUZNN3ZILdSgAKQiUov/7ov9BQ==}
+
+  callbag-take-until@2.0.1:
+    resolution: {integrity: sha512-7jinkXY5nD5R8wIFX/RGRJapcQ/vthqNFoY6093JvNnad/2jkFABAMDcG9Jha/mfEIJj4Cm2Ec6dA79oFd+TIg==}
+
+  callbag-take@1.5.0:
+    resolution: {integrity: sha512-8aOxp+gzfVQtDe+tk9PhKbC9QR9Vap4KFA0xccUiXFK9VjIS0fSt/Yi454viPpMhJkhRcx1BsjyF34Cj57W89A==}
+
+  callbag-throw-error@1.0.1:
+    resolution: {integrity: sha512-+Vo7Bi4/rRz1csy8gjdKp08LGHo7LXFP6rTRVAGaLO/Pa5odZQ1LK/rKprOL6TZbbjD90OhhlS/eApiM5iMs4A==}
+
+  callbag-timeout@1.0.1:
+    resolution: {integrity: sha512-MHE032bu6KCB+9C53UXO7b4B3m4ryyPwBmUZfWVxE04Q7D3tMPVMOEQULgTjyYmfdU5GID/qsmpH02FFxWDtbw==}
+
+  callbag-to-promise@1.0.1:
+    resolution: {integrity: sha512-Pwy+pSh16QdM8v2sps1BFaOa1aUfn6sK7OCkpGJ7p8eK4BWelmzKrjQEy7iwFb0pubBcXMhbhpcUsVbqSXWczA==}
+
+  callbag@1.2.0:
+    resolution: {integrity: sha512-RMcVOk2oyA8CyCt/HsLEvnvvttKlaGVaG0uOo5IY7RpdiPLhStjxv5oYre33VJfT8kJE+cuKLSNHooz7yCUdhQ==}
+
+  callbag@1.5.1:
+    resolution: {integrity: sha512-FGpkXYZ018Wpeevhsp7R2iABZuDamg54TaObKI48JBNGzMlkb9bRwS54eR0sgFksQpspsCan4iaaVbAbxm9MIg==}
+
   callsites@3.1.0:
     resolution: {integrity: sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ==}
     engines: {node: '>=6'}
@@ -2483,6 +2581,9 @@ packages:
   cssstyle@5.3.7:
     resolution: {integrity: sha512-7D2EPVltRrsTkhpQmksIu+LxeWAIEk6wRDMJ1qljlv+CKHJM+cJLlfhWIzNA44eAsHXSNe3+vO6DW1yCYx8SuQ==}
     engines: {node: '>=20'}
+
+  csstype@2.6.21:
+    resolution: {integrity: sha512-Z1PhmomIfypOpoMjRQB70jfvy/wxT50qW08YXO5lMIJkrdq4yOTR+AW7FqutScmB9NkLwxo+jU+kZLbofZZq/w==}
 
   csstype@3.1.3:
     resolution: {integrity: sha512-M1uQkMl8rQK/szD0LNhtqxIPLpimGm8sOBwU7lLnCpSbTyY3yeU1Vc7l4KT5zT4s/yOxHH5O7tIuuLOCnLADRw==}
@@ -3369,6 +3470,9 @@ packages:
     resolution: {integrity: sha512-34wB/Y7MW7bzjKRjUKTa46I2Z7eV62Rkhva+KkopW7Qvv/OSWBqvkSY7vusOPrNuZcUG3tApvdVgNB8POj3SPw==}
     engines: {node: '>=10'}
 
+  js-cookie@3.0.8:
+    resolution: {integrity: sha512-yeJd4aNAdYZQjaon2bpD/Gb0B/omw7HQOsynXXcOiWVCacbBcPlgn8S/d1X6blFSaHao7ozqtW7NZW19xpCtIw==}
+
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -3707,6 +3811,9 @@ packages:
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
+
+  mitt@1.2.0:
+    resolution: {integrity: sha512-r6lj77KlwqLhIUku9UWYes7KJtsczvolZkzp8hbaDPPaE24OmWl5s539Mytlj22siEQKosZ26qCBgda2PKwoJw==}
 
   monaco-editor@0.57.0:
     resolution: {integrity: sha512-5BkI9KGoqrNvBGUe15/QlZq3OooZ8WLg1AxTpaqHRCP3HNpzPPZKE2EDz8M7c+VRmCeUw1Brp4cx/PWm3kI/5A==}
@@ -4082,6 +4189,10 @@ packages:
     resolution: {integrity: sha512-eZ7l+0ZVy3He9c85pEM9KEBR9DFA4jrmWvIjm9wpcHvScwc/vgZDl2TNOF0pm0JsWKw24XBUZOY0Wxn7/nvJnw==}
     engines: {node: '>=18'}
 
+  qs@6.17.1:
+    resolution: {integrity: sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==}
+    engines: {node: '>=0.6'}
+
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
 
@@ -4442,6 +4553,9 @@ packages:
 
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
+
+  tabbable@5.3.3:
+    resolution: {integrity: sha512-QD9qKY3StfbZqWOPLp0++pOrAVb/HbUi5xCc8cUo4XjP19808oaMiDzn0leBY5mCespIBM0CIZePzZjgzR83kA==}
 
   tabbable@6.5.0:
     resolution: {integrity: sha512-wieBHXygIm7OyQOu5hQlkk62/WyCFYGlWg7L6/ZCUZwx0o398Zkn4pVmMyfYhfMG8kGrj/Krt8eIk6UKC6VzwA==}
@@ -5881,6 +5995,63 @@ snapshots:
     optionalDependencies:
       typescript: 5.7.3
 
+  '@livechat/accounts-sdk@3.1.0':
+    dependencies:
+      js-cookie: 3.0.8
+      qs: 6.17.1
+
+  '@livechat/agent-app-sdk@1.16.0':
+    dependencies:
+      '@babel/runtime': 7.29.10
+      '@livechat/widget-core-sdk': 1.5.1
+
+  '@livechat/data-utils@0.2.17': {}
+
+  '@livechat/dom-utils@0.2.6':
+    dependencies:
+      '@livechat/data-utils': 0.2.17
+      csstype: 2.6.21
+      tabbable: 5.3.3
+
+  '@livechat/mitt@0.1.2':
+    dependencies:
+      mitt: 1.2.0
+
+  '@livechat/postmessage@0.3.2':
+    dependencies:
+      '@babel/runtime': 7.29.10
+      '@livechat/data-utils': 0.2.17
+      '@livechat/dom-utils': 0.2.6
+      '@livechat/mitt': 0.1.2
+      '@livechat/promise-try': 0.1.0
+      callbag-create: 2.1.3
+      callbag-debounce: 2.1.3
+      callbag-defer: 1.1.0
+      callbag-filter: 1.1.0
+      callbag-flatten: 1.7.0
+      callbag-for-each: 1.1.0
+      callbag-from-event: 1.3.0
+      callbag-last-element: 1.0.1
+      callbag-lazy: 2.0.2
+      callbag-map: 1.1.0
+      callbag-merge: 2.0.1
+      callbag-retry: 1.0.0
+      callbag-share: 1.3.0
+      callbag-subject: 1.0.2
+      callbag-take: 1.5.0
+      callbag-take-until: 2.0.1
+      callbag-throw-error: 1.0.1
+      callbag-timeout: 1.0.1
+      callbag-to-promise: 1.0.1
+
+  '@livechat/promise-try@0.1.0': {}
+
+  '@livechat/widget-core-sdk@1.5.1':
+    dependencies:
+      '@babel/runtime': 7.29.10
+      '@livechat/mitt': 0.1.2
+      '@livechat/postmessage': 0.3.2
+
   '@monaco-editor/loader@1.7.0':
     dependencies:
       state-local: 1.0.7
@@ -6980,6 +7151,81 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       get-intrinsic: 1.3.0
 
+  callbag-create@2.1.3:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-debounce@2.1.3:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-defer@1.1.0:
+    dependencies:
+      callbag: 1.5.1
+      callbag-flatten: 1.7.0
+      callbag-lazy: 2.0.2
+
+  callbag-filter@1.1.0:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-flatten@1.7.0:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-for-each@1.1.0:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-from-event@1.3.0:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-last-element@1.0.1: {}
+
+  callbag-lazy@2.0.2:
+    dependencies:
+      callbag: 1.2.0
+
+  callbag-map@1.1.0:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-merge@2.0.1: {}
+
+  callbag-retry@1.0.0: {}
+
+  callbag-share@1.3.0:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-subject@1.0.2: {}
+
+  callbag-subscribe@1.5.1:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-take-until@2.0.1:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-take@1.5.0:
+    dependencies:
+      callbag: 1.5.1
+
+  callbag-throw-error@1.0.1: {}
+
+  callbag-timeout@1.0.1: {}
+
+  callbag-to-promise@1.0.1:
+    dependencies:
+      callbag-last-element: 1.0.1
+      callbag-subscribe: 1.5.1
+
+  callbag@1.2.0: {}
+
+  callbag@1.5.1: {}
+
   callsites@3.1.0: {}
 
   camelcase@5.3.1: {}
@@ -7084,6 +7330,8 @@ snapshots:
       '@csstools/css-syntax-patches-for-csstree': 1.1.15(css-tree@3.2.1)
       css-tree: 3.2.1
       lru-cache: 11.5.3
+
+  csstype@2.6.21: {}
 
   csstype@3.1.3: {}
 
@@ -8100,6 +8348,8 @@ snapshots:
 
   joycon@3.1.1: {}
 
+  js-cookie@3.0.8: {}
+
   js-tokens@4.0.0: {}
 
   js-yaml@4.3.2:
@@ -8550,6 +8800,8 @@ snapshots:
 
   minimist@1.2.8: {}
 
+  mitt@1.2.0: {}
+
   monaco-editor@0.57.0:
     dependencies:
       dompurify: 3.4.15
@@ -8973,6 +9225,11 @@ snapshots:
       yargs: 15.4.1
 
   qs-esm@8.0.1: {}
+
+  qs@6.17.1:
+    dependencies:
+      es-define-property: 1.0.1
+      side-channel: 1.1.1
 
   queue-microtask@1.2.3: {}
 
@@ -9409,6 +9666,8 @@ snapshots:
   supports-preserve-symlinks-flag@1.0.0: {}
 
   symbol-tree@3.2.4: {}
+
+  tabbable@5.3.3: {}
 
   tabbable@6.5.0: {}
 
