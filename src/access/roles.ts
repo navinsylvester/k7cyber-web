@@ -16,4 +16,7 @@ export const roleAccess =
     hasRole(user, roles)
 
 export const adminOnly: Access = ({ req: { user } }) => hasRole(user, [])
+
+/** A Payload user's own row, or every row for an admin: an editor manages their own name and password and nobody else's. */
+export const adminOrSelf: Access = ({ req: { user } }) => (hasRole(user, []) ? true : user ? { id: { equals: user.id } } : false)
 export const adminOnlyField: FieldAccess = ({ req: { user } }) => hasRole(user, [])

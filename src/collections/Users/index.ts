@@ -1,16 +1,18 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
-import { adminOnlyField } from '../../access/roles'
+import { adminOnly, adminOnlyField, adminOrSelf } from '../../access/roles'
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  // Any editor reaches the admin panel; only an admin makes, removes or edits other users (2026-12-08: the template let any signed-in
+  // editor reset anyone's password, the admin's included). An editor sees and edits their own row; roles stay admin-only.
   access: {
     admin: authenticated,
-    create: authenticated,
-    delete: authenticated,
-    read: authenticated,
-    update: authenticated,
+    create: adminOnly,
+    delete: adminOnly,
+    read: adminOrSelf,
+    update: adminOrSelf,
   },
   admin: {
     defaultColumns: ['name', 'email'],

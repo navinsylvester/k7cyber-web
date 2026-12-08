@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { adminOnly } from '@/access/roles'
+
 import { navLinkFields } from '@/fields/navLink'
 import { link } from '@/fields/link'
 import { revalidateHeader } from './hooks/revalidateHeader'
@@ -9,7 +11,8 @@ const rowLabel = { components: { RowLabel: '@/fields/RowLabel#RowLabel' } }
 // The Header Menu table of the content doc: Main Menu → Sub Menu 1 (a mega-menu column) → Sub Menu 2 (its rows).
 export const Header: GlobalConfig = {
   slug: 'header',
-  access: { read: () => true },
+  // Read by everyone; changed by the admin only (Payload's default lets any signed-in editor change a global).
+  access: { read: () => true, update: adminOnly },
   fields: [
     {
       name: 'navItems',

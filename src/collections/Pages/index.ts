@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../../access/authenticated'
+import { adminOnly } from '../../access/roles'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { CapabilityRows } from '../../blocks/k7/CapabilityRows/config'
 import { ComparisonTable } from '../../blocks/k7/ComparisonTable/config'
@@ -33,11 +33,12 @@ import {
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
+  // The website's pages are the admin's; the editor roles own their own collections only.
   access: {
-    create: authenticated,
-    delete: authenticated,
+    create: adminOnly,
+    delete: adminOnly,
     read: authenticatedOrPublished,
-    update: authenticated,
+    update: adminOnly,
   },
   // This config controls what's populated by default when a page is referenced
   // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property

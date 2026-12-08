@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { adminOnly } from '@/access/roles'
+
 import { navLinkFields } from '@/fields/navLink'
 import { revalidateFooter } from './hooks/revalidateFooter'
 
@@ -8,7 +10,8 @@ const rowLabel = { components: { RowLabel: '@/fields/RowLabel#RowLabel' } }
 // SiteFooter: the white logo and one sentence, the link columns from the Footer table, the social row, the legal line.
 export const Footer: GlobalConfig = {
   slug: 'footer',
-  access: { read: () => true },
+  // Read by everyone; changed by the admin only (Payload's default lets any signed-in editor change a global).
+  access: { read: () => true, update: adminOnly },
   fields: [
     { name: 'tagline', type: 'textarea', defaultValue: 'Security that answers to you. Superior cybersecurity since 1991, built and supported in-house.' },
     {

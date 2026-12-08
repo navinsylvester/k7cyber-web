@@ -9,7 +9,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 import { anyone } from '../access/anyone'
-import { authenticated } from '../access/authenticated'
+import { roleAccess } from '../access/roles'
 import { maxUpload, MB } from './uploadLimit'
 
 const filename = fileURLToPath(import.meta.url)
@@ -18,11 +18,12 @@ const dirname = path.dirname(filename)
 export const Media: CollectionConfig = {
   slug: 'media',
   folders: true,
+  // The site's images: the admin, Labs editors (post images, author photos) and marketing editors (threat report covers).
   access: {
-    create: authenticated,
-    delete: authenticated,
+    create: roleAccess('labsEditor', 'marketingEditor'),
+    delete: roleAccess('labsEditor', 'marketingEditor'),
     read: anyone,
-    update: authenticated,
+    update: roleAccess('labsEditor', 'marketingEditor'),
   },
   // The site's media keeps the 30 MB it always had; the config's global limit is the partner collateral's 200 MB.
   hooks: { beforeValidate: [maxUpload(30 * MB)] },
