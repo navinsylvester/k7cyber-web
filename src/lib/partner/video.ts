@@ -68,5 +68,5 @@ const mimeOfUrl = (src: string): string => {
 
 export const VIDEO_PROVIDER_LABEL: Record<VideoProvider, string> = { vimeo: 'Vimeo', url: 'Direct link', file: 'Uploaded file' }
 
-/** The reference in words for the K7 ledger. */
-export const videoRefText = (ref: VideoRef | null): string => (!ref ? 'No video' : ref.provider === 'vimeo' ? `Vimeo ${ref.id}` : ref.provider === 'url' ? 'Direct link' : `File · ${ref.name}`)
+/** The reference in words for the K7 ledger. Without one the module is reading: the learner completes it with *Mark as read*. */
+export const videoRefText = (ref: VideoRef | null): string => (!ref ? 'No video · marked read' : ref.provider === 'vimeo' ? `Vimeo ${ref.id}` : ref.provider === 'url' ? 'Direct link' : `File · ${ref.name}`)

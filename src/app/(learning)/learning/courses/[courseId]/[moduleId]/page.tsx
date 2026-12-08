@@ -37,6 +37,8 @@ export default async function ModulePage({ params, searchParams }: { params: Pro
   const complete = Boolean(mine?.completedAt) || (!readOnly && moduleComplete(share, required, mine?.duration))
   const courseHref = `${COURSES}/${course.id}`
   const paragraphs = m.reading.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)
+  // The module's outside page, else a video address the player cannot play (a YouTube link typed as the video).
+  const link = m.link || m.outsideVideo
   return (
     <section className="sheet ws g-paper">
       <div className="ws-head">
@@ -77,10 +79,10 @@ export default async function ModulePage({ params, searchParams }: { params: Pro
           {source ? (
             <Player source={source} postUrl={`${LEARNING}/progress`} moduleId={m.id} courseId={course.id} initial={{ ranges: mine?.ranges ?? [], duration: m.durationSeconds ?? mine?.duration ?? null, position: mine?.lastPosition ?? 0, share, complete }} required={required} nextHref={next ? `${courseHref}/${next.id}` : courseHref} nextLabel={next ? 'Next module →' : 'Back to the course →'} />
           ) : null}
-          {m.link ? (
-            <a className="lp-link" href={m.link} target="_blank" rel="noopener noreferrer">
-              <strong>Open the page ↗</strong>
-              <span className="host">{host(m.link)}</span>
+          {link ? (
+            <a className="lp-link" href={link} target="_blank" rel="noopener noreferrer">
+              <strong>{m.link ? 'Open the page ↗' : 'Open the video ↗'}</strong>
+              <span className="host">{host(link)}</span>
             </a>
           ) : null}
           {paragraphs.length ? (
@@ -106,14 +108,14 @@ export default async function ModulePage({ params, searchParams }: { params: Pro
             </div>
           ) : null}
           {readOnly ? (
-            <div className={`lp-read${complete ? ' is-done' : ''}`}>
+            <div className={`mod-read${complete ? ' is-done' : ''}`}>
               <h2>{complete ? 'Read' : 'Done reading?'}</h2>
               {complete ? (
                 <p>
                   You marked this module read{mine?.completedAt ? ` on ${mine.completedAt.slice(0, 10).split('-').reverse().join('-')}` : ''}.
                 </p>
               ) : (
-                <p>This module has no video. When you have read it{m.link ? ' and the page it links to' : ''}{m.attachments.length ? ' and its files' : ''}, mark it read and it counts.</p>
+                <p>{!m.link && m.outsideVideo ? 'This module’s video plays outside the portal. When you have watched it' : `This module has no video. When you have read it${m.link ? ' and the page it links to' : ''}`}{m.attachments.length ? ' and its files' : ''}, mark it read and it counts.</p>
               )}
               {complete ? (
                 <Link className="btn btn-line btn-sm" href={next ? `${courseHref}/${next.id}` : courseHref}>

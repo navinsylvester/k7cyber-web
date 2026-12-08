@@ -8,7 +8,7 @@ import { Empty, Field, Flash, Strip } from '@/components/partner/Parts'
 import { AttemptsLedger, ContentStateTag } from '@/components/partner/Training'
 import { requireK7Role } from '@/lib/partner/session'
 import { K7_TRAINING, k7CourseView } from '@/lib/partner/training'
-import { minutesText, QUESTION_TYPE_LABEL, QUESTION_TYPES } from '@/lib/partner/training-model'
+import { minutesText, paperText, QUESTION_TYPE_LABEL, QUESTION_TYPES } from '@/lib/partner/training-model'
 import { videoRefText } from '@/lib/partner/video'
 import { dmy, dmyHm } from '@/lib/support/format'
 
@@ -71,7 +71,7 @@ export default async function K7CoursePage({ params, searchParams }: { params: P
           items={[
             { label: 'State', value: <ContentStateTag status={course.status} /> },
             { label: 'Version', value: `v${course.version}` },
-            { label: 'Rules', value: `${rules.questionsPerTest} questions · ${rules.timeLimitMinutes} min · pass ${rules.passMark}% · ${Math.round(rules.requiredShare * 100)}% watched` },
+            { label: 'Rules', value: `${paperText(rules, v.askable)} · ${rules.timeLimitMinutes} min · pass ${rules.passMark}% · ${Math.round(rules.requiredShare * 100)}% watched` },
             { label: 'Bank', value: `${v.askable} askable of ${bank.length}` },
             { label: 'Learners', value: `${learners.length} · ${passed} passed` },
           ]}

@@ -8,6 +8,7 @@ import { AttemptsLedger, ModuleList, ModulesBar, TestStateTag } from '@/componen
 import { certificateHref } from '@/lib/partner/certificates'
 import { requirePartner } from '@/lib/partner/session'
 import { loadCourseFor, PARTNER_TRAINING } from '@/lib/partner/training'
+import { paperSize } from '@/lib/partner/training-model'
 import { dmy } from '@/lib/support/format'
 
 import { startTestAction } from '../actions'
@@ -24,7 +25,10 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
   const me = await requirePartner(`${PARTNER_TRAINING}/${courseId}`)
   const view = await loadCourseFor(me, courseId)
   if (!view) notFound()
-  const { course, track, modules, progress, attempts, standing: st, rules } = view
+  const { course, track, modules, progress, attempts, standing: st, rules, bank } = view
+  // The paper asks the rule's count, or the whole bank when it holds fewer.
+  const questions = paperSize(rules, bank)
+  const questionsText = `${questions} question${questions === 1 ? '' : 's'}`
   const open = attempts.find((a) => a.status === 'open')
   const finished = attempts.filter((a) => a.status !== 'open')
   const firstUndone = modules.find((m) => {
@@ -94,7 +98,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
             <h2>{st.test === 'recertify' ? 'Recertification' : 'The test'}</h2>
             {st.test === 'recertify' ? (
               <p className="muted" style={{ margin: '0 0 12px', fontSize: 15 }}>
-                Your certificate {st.certificate!.number} {st.certificate!.state === 'expiring' ? `expires on ${dmy(st.certificate!.expiresAt)}` : st.certificate!.state === 'expired' ? `expired on ${dmy(st.certificate!.expiresAt)}` : 'was revoked'}. Take the test again ({rules.questionsPerTest} questions, {rules.timeLimitMinutes} minutes, pass mark {rules.passMark}%); passing issues a new certificate.
+                Your certificate {st.certificate!.number} {st.certificate!.state === 'expiring' ? `expires on ${dmy(st.certificate!.expiresAt)}` : st.certificate!.state === 'expired' ? `expired on ${dmy(st.certificate!.expiresAt)}` : 'was revoked'}. Take the test again ({questionsText}, {rules.timeLimitMinutes} minutes, pass mark {rules.passMark}%); passing issues a new certificate.
               </p>
             ) : st.test === 'passed' ? (
               <>
@@ -126,7 +130,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
               </p>
             ) : st.unlock.ok ? (
               <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-                {rules.questionsPerTest} questions drawn from the course’s bank, shuffled, {rules.timeLimitMinutes} minutes, pass mark {rules.passMark}%. {rules.showAnswers ? 'The correct answers show after you submit.' : 'Your score shows after you submit.'}
+                {questionsText} drawn from the course’s bank, shuffled, {rules.timeLimitMinutes} minutes, pass mark {rules.passMark}%. {rules.showAnswers ? 'The correct answers show after you submit.' : 'Your score shows after you submit.'}
                 {st.test === 'failed' ? ` Your best so far is ${st.best?.score ?? 0}%; you may take it again.` : ''}
               </p>
             ) : (
@@ -138,7 +142,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
           <div>
             <h2>How completion works</h2>
             <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-              A module is complete once you have watched {Math.round(rules.requiredShare * 100)}% of its video. The player keeps the parts you have actually watched; skipping ahead leaves gaps that do not count. You can stop and resume where you left off, on any device.
+              A module is complete once you have watched {Math.round(rules.requiredShare * 100)}% of its video. The player keeps the parts you have actually watched; skipping ahead leaves gaps that do not count. You can stop and resume where you left off, on any device.{modules.some((m) => !m.video) ? ' A module without a video is complete once you mark it read.' : ''}
             </p>
           </div>
         </aside>

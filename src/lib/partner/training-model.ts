@@ -47,6 +47,9 @@ export type Module = {
   description: string
   reading: string
   video: VideoRef | null
+  /** The typed video reference when the player cannot play it but it is a web address (a YouTube link, say): shown as a link,
+      and the module completes by *Mark as read*. Empty otherwise. */
+  outsideVideo: string
   durationSeconds: number | null
   requiredShare: number | null
   attachments: TrainingFile[]
@@ -180,9 +183,21 @@ export const toCourse = (x: Raw): Course => {
 
 export const toTrainingFile = (x: Raw): TrainingFile => ({ id: s(x.id), name: s(x.filename), mime: s(x.mimeType), size: n(x.filesize) })
 
+/** An http(s) address as typed, else empty. */
+const webAddress = (v: string): string => {
+  const t = v.trim()
+  try {
+    const u = new URL(t)
+    return (u.protocol === 'https:' || u.protocol === 'http:') && !/\s/.test(t) ? t : ''
+  } catch {
+    return ''
+  }
+}
+
 export const toModule = (x: Raw): Module => {
   const videoFile = relDoc(x.videoFile)
   const typed = parseVideoRef(s(x.video))
+  const hasFile = Boolean(videoFile && videoFile.filename)
   const attachments = Array.isArray(x.attachments) ? x.attachments.map((a) => relDoc(a)).filter((a): a is Raw => a !== null && Boolean(a.filename)).map(toTrainingFile) : []
   return {
     id: s(x.id),
@@ -191,7 +206,8 @@ export const toModule = (x: Raw): Module => {
     order: n(x.order),
     description: s(x.description),
     reading: s(x.reading),
-    video: videoFile && videoFile.filename ? fileVideoRef(toTrainingFile(videoFile)) : typed,
+    video: hasFile ? fileVideoRef(toTrainingFile(videoFile as Raw)) : typed,
+    outsideVideo: hasFile || typed ? '' : webAddress(s(x.video)),
     durationSeconds: nOrNull(x.durationSeconds),
     requiredShare: nOrNull(x.requiredShare),
     attachments,
@@ -326,6 +342,10 @@ export const watchShare = (ranges: Range[], duration: number | null | undefined)
     few seconds of a video are often cut by the player, so a share within a second of the end counts as the whole. */
 export const moduleComplete = (share: number, required: number, duration?: number | null): boolean => share >= required || (Boolean(duration) && share >= 1 - 1 / Math.max(1, duration ?? 1))
 
+/** A module without a playable video (reading only, an unsupported link such as YouTube, files) is completed by the learner's
+    word, *Mark as read*: nothing else could ever complete it, and it would lock the course's test. */
+export const readOnlyModule = (m: Pick<Module, 'video'>): boolean => m.video === null
+
 export type ProgressUpdate = { ranges: Range[]; duration: number; watched: number; share: number; lastPosition: number; complete: boolean }
 
 /** The next state of a progress row after the player's post: the ranges merged into what was there, the duration kept
@@ -358,6 +378,17 @@ export const questionValid = (q: Pick<Question, 'type' | 'text' | 'options'>): s
 }
 
 export const askable = (bank: Question[]): Question[] => bank.filter((q) => q.active && questionValid(q) === null)
+
+/** FR-TRN-04: how many questions a paper holds: the rule's count, or the whole askable bank when it holds fewer (`drawPaper`
+    asks all of it). What the pages promise must be this, not the rule. */
+export const paperSize = (rules: Pick<CourseRules, 'questionsPerTest'>, bank: number): number => Math.max(0, Math.min(rules.questionsPerTest, bank))
+
+/** The desk's words for it: the rule's count when the bank can give it, else what the paper really holds and the rule set. */
+export const paperText = (rules: Pick<CourseRules, 'questionsPerTest'>, bank: number): string => {
+  const n = paperSize(rules, bank)
+  const q = (x: number) => `${x} question${x === 1 ? '' : 's'}`
+  return n === rules.questionsPerTest ? q(n) : n === 0 ? `${q(rules.questionsPerTest)} set · none askable` : `${q(n)} (the whole bank; ${rules.questionsPerTest} set)`
+}
 
 /** FR-TRN-04: the test unlocks when every published module of the course is complete; a course without a module stays locked. */
 export type Unlock = { ok: true } | { ok: false; reason: string; remaining: number }

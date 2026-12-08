@@ -5,14 +5,15 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { orgRel } from '@/lib/partner/scope'
 import type { PartnerContext } from '@/lib/partner/session'
-import { importQuestions, k7CourseLedger, k7CourseView, loadAttemptFor, loadCourseFor, loadModuleFor, orgTrainingFor, recordProgress, startAttempt, submitAttempt, trainingFileFor, trainingFor } from '@/lib/partner/training'
+import { importQuestions, k7CourseLedger, k7CourseView, loadAttemptFor, loadCourseFor, loadModuleFor, markRead, orgTrainingFor, recordProgress, startAttempt, submitAttempt, trainingFileFor, trainingFor } from '@/lib/partner/training'
 import { toOrg, toUser } from '@/lib/partner/users'
 
 /* Training against the local Postgres (docs/partner-portal/04-portal-guide.md M10): a Sales track with one course of two
    modules and a bank; a Sales user of organisation A watches with gaps (no completion), then enough (completion, the duration
    learnt onto the module), the test unlocks only after the second module, an attempt is drawn with the course's rule, graded
    and stored, the pass is read back in the standing and the organisation's view; a Technical user sees no Sales course; the
-   Partner Admin of organisation B sees nothing of A; the K7 ledger counts the learner; a CSV import appends to the bank.
+   Partner Admin of organisation B sees nothing of A; the K7 ledger counts the learner; a CSV import appends to the bank; a
+   module without a video is marked read, and racing posts or presses leave one progress row (the unique user × module index).
    Runs only with PARTNER_DB_TESTS=1; every row is removed again. */
 
 const enabled = process.env.PARTNER_DB_TESTS === '1' && Boolean(process.env.DATABASE_URL)
@@ -26,6 +27,8 @@ describe.skipIf(!enabled)('training (database)', () => {
   let Atech: PartnerContext
   let B: PartnerContext
   let courseId = ''
+  let readingCourseId = ''
+  let trackId: number | string = ''
   let m1 = ''
   let m2 = ''
   let bankAttemptId = ''
@@ -51,6 +54,7 @@ describe.skipIf(!enabled)('training (database)', () => {
     B = ctx(orgB, await makeUser(orgB.id, 'admin', ['admin']))
     const track = await payload.create({ collection: 'partner-tracks', overrideAccess: true, depth: 0, data: { key: `pp-test-sales-${stamp}`, name: `PP-TEST Sales ${stamp}`, roles: ['sales'], status: 'published', order: 900 } as never })
     remember('partner-tracks', track.id)
+    trackId = track.id
     const course = await payload.create({ collection: 'partner-courses', overrideAccess: true, depth: 0, data: { title: `PP-TEST Course ${stamp}`, track: track.id, status: 'published', version: 1, order: 900, questionsPerTest: 3, passMark: 60, timeLimitMinutes: 10 } as never })
     remember('partner-courses', course.id)
     courseId = String(course.id)
@@ -75,10 +79,10 @@ describe.skipIf(!enabled)('training (database)', () => {
 
   afterAll(async () => {
     for (const c of ['partner-attempts', 'partner-progress'] as const) {
-      const r = await payload.find({ collection: c, where: { course: { equals: Number(courseId) } }, limit: 200, depth: 0, overrideAccess: true })
+      const r = await payload.find({ collection: c, where: { course: { in: [courseId, readingCourseId].filter(Boolean).map(Number) } }, limit: 200, depth: 0, overrideAccess: true })
       for (const d of r.docs) await payload.delete({ collection: c, id: d.id, overrideAccess: true }).catch(() => null)
     }
-    const imported = await payload.find({ collection: 'partner-questions', where: { course: { equals: Number(courseId) } }, limit: 200, depth: 0, overrideAccess: true })
+    const imported = await payload.find({ collection: 'partner-questions', where: { course: { in: [courseId, readingCourseId].filter(Boolean).map(Number) } }, limit: 200, depth: 0, overrideAccess: true })
     for (const d of imported.docs) await payload.delete({ collection: 'partner-questions', id: d.id, overrideAccess: true }).catch(() => null)
     // M11: the certificate sweep may have issued certificates for this test's passes (the backfill) before the rows are removed.
     const certs = await payload.find({ collection: 'partner-certificates', where: { org: { in: [Number(A.scope.orgId), Number(B.scope.orgId)] } }, limit: 200, depth: 0, overrideAccess: true }).catch(() => ({ docs: [] as Record<string, unknown>[] }))
@@ -192,5 +196,51 @@ describe.skipIf(!enabled)('training (database)', () => {
     const k7 = (await k7CourseView(courseId))!
     expect(k7.bank.filter((q) => q.text.startsWith('Imported'))).toHaveLength(2)
     expect(k7.askable).toBe(6)
+  })
+
+  it('a module without a video is marked read (once, even when pressed twice at once); racing player posts make one row', async () => {
+    const course = await payload.create({ collection: 'partner-courses', overrideAccess: true, depth: 0, data: { title: `PP-TEST Reading ${stamp}`, track: trackId, status: 'published', version: 1, order: 901, questionsPerTest: 10 } as never })
+    remember('partner-courses', course.id)
+    readingCourseId = String(course.id)
+    const video = await payload.create({ collection: 'partner-modules', overrideAccess: true, depth: 0, data: { course: course.id, title: 'Watch', order: 10, status: 'published', video: 'https://example.com/watch.mp4' } as never })
+    // A YouTube link is not a video the player can track: the module is reading only.
+    const reading = await payload.create({ collection: 'partner-modules', overrideAccess: true, depth: 0, data: { course: course.id, title: 'Read', order: 20, status: 'published', video: 'https://www.youtube.com/watch?v=abc', reading: 'Read this.' } as never })
+    for (const m of [video, reading]) remember('partner-modules', m.id)
+    const qd = await payload.create({ collection: 'partner-questions', overrideAccess: true, depth: 0, data: { course: course.id, active: true, type: 'single', text: 'Only?', options: [{ text: 'A', correct: true }, { text: 'B', correct: false }] } as never })
+    remember('partner-questions', qd.id)
+    const [vid, rid] = [String(video.id), String(reading.id)]
+    const rows = async (moduleId: string) => (await payload.find({ collection: 'partner-progress', where: { and: [{ user: { equals: Number(A.user.id) } }, { module: { equals: Number(moduleId) } }] }, limit: 10, depth: 0, overrideAccess: true })).docs
+
+    // Three posts race to make the first row of the video module: one row, the ranges merged.
+    const posts = await Promise.all([[[0, 10]], [[10, 20]], [[20, 30]]].map((ranges) => recordProgress(A, readingCourseId, vid, { ranges, duration: 100, position: 30 })))
+    expect(posts.every((r) => r.ok)).toBe(true)
+    const vrows = await rows(vid)
+    expect(vrows).toHaveLength(1)
+    expect((vrows[0] as { watched?: number }).watched).toBeGreaterThan(0)
+    await recordProgress(A, readingCourseId, vid, { ranges: [[0, 100]], duration: 100, position: 100 })
+
+    // The reading module: the player cannot credit it, *Mark as read* can, the other organisation cannot.
+    const view = (await loadModuleFor(A, readingCourseId, rid))!
+    expect(view.readOnly).toBe(true)
+    expect(view.source).toBeNull()
+    expect((await recordProgress(A, readingCourseId, rid, { ranges: [[0, 100]], duration: 100 })).ok).toBe(false)
+    expect((await markRead(A, (await loadModuleFor(A, readingCourseId, vid))!)).ok).toBe(false)
+    expect(await loadModuleFor(B, readingCourseId, rid)).toBeNull()
+    let course2 = (await loadCourseFor(A, readingCourseId))!
+    expect(course2.standing).toMatchObject({ modulesDone: 1, test: 'locked' })
+    // Two presses from two tabs, each with the page as it was before either: both answer ok, one row stands.
+    const [v1, v2] = [(await loadModuleFor(A, readingCourseId, rid))!, (await loadModuleFor(A, readingCourseId, rid))!]
+    const presses = await Promise.all([markRead(A, v1), markRead(A, v2)])
+    expect(presses.every((r) => r.ok)).toBe(true)
+    const rrows = await rows(rid)
+    expect(rrows).toHaveLength(1)
+    expect((rrows[0] as { completedAt?: string }).completedAt).toBeTruthy()
+    expect((await markRead(A, (await loadModuleFor(A, readingCourseId, rid))!)).ok).toBe(true)
+    expect(await rows(rid)).toHaveLength(1)
+    course2 = (await loadCourseFor(A, readingCourseId))!
+    expect(course2.standing).toMatchObject({ modulesDone: 2, test: 'ready' })
+    // The bank holds one askable question, so the paper is one question long, whatever the rule says.
+    const started = await startAttempt(A, course2)
+    expect(started.ok && started.attempt.paper).toHaveLength(1)
   })
 })

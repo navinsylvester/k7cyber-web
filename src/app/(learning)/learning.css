@@ -23,11 +23,7 @@
 .cbar-n { font: 400 12px/1.5 var(--font-mono); letter-spacing: .02em; color: var(--mu); white-space: nowrap; }
 @container (max-width: 520px) { .cbar-track { width: 96px; } }
 
-/* ---------- L4 The read panel: a module without a video is completed by the learner's word, on the decision panel's frame ---------- */
-.lp-read { padding: 20px 22px 24px; box-shadow: inset 0 0 0 1px var(--fg); margin-top: clamp(24px, 3cqw, 32px); }
-.lp-read.is-done { box-shadow: inset 0 0 0 1px var(--ln); }
-.lp-read h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.02em; }
-.lp-read p { margin: 0 0 14px; font-size: 15px; color: var(--mu); }
+/* ---------- L4 The read panel is section 10's (P30 `mod-read` in partner.css) since 2026-12-08: the partner modules use it too ---------- */
 
 /* ---------- L5 The outside link: a module's page elsewhere (SharePoint, Confluence), a filed row with the host in mono ---------- */
 .lp-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--fg); text-decoration: none; margin-bottom: clamp(20px, 2.4cqw, 28px); transition: background .24s var(--ease), color .24s; }

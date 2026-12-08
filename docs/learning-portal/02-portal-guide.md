@@ -68,8 +68,11 @@ read-only in the admin: `learning-people`, `-progress` (unique per person × mod
 - A course is reached only when it is published and either its track is published and open to the person's department (none named:
   everyone; names compare without case or spaces) or an active assignment reaches the person. Anything else is a 404, files too.
 - A video module completes at the union of watched ranges ≥ the module's, the course's or the setting's share (the partner rule); the
-  server decides. A module without a playable video completes when the person marks it read. One progress row per person and module:
-  a racing second create is refused by the unique index and merged into the first.
+  server decides. A module without a playable video completes when the person marks it read (the read panel is P30's `mod-read`, shared
+  with the partner portal since 2026-12-08); a video address the player cannot play (a YouTube link) is shown as L5's *Open the video ↗*
+  when the module has no outside page. One progress row per person and module: a racing second create is refused by the unique index
+  and merged into the first. The course page and the desk say how many questions the paper really holds (the rule's count, or the whole
+  askable bank when smaller).
 - A course with a test completes on a pass; without one, when every published module is complete. Each completion is a
   `learning-completions` row and is never undone by later content changes; a no-test course on a newer version is re-completed with
   *Confirm version N*.

@@ -1045,3 +1045,23 @@ change a line rather than write from nothing; each is either already true of the
   The LiveChat trial's webhook still points at the old tunnel.
   The LiveChat trial's `chat_deactivated` webhook was re-created for the new tunnel about 08:00Z (new secret in `.env`, old webhook
   deleted, server restarted 08:02:53Z); the route answered 401 to a wrong secret and 200 to the new one. A real chat end to end is Navin's check.
+- **2026-12-08 (30)** — **The open training findings fixed** (Navin: "fix the partner portal open issues"). (1) A module without a video
+  the player can play (reading only, files, or a YouTube link, which `parseVideoRef` refuses) could never complete and locked the test:
+  `readOnlyModule` in `training-model.ts`, `markRead` in `training.ts` (once; a racing second press answers ok on the row the first made;
+  audit `training.module.read`; the bank-empty notice as for a watched module), `markReadAction`, and P30's read panel (`mod-read`, moved
+  from the learning portal's `lp-read`) on the module page; an untracked video's address is kept as `outsideVideo` and linked by its host;
+  the player's route refuses a reading module; the course page's *How completion works* says so when the course has one; the K7 sheet
+  reads *No video · marked read*; the admin's video field says what a YouTube link does. (2) "10 questions" when the bank held fewer:
+  `paperSize` / `paperText`; the course page, the recertification note and the K7 sheet (*2 questions (the whole bank; 10 set)*) say what
+  the paper holds; the learning portal's course page and desk had the same text and use the same helpers. (3) The seeded Technical course
+  said its bank was empty while it held five questions: the seed's description no longer describes the bank, and course 3's row was
+  corrected in the development database. (4) `partner-progress` gains the unique (user, module) index (`user_module_idx`) and
+  `recordProgress` merges a refused racing create into the first row, as the learning portal does; the one duplicate in the development
+  database (row 8, an empty twin of row 7 made 2 ms after it on 2026-10-23, user 2 · module 4; copied to the session scratchpad first) was
+  removed before the push created the index. Tests: `partner-training` 20 (the read rule, the YouTube address, the paper size),
+  `partner-training-db` gains the reading course (three racing posts make one row; the player refused; two presses make one row; the
+  test ready; a one-question paper), suite 432 passed. Walked in headless Chrome on `pnpm dev:side` (:3200) with minted sessions: course
+  51 *PP-TEST Reading check* (modules 84 YouTube, 85 reading; two questions) made for the walk, both modules marked read as pp-test, the
+  test ready with *2 questions drawn*, the done panel with the date and the link, a forged progress post refused (404), unread as Check
+  Seller (K7P-00043) with the YouTube link opening in a new tab, the K7 sheet's rules line, 390px without overflow, the learning portal's
+  read module on the moved class; course 51 retired after (13:51Z). Not committed (Navin commits).

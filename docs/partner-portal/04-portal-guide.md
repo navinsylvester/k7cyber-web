@@ -234,8 +234,13 @@ Partner side under `/partners/portal/training`: the list (tracks open to the use
 (Partner Admin, FR-TRN-11). K7 side `/partners/portal/k7/training` (Training Admin: the ledger, the course sheet with learners and the CSV
 import, `template.csv`). Content is edited in `/admin` by a Payload user with the `trainingEditor` role (`pnpm partner:seed-dev … --training
 --trainer`). Rules: a track opens to the roles it names; a module completes at the union of watched ranges ≥ the module's, the course's or the
-programme's share (default 90%), gaps do not count; the test unlocks when every published module is complete and the bank can ask something;
-the paper is drawn with a seed kept on the attempt and the correct keys recorded; graded all-or-nothing; late by more than 45 s = expired;
+programme's share (default 90%), gaps do not count; (2026-12-08) a module without a video the player can play (reading only, files, or a
+link it cannot track such as YouTube, which the page links as the video's host) completes when the learner presses *Mark as read*
+(`markRead`, `readOnlyModule`; audit `training.module.read`), and the player's route refuses such a module; one `partner-progress` row per
+user and module (unique index `user_module_idx`): a racing second create is refused and merged into the first; the test unlocks when
+every published module is complete and the bank can ask something;
+the paper is drawn with a seed kept on the attempt and the correct keys recorded; it holds the rule's count of questions or the whole
+askable bank when that is smaller, and the pages say that number (`paperSize`, `paperText`); graded all-or-nothing; late by more than 45 s = expired;
 the pass tells the participant and the Partner Admins. Tests: `partner-training` (pure), `partner-training-db` (`PARTNER_DB_TESTS=1`).
 
 ## 7c. M11 certificates (built 2026-10-24, session 17 of `02-build-plan.md` §10)

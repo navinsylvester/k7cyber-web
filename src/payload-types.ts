@@ -3913,7 +3913,7 @@ export interface PartnerModule {
    */
   description?: string | null;
   /**
-   * Vimeo URL or id, or a direct media link. Ignored when a file is chosen.
+   * Vimeo URL or id, or a direct media link. Ignored when a file is chosen. Anything else (a YouTube link, say) cannot be tracked: the module is then reading, and the learner completes it with Mark as read.
    */
   video?: string | null;
   /**
@@ -4000,7 +4000,7 @@ export interface PartnerQuestion {
   createdAt: string;
 }
 /**
- * One row per user and module: the union of the watched ranges, the share and the completion. Written by the portal’s player; do not edit.
+ * One row per user and module: the union of the watched ranges, the share and the completion (or the learner’s *Mark as read* on a module without a video). Written by the portal; do not edit.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "partner-progress".
@@ -4323,7 +4323,7 @@ export interface LearningModule {
   status: 'draft' | 'published';
   description?: string | null;
   /**
-   * Vimeo URL or id, or a direct media link. Ignored when a file is chosen.
+   * Vimeo URL or id, or a direct media link. Ignored when a file is chosen. Anything else (a YouTube link, say) cannot be tracked: the module is then reading, and the learner completes it with Mark as read.
    */
   video?: string | null;
   videoFile?: (number | null) | LearningFile;

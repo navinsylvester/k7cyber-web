@@ -9,6 +9,7 @@ import { certHref } from '@/lib/learning/certificates'
 import { COURSES, loadCourseFor } from '@/lib/learning/learn'
 import { latestCompletion } from '@/lib/learning/model'
 import { requireLearner } from '@/lib/learning/session'
+import { paperSize } from '@/lib/partner/training-model'
 import { dmy } from '@/lib/support/format'
 
 import { confirmVersionAction, startTestAction } from '../../actions'
@@ -24,7 +25,10 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
   const me = await requireLearner(`${COURSES}/${courseId}`)
   const view = await loadCourseFor(me, courseId)
   if (!view) notFound()
-  const { course, track, modules, progress, attempts, standing: st, rules, assignment } = view
+  const { course, track, modules, progress, attempts, standing: st, rules, assignment, bank } = view
+  // The paper asks the rule's count, or the whole bank when it holds fewer (the rule while the bank is still empty).
+  const questions = paperSize(rules, bank) || rules.questionsPerTest
+  const questionsText = `${questions} question${questions === 1 ? '' : 's'}`
   const open = attempts.find((a) => a.status === 'open')
   const finished = attempts.filter((a) => a.status !== 'open')
   const firstUndone = modules.find((m) => !st.modulesComplete.has(m.id))
@@ -73,7 +77,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
           { label: 'Modules', value: <ModulesBar modules={modules} progress={progress} rules={rules} /> },
           { label: 'State', value: <LearnTag state={st.state} /> },
           ...(assignment ? [{ label: 'Assigned', value: <DueCell a={assignment.standing} /> }] : []),
-          ...(testCourse ? [{ label: 'Test', value: `${rules.questionsPerTest} questions · ${rules.timeLimitMinutes} min · pass ${rules.passMark}%` }] : [{ label: 'Assessment', value: 'No test: complete every module' }]),
+          ...(testCourse ? [{ label: 'Test', value: `${questionsText} · ${rules.timeLimitMinutes} min · pass ${rules.passMark}%` }] : [{ label: 'Assessment', value: 'No test: complete every module' }]),
           { label: 'Version', value: `v${course.version}${st.passOutdated ? ` · passed on v${st.pass?.courseVersion}` : behind ? ` · completed on v${last?.courseVersion}` : ''}` },
         ]}
       />
@@ -139,7 +143,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
               </p>
             ) : st.unlock.ok ? (
               <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-                {rules.questionsPerTest} questions drawn from the bank, {rules.timeLimitMinutes} minutes, pass mark {rules.passMark}%. {rules.showAnswers ? 'The correct answers show after you submit.' : 'Your score shows after you submit.'}
+                {questionsText} drawn from the bank, {rules.timeLimitMinutes} minutes, pass mark {rules.passMark}%. {rules.showAnswers ? 'The correct answers show after you submit.' : 'Your score shows after you submit.'}
                 {st.state === 'failed' ? ` Your best so far is ${st.best?.score ?? 0}%.` : ''}
                 {course.certifying ? ' Passing issues a certificate.' : ''}
               </p>

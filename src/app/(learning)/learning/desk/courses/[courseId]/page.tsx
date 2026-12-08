@@ -11,7 +11,7 @@ import { courseHref } from '@/lib/learning/learn'
 import { DESK_COURSES, deskCourseView } from '@/lib/learning/desk'
 import { DESK, dueText } from '@/lib/learning/model'
 import { requireLearningRole } from '@/lib/learning/session'
-import { minutesText, QUESTION_TYPE_LABEL, QUESTION_TYPES } from '@/lib/partner/training-model'
+import { minutesText, paperText, QUESTION_TYPE_LABEL, QUESTION_TYPES } from '@/lib/partner/training-model'
 import { videoRefText } from '@/lib/partner/video'
 import { dmy, dmyHm } from '@/lib/support/format'
 
@@ -83,7 +83,7 @@ export default async function DeskCoursePage({ params, searchParams }: { params:
           items={[
             { label: 'State', value: <ContentStateTag status={course.status} /> },
             { label: 'Version', value: `v${course.version}${course.copiedFrom ? ` · ${course.copiedFrom}` : ''}` },
-            { label: 'Assessment', value: testCourse ? `${rules.questionsPerTest} questions · ${rules.timeLimitMinutes} min · pass ${rules.passMark}%` : 'No test: every module' },
+            { label: 'Assessment', value: testCourse ? `${paperText(rules, v.askable)} · ${rules.timeLimitMinutes} min · pass ${rules.passMark}%` : 'No test: every module' },
             { label: 'Certificate', value: course.certifying ? (course.validityMonths === 0 ? 'Yes · no expiry' : `Yes · ${course.validityMonths ?? 'the setting’s'} months`) : 'No' },
             { label: 'Learners', value: `${learners.length} · ${learners.filter((l) => l.completion).length} completed` },
           ]}

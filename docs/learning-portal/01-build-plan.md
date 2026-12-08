@@ -155,3 +155,8 @@ route, cache or proxy code.
   side column with a scrollbar and linked them to the desk's certificate sheet, which refuses managers (now in the main column, linked
   to verification); a short assignment sent *Due soon* minutes after *Assigned* (`dueSoonCovered`: the sweep leaves it out when the
   assigned notice came inside the window; tested, and checked with assignment 5). L7 is still next.
+- **2026-12-08 — from the partner portal's fixes.** The read panel moved to `partner.css` as P30's `mod-read` (the partner modules now
+  use it; `lp-read` is gone, the look unchanged); a module whose video field holds an address the player cannot play (a YouTube link)
+  and no outside page shows it as L5's *Open the video ↗* (`outsideVideo` from the shared `toModule`); the course page and the desk say
+  how many questions the paper really holds (`paperSize`, `paperText`: the rule's count, or the whole askable bank when smaller). The
+  partner progress race noted above is fixed there the same way (`docs/partner-portal/02-build-plan.md`, session 30). L7 is still next.

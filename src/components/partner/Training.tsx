@@ -139,7 +139,7 @@ export const WatchLine: React.FC<{ share: number; required: number; duration: nu
     </div>
     <div className="wline-words">
       <span className="label" data-words>
-        {noVideo ? 'No video: reading only' : complete ? `Complete · ${pct(share)} watched` : share > 0 ? `${pct(share)} watched · ${pct(required)} needed` : `Not started · ${pct(required)} needed`}
+        {noVideo ? (complete ? 'Read' : 'No video: reading only') : complete ? `Complete · ${pct(share)} watched` : share > 0 ? `${pct(share)} watched · ${pct(required)} needed` : `Not started · ${pct(required)} needed`}
       </span>
       <span className="label muted">{duration ? minutesText(duration) : ''}</span>
     </div>

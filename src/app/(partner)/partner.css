@@ -337,6 +337,12 @@ tbody + tbody .lib-band th { padding-top: 26px; }
 .mod-files { margin-top: clamp(24px, 3cqw, 36px); }
 .mod-files .msg-att { list-style: none; margin: 0; padding: 0; }
 .mod-files .msg-att a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; }
+/* The read panel: a module without a playable video is completed by the learner's word, on the decision panel's frame
+   (the learning portal's L4 uses it as it is) */
+.mod-read { padding: 20px 22px 24px; box-shadow: inset 0 0 0 1px var(--fg); margin-top: clamp(24px, 3cqw, 32px); }
+.mod-read.is-done { box-shadow: inset 0 0 0 1px var(--ln); }
+.mod-read h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.02em; }
+.mod-read p { margin: 0 0 14px; font-size: 15px; color: var(--mu); }
 @container (min-width: 1080px) { .mod-layout .ws-side { position: static; } }
 
 /* ---------- P31 The paper: the clock on a strip, one card per question, the options as keyed rows that invert when chosen ---------- */

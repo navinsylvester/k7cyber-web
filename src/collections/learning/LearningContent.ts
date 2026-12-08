@@ -141,7 +141,7 @@ export const LearningModules: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'video', type: 'text', admin: { width: '50%', description: 'Vimeo URL or id, or a direct media link. Ignored when a file is chosen.' } },
+        { name: 'video', type: 'text', admin: { width: '50%', description: 'Vimeo URL or id, or a direct media link. Ignored when a file is chosen. Anything else (a YouTube link, say) cannot be tracked: the module is then reading, and the learner completes it with Mark as read.' } },
         { name: 'videoFile', type: 'upload', relationTo: 'learning-files', admin: { width: '50%' } },
       ],
     },

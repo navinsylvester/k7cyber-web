@@ -205,7 +205,7 @@ describe('the public view (FR-TRN-09, FR-CRT-07)', () => {
 
 describe('the recertify standing (FR-TRN-10)', () => {
   const course: Course = { id: '1', trackId: '1', trackName: 'Sales', title: 'Selling', description: '', order: 10, status: 'published', version: 1, passMark: null, timeLimitMinutes: null, questionsPerTest: null, showAnswers: 'default', requiredShare: null, publishedAt: null, updatedAt: '' }
-  const mod: Module = { id: 'm1', courseId: '1', title: 'M', order: 1, description: '', reading: '', video: { provider: 'url', src: 'https://x/v.mp4' }, durationSeconds: 100, requiredShare: null, attachments: [], status: 'published' }
+  const mod: Module = { id: 'm1', courseId: '1', title: 'M', order: 1, description: '', reading: '', video: { provider: 'url', src: 'https://x/v.mp4' }, outsideVideo: '', durationSeconds: 100, requiredShare: null, attachments: [], status: 'published' }
   const prog: Progress = { id: 'p', userId: 'u', orgId: 'o', moduleId: 'm1', courseId: '1', courseVersion: 1, ranges: [], duration: 100, watched: 95, share: 0.95, lastPosition: 0, completedAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }
   const pass: Attempt = { id: 'a', userId: 'u', userName: 'U', orgId: 'o', courseId: '1', courseVersion: 1, status: 'submitted', startedAt: '2026-01-01T09:00:00.000Z', expiresAt: null, submittedAt: '2026-01-01T09:10:00.000Z', seed: 's', paper: [], answers: {}, score: 90, correct: 9, total: 10, passed: true, passMark: 70, showAnswers: true, createdAt: '' }
   const T = normalisePartnerSettings({}).training

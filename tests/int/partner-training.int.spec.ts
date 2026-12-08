@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { normalisePartnerSettings } from '@/lib/partner/settings-model'
-import { answersFrom, applyWatched, askable, bestAttempt, courseRules, courseStanding, CSV_TEMPLATE, drawPaper, expiresAt, gradePaper, isLate, latestPass, mergeRanges, moduleComplete, parseCsv, parseRanges, questionsFromCsv, questionValid, requiredShareFor, secondsLeft, standingLabel, testUnlocked, toModule, trackOpenTo, watchShare, type Attempt, type Course, type Module, type Progress, type Question } from '@/lib/partner/training-model'
+import { answersFrom, applyWatched, askable, bestAttempt, courseRules, courseStanding, CSV_TEMPLATE, drawPaper, expiresAt, gradePaper, isLate, latestPass, mergeRanges, moduleComplete, paperSize, paperText, parseCsv, parseRanges, questionsFromCsv, questionValid, readOnlyModule, requiredShareFor, secondsLeft, standingLabel, testUnlocked, toModule, trackOpenTo, watchShare, type Attempt, type Course, type Module, type Progress, type Question } from '@/lib/partner/training-model'
 import { parseVideoRef, videoSource } from '@/lib/partner/video'
 
 /* Training without a tenant (docs/partner-portal/04-portal-guide.md M10): the watched ranges and the completion rule
@@ -10,7 +10,7 @@ import { parseVideoRef, videoSource } from '@/lib/partner/video'
    (FR-TRN-13), the video reference and the settings. */
 
 const course = (over: Partial<Course> = {}): Course => ({ id: '1', trackId: '1', trackName: 'Sales', title: 'Selling', description: '', order: 10, status: 'published', version: 2, passMark: null, timeLimitMinutes: null, questionsPerTest: null, showAnswers: 'default', requiredShare: null, publishedAt: null, updatedAt: '', ...over })
-const mod = (id: string, over: Partial<Module> = {}): Module => ({ id, courseId: '1', title: `M${id}`, order: Number(id), description: '', reading: '', video: { provider: 'url', src: 'https://x/v.mp4' }, durationSeconds: 100, requiredShare: null, attachments: [], status: 'published', ...over })
+const mod = (id: string, over: Partial<Module> = {}): Module => ({ id, courseId: '1', title: `M${id}`, order: Number(id), description: '', reading: '', video: { provider: 'url', src: 'https://x/v.mp4' }, outsideVideo: '', durationSeconds: 100, requiredShare: null, attachments: [], status: 'published', ...over })
 const prog = (moduleId: string, share: number, over: Partial<Progress> = {}): Progress => ({ id: moduleId, userId: 'u', orgId: 'o', moduleId, courseId: '1', courseVersion: 1, ranges: [], duration: 100, watched: share * 100, share, lastPosition: 0, completedAt: null, updatedAt: '2026-10-23T10:00:00.000Z', ...over })
 const q = (id: string, type: Question['type'], options: [string, boolean][], over: Partial<Question> = {}): Question => ({ id, courseId: '1', type, text: `Q${id}?`, options: options.map(([text, correct]) => ({ text, correct })), explanation: '', active: true, topic: '', ...over })
 const attempt = (over: Partial<Attempt> = {}): Attempt => ({ id: 'a', userId: 'u', userName: 'U', orgId: 'o', courseId: '1', courseVersion: 1, status: 'submitted', startedAt: '2026-10-23T09:00:00.000Z', expiresAt: null, submittedAt: '2026-10-23T09:10:00.000Z', seed: 's', paper: [], answers: {}, score: 50, correct: 5, total: 10, passed: false, passMark: 70, showAnswers: true, createdAt: '', ...over })
@@ -113,6 +113,14 @@ describe('the bank, the draw and the grading (FR-TRN-04, 06)', () => {
     expect(seen.size).toBeGreaterThan(1)
     const all = drawPaper(bank, 10, 'x')
     expect(all).toHaveLength(4)
+    // What the pages promise is what the paper holds: the rule's count, or the whole askable bank when it holds fewer.
+    expect(paperSize({ questionsPerTest: 10 }, askable(bank).length)).toBe(all.length)
+    expect(paperSize({ questionsPerTest: 3 }, 4)).toBe(3)
+    expect(paperSize({ questionsPerTest: 3 }, 0)).toBe(0)
+    expect(paperText({ questionsPerTest: 10 }, 12)).toBe('10 questions')
+    expect(paperText({ questionsPerTest: 10 }, 4)).toBe('4 questions (the whole bank; 10 set)')
+    expect(paperText({ questionsPerTest: 10 }, 1)).toBe('1 question (the whole bank; 10 set)')
+    expect(paperText({ questionsPerTest: 10 }, 0)).toBe('10 questions set · none askable')
     for (const pq of all) {
       expect(pq.options.map((o) => o.key)).toEqual(pq.options.map((_, i) => 'abcdefghij'[i]))
       expect(pq.correct.length).toBeGreaterThan(0)
@@ -168,6 +176,25 @@ describe('the standing (FR-TRN-11, 14)', () => {
     const st = courseStanding(course(), mods, [prog('1', 0.5, { completedAt: '2026-10-01T00:00:00.000Z' }), prog('2', 0.95)], [], rules, 5)
     expect(st.modulesDone).toBe(2)
     expect(st.test).toBe('ready')
+  })
+  it('a module without a playable video locks the test until it is marked read, then counts like a watched one', () => {
+    const reading = mod('2', { video: null, durationSeconds: null })
+    expect(readOnlyModule(reading)).toBe(true)
+    expect(readOnlyModule(mod('1'))).toBe(false)
+    // A YouTube link is not a video the player can track: the module is reading only.
+    const yt = toModule({ id: 3, course: 1, title: 'M', video: 'https://www.youtube.com/watch?v=abc', status: 'published' })
+    expect(readOnlyModule(yt)).toBe(true)
+    // The address is kept for the page to link; a playable reference, an uploaded file or a non-web text keeps none.
+    expect(yt.outsideVideo).toBe('https://www.youtube.com/watch?v=abc')
+    expect(toModule({ id: 4, course: 1, title: 'M', video: 'vimeo:123456', status: 'published' }).outsideVideo).toBe('')
+    expect(toModule({ id: 5, course: 1, title: 'M', video: 'https://www.youtube.com/watch?v=abc', videoFile: { id: 7, filename: 'clip.mp4', mimeType: 'video/mp4', filesize: 10 }, status: 'published' }).outsideVideo).toBe('')
+    expect(toModule({ id: 6, course: 1, title: 'M', video: 'javascript:alert(1)', status: 'published' }).outsideVideo).toBe('')
+    expect(toModule({ id: 7, course: 1, title: 'M', video: 'see the talk', status: 'published' }).outsideVideo).toBe('')
+    const before = courseStanding(course(), [mod('1'), reading], [prog('1', 1)], [], rules, 5)
+    expect(before).toMatchObject({ modulesDone: 1, test: 'locked' })
+    // *Mark as read* writes the completion with the whole share and no ranges.
+    const after = courseStanding(course(), [mod('1'), reading], [prog('1', 1), prog('2', 1, { ranges: [], duration: 0, watched: 0, completedAt: '2026-12-08T10:00:00.000Z' })], [], rules, 5)
+    expect(after).toMatchObject({ modulesDone: 2, test: 'ready' })
   })
 })
 

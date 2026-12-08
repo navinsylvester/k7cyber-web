@@ -3,9 +3,9 @@ import type { CollectionConfig } from 'payload'
 import { roleAccess } from '../../access/roles'
 
 /* What the portal records about learning (01-requirements.md §4, M10): the watched ranges of every user on every module
-   (FR-TRN-03, with the position to resume from, FR-TRN-02) and every test attempt with its drawn paper and the answers
-   (FR-TRN-06). Written by `src/lib/partner/training.ts` only, under the organisation scope; read-only in the admin for the
-   Training Admin. Nothing here reaches Dynamics. */
+   (FR-TRN-03, with the position to resume from, FR-TRN-02; a module without a video is marked read) and every test attempt
+   with its drawn paper and the answers (FR-TRN-06). Written by `src/lib/partner/training.ts` only, under the organisation
+   scope; read-only in the admin for the Training Admin. Nothing here reaches Dynamics. */
 
 const readOnly = { create: roleAccess('admin'), delete: roleAccess('admin'), read: roleAccess('trainingEditor'), update: roleAccess('admin') }
 
@@ -16,8 +16,10 @@ export const PartnerProgress: CollectionConfig = {
   admin: {
     group: 'Partner training',
     defaultColumns: ['user', 'module', 'share', 'completedAt', 'updatedAt'],
-    description: 'One row per user and module: the union of the watched ranges, the share and the completion. Written by the portal’s player; do not edit.',
+    description: 'One row per user and module: the union of the watched ranges, the share and the completion (or the learner’s *Mark as read* on a module without a video). Written by the portal; do not edit.',
   },
+  // One row per user and module: a second post racing the first to create it is refused here and merged (training.ts).
+  indexes: [{ fields: ['user', 'module'], unique: true }],
   fields: [
     {
       type: 'row',

@@ -191,7 +191,9 @@ if (process.argv.includes('--training')) {
     for (const row of bank) await payload.create({ collection: 'partner-questions', data: row as never })
     console.log(`  2 modules and ${bank.length} questions filed on "PP-TEST Selling the new product"`)
   }
-  const tech = await course('PP-TEST Deploying the agent', 'technical', { description: 'Installation, policies and the first week. The bank is empty on purpose: the desk shows it and the test stays locked.', order: 10 })
+  const tech = await course('PP-TEST Deploying the agent', 'technical', { description: 'Installation, policies and the first week.', order: 10 })
+  // Made with an empty bank on purpose (the desk shows it, the test stays locked); the description does not say so, because the bank
+  // fills the first time someone imports questions and the text would go stale.
   if (tech.fresh) {
     await payload.create({ collection: 'partner-modules', data: { course: tech.id, title: 'Installing the agent', description: 'Silent install, the console enrolment and the first policy.', video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', order: 10, status: 'published', reading: 'Enrol the console first; the agent needs the tenant key at install.' } as never })
     console.log('  1 module filed on "PP-TEST Deploying the agent" (no questions)')

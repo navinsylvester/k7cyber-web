@@ -26,6 +26,7 @@ import {
   isLate,
   questionsFromCsv,
   questionValid,
+  readOnlyModule,
   requiredShareFor,
   sortContent,
   toAttempt,
@@ -213,7 +214,7 @@ export const loadCourseFor = async (me: PartnerContext, courseId: string): Promi
   return { track, course, rules, modules, progress: new Map(progress.map((p) => [p.moduleId, p])), attempts, standing: courseStanding(course, modules, progress, attempts, rules, bank, certStanding(currentByCourse(certificates).get(course.id) ?? null, settings.certificates.reminderDays)), bank, certificates }
 }
 
-export type ModuleView = CourseView & { module: Module; mine: Progress | null; required: number; source: VideoSource | null; prev: Module | null; next: Module | null; index: number }
+export type ModuleView = CourseView & { module: Module; mine: Progress | null; required: number; source: VideoSource | null; prev: Module | null; next: Module | null; index: number; /** No playable video: completed by *Mark as read*. */ readOnly: boolean }
 
 export const trainingFileUrl = (fileId: string): string => `${PARTNER_TRAINING}/file/${fileId}`
 
@@ -223,7 +224,7 @@ export const loadModuleFor = async (me: PartnerContext, courseId: string, module
   const index = view.modules.findIndex((m) => m.id === moduleId)
   if (index < 0) return null
   const mod = view.modules[index]!
-  return { ...view, module: mod, mine: view.progress.get(mod.id) ?? null, required: requiredShareFor(mod, view.rules), source: mod.video ? videoSource(mod.video, trainingFileUrl) : null, prev: view.modules[index - 1] ?? null, next: view.modules[index + 1] ?? null, index }
+  return { ...view, module: mod, mine: view.progress.get(mod.id) ?? null, required: requiredShareFor(mod, view.rules), source: mod.video ? videoSource(mod.video, trainingFileUrl) : null, prev: view.modules[index - 1] ?? null, next: view.modules[index + 1] ?? null, index, readOnly: readOnlyModule(mod) }
 }
 
 /** A training file (a module's video or document) the user may read: referenced by a published module of a course open to
@@ -248,28 +249,66 @@ export const serveTrainingFile = (file: { name: string; mime: string }, req: Req
 export type ProgressResult = { ok: true; share: number; complete: boolean; watched: number; duration: number } | { ok: false; error: string }
 
 /** The player's post: the watched ranges merged into the row, the duration learnt, the position kept; completion once, with
-    an audit line on the organisation. The module must be one the user may watch. */
-export const recordProgress = async (me: PartnerContext, courseId: string, moduleId: string, posted: { ranges: unknown; duration?: unknown; position?: unknown }): Promise<ProgressResult> => {
+    an audit line on the organisation. The module must be one the user may watch, with a video. One row per user and module:
+    a second post racing the first to create it is refused by the unique index and merged into the row the first made. */
+export const recordProgress = async (me: PartnerContext, courseId: string, moduleId: string, posted: { ranges: unknown; duration?: unknown; position?: unknown }, retry = true): Promise<ProgressResult> => {
   const view = await loadModuleFor(me, courseId, moduleId)
   if (!view) return { ok: false, error: 'Not a module you can take.' }
+  if (view.readOnly) return { ok: false, error: 'This module has no video; mark it read.' }
   const prev = view.mine
   const next = applyWatched(prev, posted, view.required)
   const payload = await db()
   const firstCompletion = next.complete && !prev?.completedAt
   const data = { ranges: next.ranges, duration: next.duration, watched: next.watched, share: next.share, lastPosition: next.lastPosition, courseVersion: view.course.version, ...(firstCompletion ? { completedAt: now() } : {}) }
   if (prev) await payload.update({ collection: 'partner-progress', id: Number(prev.id), overrideAccess: true, depth: 0, data: data as never })
-  else await payload.create({ collection: 'partner-progress', overrideAccess: true, depth: 0, data: { ...data, user: Number(me.user.id), org: orgRel(me.scope) as number, module: Number(view.module.id), course: Number(view.course.id) } as never })
+  else {
+    try {
+      await payload.create({ collection: 'partner-progress', overrideAccess: true, depth: 0, data: { ...data, user: Number(me.user.id), org: orgRel(me.scope) as number, module: Number(view.module.id), course: Number(view.course.id) } as never })
+    } catch (e) {
+      // Another post made the row first (the unique user × module index refused this one): merge into it once.
+      if (retry) return recordProgress(me, courseId, moduleId, posted, false)
+      throw e
+    }
+  }
   // The module's duration is learnt from the first player that reports it, so the admin need not type it.
   if (view.module.durationSeconds === null && next.duration > 0) await payload.update({ collection: 'partner-modules', id: Number(view.module.id), overrideAccess: true, depth: 0, data: { durationSeconds: Math.round(next.duration) } }).catch(() => null)
   if (firstCompletion) {
     await audit({ actor: me.actor, object: 'partner-modules', objectId: view.module.id, objectLabel: `${view.course.title} · ${view.module.title}`, action: 'training.module.completed', to: `${Math.round(next.share * 100)}%`, orgId: me.scope.orgId })
-    // Every module done on a course whose bank cannot make a paper: the Training Admin is told once per learner.
-    if (view.bank === 0) {
-      const done = new Set([...[...view.progress.keys()].filter((k) => view.progress.get(k)?.completedAt), view.module.id])
-      if (view.modules.every((m) => done.has(m.id))) await notify({ event: 'training.bank.empty', vars: trainingVars(view.course, me.user, null, me.org), subject: `No test for ${view.course.title}`, body: `${me.user.name || me.user.email} (${me.org.tradeName || me.org.name}) has completed every module, and the course's question bank has no askable question. Add questions in the admin or import a CSV on the desk.`, href: `${K7_TRAINING}/${view.course.id}`, to: { kind: 'staff', role: 'trainingAdmin' } })
-    }
+    await tellIfBankEmpty(me, view)
   }
   return { ok: true, share: next.share, complete: next.complete, watched: next.watched, duration: next.duration }
+}
+
+/** Every module done on a course whose bank cannot make a paper: the Training Admin is told once per learner. */
+const tellIfBankEmpty = async (me: PartnerContext, view: ModuleView): Promise<void> => {
+  if (view.bank !== 0) return
+  const done = new Set([...[...view.progress.keys()].filter((k) => view.progress.get(k)?.completedAt), view.module.id])
+  if (!view.modules.every((m) => done.has(m.id))) return
+  await notify({ event: 'training.bank.empty', vars: trainingVars(view.course, me.user, null, me.org), subject: `No test for ${view.course.title}`, body: `${me.user.name || me.user.email} (${me.org.tradeName || me.org.name}) has completed every module, and the course's question bank has no askable question. Add questions in the admin or import a CSV on the desk.`, href: `${K7_TRAINING}/${view.course.id}`, to: { kind: 'staff', role: 'trainingAdmin' } })
+}
+
+/** A module without a playable video (reading only, an unsupported link, files) is completed by the learner's word; nothing
+    else could complete it, and the course's test would stay locked. Once only; the row is the same one the player writes. */
+export const markRead = async (me: PartnerContext, view: ModuleView): Promise<{ ok: true } | { ok: false; error: string }> => {
+  if (!view.readOnly) return { ok: false, error: 'This module completes when its video is watched.' }
+  if (view.mine?.completedAt) return { ok: true }
+  const payload = await db()
+  const data = { completedAt: now(), share: 1, courseVersion: view.course.version }
+  const where: Where = { and: [{ user: { equals: Number(me.user.id) } }, { module: { equals: Number(view.module.id) } }] }
+  if (view.mine) await payload.update({ collection: 'partner-progress', id: Number(view.mine.id), overrideAccess: true, depth: 0, data: data as never })
+  else {
+    try {
+      await payload.create({ collection: 'partner-progress', overrideAccess: true, depth: 0, data: { ...data, user: Number(me.user.id), org: orgRel(me.scope) as number, module: Number(view.module.id), course: Number(view.course.id), ranges: [], duration: 0, watched: 0, lastPosition: 0 } as never })
+    } catch (e) {
+      // A second press raced the first: the unique index refused this row; the first one stands.
+      const again = await payload.find({ collection: 'partner-progress', where: orgWhere(me.scope, where), limit: 1, depth: 0, overrideAccess: true })
+      if (!again.docs[0]) throw e
+      return { ok: true }
+    }
+  }
+  await audit({ actor: me.actor, object: 'partner-modules', objectId: view.module.id, objectLabel: `${view.course.title} · ${view.module.title}`, action: 'training.module.read', to: 'read', orgId: me.scope.orgId })
+  await tellIfBankEmpty(me, view)
+  return { ok: true }
 }
 
 /* ---------- The test (FR-TRN-04 … 06) ---------- */
