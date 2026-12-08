@@ -32,6 +32,9 @@ import { PartnerSyncRuns } from './collections/partner/PartnerSyncRuns'
 import { PartnerCourses, PartnerModules, PartnerQuestions, PartnerTracks, PartnerTrainingFiles } from './collections/partner/PartnerTraining'
 import { PartnerAttempts, PartnerProgress } from './collections/partner/PartnerTrainingRecords'
 import { PartnerUsers } from './collections/partner/PartnerUsers'
+import { LearningCourses, LearningFiles, LearningModules, LearningQuestions, LearningTracks } from './collections/learning/LearningContent'
+import { LearningAssignments, LearningAttempts, LearningAudit, LearningCertificateFiles, LearningCertificates, LearningCompletions, LearningNotifications, LearningPeople, LearningProgress } from './collections/learning/LearningRecords'
+import { LearningSettingsGlobal } from './collections/learning/LearningSettings'
 import { Authors } from './collections/research/Authors'
 import { Products } from './collections/research/Products'
 import { ReportFiles } from './collections/research/ReportFiles'
@@ -107,12 +110,12 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Categories, Authors, Vulnerabilities, Products, Threats, ThreatReports, ReportFiles, ReportLeads, SupportSlaEvents, SupportNotifications, SupportCaseWatch, SupportClockRuns, SupportCaseSummaries, SupportChats, SupportCsat, SupportCareFlags, ProductItems, ProductItemCases, ProductItemEvents, ProductEvidence, ProductMirror, PartnerOrgs, PartnerUsers, PartnerApplications, PartnerAudit, PartnerNotifications, PartnerOutbox, PartnerCounters, PartnerProducts, PartnerDeals, PartnerDealFiles, PartnerSyncRuns, PartnerCollateral, PartnerCollateralFiles, PartnerSchemes, PartnerSchemeFiles, PartnerSchemeRegistrations, PartnerEligibility, PartnerMailTemplates, PartnerJobRuns, PartnerTracks, PartnerCourses, PartnerModules, PartnerQuestions, PartnerTrainingFiles, PartnerProgress, PartnerAttempts, PartnerCertificates, PartnerCertificateFiles, Media, Users],
+  collections: [Pages, Posts, Categories, Authors, Vulnerabilities, Products, Threats, ThreatReports, ReportFiles, ReportLeads, SupportSlaEvents, SupportNotifications, SupportCaseWatch, SupportClockRuns, SupportCaseSummaries, SupportChats, SupportCsat, SupportCareFlags, ProductItems, ProductItemCases, ProductItemEvents, ProductEvidence, ProductMirror, PartnerOrgs, PartnerUsers, PartnerApplications, PartnerAudit, PartnerNotifications, PartnerOutbox, PartnerCounters, PartnerProducts, PartnerDeals, PartnerDealFiles, PartnerSyncRuns, PartnerCollateral, PartnerCollateralFiles, PartnerSchemes, PartnerSchemeFiles, PartnerSchemeRegistrations, PartnerEligibility, PartnerMailTemplates, PartnerJobRuns, PartnerTracks, PartnerCourses, PartnerModules, PartnerQuestions, PartnerTrainingFiles, PartnerProgress, PartnerAttempts, PartnerCertificates, PartnerCertificateFiles, LearningTracks, LearningCourses, LearningModules, LearningQuestions, LearningFiles, LearningPeople, LearningProgress, LearningAttempts, LearningCompletions, LearningAssignments, LearningCertificates, LearningCertificateFiles, LearningNotifications, LearningAudit, Media, Users],
   // One limit for every upload (Payload's multipart parser reads only this): the partner collateral's 200 MB (FR-MKT-02, decision 13).
   // The other upload collections keep their own smaller caps through `maxUpload` in src/collections/uploadLimit.ts.
   upload: { limits: { fileSize: 200 * 1024 * 1024 }, requestSizeLimit: 201 * 1024 * 1024 },
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, SupportSettings, ProductSettings, PartnerSettings],
+  globals: [Header, Footer, SupportSettings, ProductSettings, PartnerSettings, LearningSettingsGlobal],
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,

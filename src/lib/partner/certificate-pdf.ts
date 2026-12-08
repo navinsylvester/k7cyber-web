@@ -280,3 +280,8 @@ export const renderCertificatePdf = async ({ certificate: cert, verifyUrl, setti
 
   return doc.save()
 }
+
+/** The drawing kit, for the employee learning portal's certificate (docs/learning-portal/01-build-plan.md decision 4): the same
+    paper, faces, frame, tab, mark and QR, composed with its own words. */
+export const certificateKit = { W, H, M, PAPER, INK, LINE, MUTED, SIGNAL, loadFonts, text, fitSize, wrap, rule, label, tab, mark, qr, dmy }
+export type CertificateKitCtx = Ctx

@@ -12,14 +12,14 @@ import type { VideoSource } from '@/lib/partner/video'
    with what it has and decides completion. Resume: the player seeks to the last position the server kept. Download is not
    offered: Vimeo hides it, the browser player has it removed and the context menu is blocked. */
 
-type Props = { source: VideoSource; postUrl: string; moduleId: string; courseId: string; initial: { ranges: Range[]; duration: number | null; position: number; share: number; complete: boolean }; required: number; nextHref?: string | null }
+type Props = { source: VideoSource; postUrl: string; moduleId: string; courseId: string; initial: { ranges: Range[]; duration: number | null; position: number; share: number; complete: boolean }; required: number; nextHref?: string | null; /** The button under a complete video; after the last module the page passes *Back to the course →*. */ nextLabel?: string }
 
 const FLUSH_MS = 10_000
 const SEEK_GAP = 2
 
 type VimeoMsg = { event?: string; method?: string; data?: { seconds?: number; duration?: number; percent?: number }; value?: unknown }
 
-export const Player: React.FC<Props> = ({ source, postUrl, moduleId, courseId, initial, required, nextHref }) => {
+export const Player: React.FC<Props> = ({ source, postUrl, moduleId, courseId, initial, required, nextHref, nextLabel = 'Next module →' }) => {
   const ranges = useRef<Range[]>(initial.ranges)
   const pending = useRef<Range[]>([])
   const current = useRef<Range | null>(null)
@@ -208,7 +208,7 @@ export const Player: React.FC<Props> = ({ source, postUrl, moduleId, courseId, i
       {complete && nextHref ? (
         <p className="more">
           <a className="btn btn-primary" href={nextHref}>
-            Next module →
+            {nextLabel}
           </a>
         </p>
       ) : null}

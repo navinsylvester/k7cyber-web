@@ -118,6 +118,20 @@ export interface Config {
     'partner-attempts': PartnerAttempt;
     'partner-certificates': PartnerCertificate;
     'partner-certificate-files': PartnerCertificateFile;
+    'learning-tracks': LearningTrack;
+    'learning-courses': LearningCourse;
+    'learning-modules': LearningModule;
+    'learning-questions': LearningQuestion;
+    'learning-files': LearningFile;
+    'learning-people': LearningPerson;
+    'learning-progress': LearningProgress;
+    'learning-attempts': LearningAttempt;
+    'learning-completions': LearningCompletion;
+    'learning-assignments': LearningAssignment;
+    'learning-certificates': LearningCertificate;
+    'learning-certificate-files': LearningCertificateFile;
+    'learning-notifications': LearningNotification;
+    'learning-audit': LearningAudit;
     media: Media;
     users: User;
     redirects: Redirect;
@@ -137,6 +151,10 @@ export interface Config {
     'partner-courses': {
       modules: 'partner-modules';
       questions: 'partner-questions';
+    };
+    'learning-courses': {
+      modules: 'learning-modules';
+      questions: 'learning-questions';
     };
     'payload-folders': {
       documentsAndFolders: 'payload-folders' | 'media';
@@ -194,6 +212,20 @@ export interface Config {
     'partner-attempts': PartnerAttemptsSelect<false> | PartnerAttemptsSelect<true>;
     'partner-certificates': PartnerCertificatesSelect<false> | PartnerCertificatesSelect<true>;
     'partner-certificate-files': PartnerCertificateFilesSelect<false> | PartnerCertificateFilesSelect<true>;
+    'learning-tracks': LearningTracksSelect<false> | LearningTracksSelect<true>;
+    'learning-courses': LearningCoursesSelect<false> | LearningCoursesSelect<true>;
+    'learning-modules': LearningModulesSelect<false> | LearningModulesSelect<true>;
+    'learning-questions': LearningQuestionsSelect<false> | LearningQuestionsSelect<true>;
+    'learning-files': LearningFilesSelect<false> | LearningFilesSelect<true>;
+    'learning-people': LearningPeopleSelect<false> | LearningPeopleSelect<true>;
+    'learning-progress': LearningProgressSelect<false> | LearningProgressSelect<true>;
+    'learning-attempts': LearningAttemptsSelect<false> | LearningAttemptsSelect<true>;
+    'learning-completions': LearningCompletionsSelect<false> | LearningCompletionsSelect<true>;
+    'learning-assignments': LearningAssignmentsSelect<false> | LearningAssignmentsSelect<true>;
+    'learning-certificates': LearningCertificatesSelect<false> | LearningCertificatesSelect<true>;
+    'learning-certificate-files': LearningCertificateFilesSelect<false> | LearningCertificateFilesSelect<true>;
+    'learning-notifications': LearningNotificationsSelect<false> | LearningNotificationsSelect<true>;
+    'learning-audit': LearningAuditSelect<false> | LearningAuditSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -216,6 +248,7 @@ export interface Config {
     'support-settings': SupportSetting;
     'product-settings': ProductSetting;
     'partner-settings': PartnerSetting;
+    'learning-settings': LearningSetting;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
@@ -223,6 +256,7 @@ export interface Config {
     'support-settings': SupportSettingsSelect<false> | SupportSettingsSelect<true>;
     'product-settings': ProductSettingsSelect<false> | ProductSettingsSelect<true>;
     'partner-settings': PartnerSettingsSelect<false> | PartnerSettingsSelect<true>;
+    'learning-settings': LearningSettingsSelect<false> | LearningSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -4110,6 +4144,432 @@ export interface PartnerCertificateFile {
   height?: number | null;
 }
 /**
+ * A track groups courses for an audience: Onboarding, Security awareness, Sales, Support engineering, Product … A published track shows to the people in the departments it names; a track that names none shows to everyone. An assignment opens a course to the people it reaches whatever the track says.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-tracks".
+ */
+export interface LearningTrack {
+  id: number;
+  name: string;
+  /**
+   * onboarding, security, sales …
+   */
+  key: string;
+  status: 'draft' | 'published' | 'retired';
+  order?: number | null;
+  /**
+   * The departments this track is for, as HR names them (Customer Support, Engineering …; case does not matter). Empty: everyone.
+   */
+  departments?: string[] | null;
+  /**
+   * One or two lines under the name.
+   */
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Modules (a video, reading, an outside link, files) and, when the assessment is a test, one test drawn from the question bank. A course without a test is complete when every module is. Bump the version when the material changes: completions keep the version they were made on, and an assignment can ask for the new one.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-courses".
+ */
+export interface LearningCourse {
+  id: number;
+  title: string;
+  track: number | LearningTrack;
+  status: 'draft' | 'published' | 'retired';
+  /**
+   * What the course covers and who it is for.
+   */
+  description?: string | null;
+  assessment: 'test' | 'none';
+  /**
+   * Issues a certificate on a pass (or on completion without a test).
+   */
+  certifying?: boolean | null;
+  /**
+   * Certificate months; blank: the setting; 0: never expires.
+   */
+  validityMonths?: number | null;
+  /**
+   * Within its track; lower first.
+   */
+  order?: number | null;
+  version: number;
+  publishedAt?: string | null;
+  retiredAt?: string | null;
+  /**
+   * Set when copied from a partner course.
+   */
+  copiedFrom?: string | null;
+  /**
+   * Pass mark in %.
+   */
+  passMark?: number | null;
+  timeLimitMinutes?: number | null;
+  questionsPerTest?: number | null;
+  /**
+   * Share of each video (0.9 = 90%).
+   */
+  requiredShare?: number | null;
+  showAnswers?: ('default' | 'yes' | 'no') | null;
+  modules?: {
+    docs?: (number | LearningModule)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  questions?: {
+    docs?: (number | LearningQuestion)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A video (Vimeo URL or id, a direct .mp4 link, or a file under Learning files) completes when watched to the required share. A module without a video (reading, an outside link such as a SharePoint or Confluence page, files) completes when the learner marks it read.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-modules".
+ */
+export interface LearningModule {
+  id: number;
+  title: string;
+  course: number | LearningCourse;
+  status: 'draft' | 'published';
+  description?: string | null;
+  /**
+   * Vimeo URL or id, or a direct media link. Ignored when a file is chosen.
+   */
+  video?: string | null;
+  videoFile?: (number | null) | LearningFile;
+  /**
+   * An outside page the module points to (https only), opened in a new tab: a policy on SharePoint, a runbook on Confluence.
+   */
+  link?: string | null;
+  order?: number | null;
+  /**
+   * Blank until the player reports it.
+   */
+  durationSeconds?: number | null;
+  /**
+   * This module alone (0.9 = 90%).
+   */
+  requiredShare?: number | null;
+  /**
+   * Shown under the video; paragraphs separated by a blank line.
+   */
+  reading?: string | null;
+  attachments?: (number | LearningFile)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Videos (MP4) and documents a module uses, up to 200 MB; served only through the learning portal to the people who may take the course.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-files".
+ */
+export interface LearningFile {
+  id: number;
+  uploadedBy?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+}
+/**
+ * The bank a course’s test is drawn from. Single choice: exactly one correct option; multiple choice: one or more correct and at least one wrong; true/false: two options, one correct. Bulk import from a CSV on the learning desk.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-questions".
+ */
+export interface LearningQuestion {
+  id: number;
+  course: number | LearningCourse;
+  type: 'single' | 'multiple' | 'trueFalse';
+  active?: boolean | null;
+  topic?: string | null;
+  text: string;
+  options?:
+    | {
+        text: string;
+        correct?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  explanation?: string | null;
+  importedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The employee directory the learning portal reads: made on a person’s first visit, filled from the HR export on the learning desk (People → Import). Edit people on the desk, not here.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-people".
+ */
+export interface LearningPerson {
+  id: number;
+  /**
+   * The work address; the sign-in identity, lower case.
+   */
+  email: string;
+  name?: string | null;
+  employeeId?: string | null;
+  department?: string | null;
+  designation?: string | null;
+  location?: string | null;
+  /**
+   * Their manager’s work address; a manager sees their direct reports on /learning/team.
+   */
+  managerEmail?: string | null;
+  status: 'active' | 'left';
+  /**
+   * From HR; blank: the day the row was made.
+   */
+  joinedOn?: string | null;
+  source?: ('signIn' | 'import' | 'desk') | null;
+  lastSignIn?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * One row per person and module: the watched ranges, or read. Written by the portal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-progress".
+ */
+export interface LearningProgress {
+  id: number;
+  person: number | LearningPerson;
+  module: number | LearningModule;
+  course: number | LearningCourse;
+  courseVersion?: number | null;
+  completedAt?: string | null;
+  via?: ('watched' | 'read') | null;
+  lastPosition?: number | null;
+  duration?: number | null;
+  watched?: number | null;
+  share?: number | null;
+  ranges?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Every test attempt with the paper as drawn and the answers given. Written by the portal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-attempts".
+ */
+export interface LearningAttempt {
+  id: number;
+  person: number | LearningPerson;
+  personName?: string | null;
+  course: number | LearningCourse;
+  status: 'open' | 'submitted' | 'expired';
+  courseVersion?: number | null;
+  startedAt: string;
+  expiresAt?: string | null;
+  submittedAt?: string | null;
+  score?: number | null;
+  correct?: number | null;
+  total?: number | null;
+  passMark?: number | null;
+  passed?: boolean | null;
+  seed?: string | null;
+  showAnswers?: boolean | null;
+  paper?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  answers?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A course completed: by a pass, or every module done on a course without a test. The compliance record.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-completions".
+ */
+export interface LearningCompletion {
+  id: number;
+  person: number | LearningPerson;
+  course: number | LearningCourse;
+  courseVersion?: number | null;
+  completedAt: string;
+  via: 'test' | 'modules';
+  attempt?: (number | null) | LearningAttempt;
+  score?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Made, closed and reopened on the learning desk (Assignments).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-assignments".
+ */
+export interface LearningAssignment {
+  id: number;
+  course: number | LearningCourse;
+  courseTitle?: string | null;
+  status: 'active' | 'closed';
+  audience: 'everyone' | 'departments' | 'people';
+  departments?: string[] | null;
+  people?: (number | LearningPerson)[] | null;
+  dueMode: 'date' | 'days';
+  dueDate?: string | null;
+  dueDays?: number | null;
+  /**
+   * Repeat every N months; blank: once.
+   */
+  recurMonths?: number | null;
+  /**
+   * Count completions from this version.
+   */
+  minVersion?: number | null;
+  note?: string | null;
+  createdBy?: string | null;
+  closedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Issued by the portal on a pass of a certifying course; revoked on the learning desk.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-certificates".
+ */
+export interface LearningCertificate {
+  id: number;
+  number: string;
+  status: 'valid' | 'expired' | 'revoked' | 'superseded';
+  person: number | LearningPerson;
+  course: number | LearningCourse;
+  personName?: string | null;
+  personEmail?: string | null;
+  department?: string | null;
+  courseTitle?: string | null;
+  courseVersion?: number | null;
+  trackName?: string | null;
+  attempt?: (number | null) | LearningAttempt;
+  score?: number | null;
+  band?: string | null;
+  issuedAt?: string | null;
+  /**
+   * Blank: never expires.
+   */
+  expiresAt?: string | null;
+  revokedAt?: string | null;
+  revokedBy?: string | null;
+  revokedReason?: string | null;
+  supersededBy?: string | null;
+  reminded?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  file?: (number | null) | LearningCertificateFile;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The certificate PDFs as issued; served only through the learning portal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-certificate-files".
+ */
+export interface LearningCertificateFile {
+  id: number;
+  number?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-notifications".
+ */
+export interface LearningNotification {
+  id: number;
+  audience: 'person' | 'staff';
+  personEmail?: string | null;
+  staffRole?: ('learningAdmin' | 'learningReporter') | null;
+  event: string;
+  key?: string | null;
+  href?: string | null;
+  subject: string;
+  body?: string | null;
+  readAt?: string | null;
+  emailedAt?: string | null;
+  emailTo?: string | null;
+  emailError?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-audit".
+ */
+export interface LearningAudit {
+  id: number;
+  actorEmail?: string | null;
+  actorName?: string | null;
+  action: string;
+  object: string;
+  objectId: string;
+  objectLabel?: string | null;
+  /**
+   * The person the row is about, for their record.
+   */
+  personEmail?: string | null;
+  from?: string | null;
+  to?: string | null;
+  comment?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -4117,9 +4577,9 @@ export interface User {
   id: number;
   name?: string | null;
   /**
-   * Labs editors publish posts, CVEs and threats; marketing editors own threat reports and the partner collateral and schemes; training editors own the partner training content.
+   * Labs editors publish posts, CVEs and threats; marketing editors own threat reports and the partner collateral and schemes; training editors own the partner training content; learning editors own the employee learning content.
    */
-  roles: ('admin' | 'labsEditor' | 'marketingEditor' | 'trainingEditor')[];
+  roles: ('admin' | 'labsEditor' | 'marketingEditor' | 'trainingEditor' | 'learningEditor')[];
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -4502,6 +4962,62 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'partner-certificate-files';
         value: number | PartnerCertificateFile;
+      } | null)
+    | ({
+        relationTo: 'learning-tracks';
+        value: number | LearningTrack;
+      } | null)
+    | ({
+        relationTo: 'learning-courses';
+        value: number | LearningCourse;
+      } | null)
+    | ({
+        relationTo: 'learning-modules';
+        value: number | LearningModule;
+      } | null)
+    | ({
+        relationTo: 'learning-questions';
+        value: number | LearningQuestion;
+      } | null)
+    | ({
+        relationTo: 'learning-files';
+        value: number | LearningFile;
+      } | null)
+    | ({
+        relationTo: 'learning-people';
+        value: number | LearningPerson;
+      } | null)
+    | ({
+        relationTo: 'learning-progress';
+        value: number | LearningProgress;
+      } | null)
+    | ({
+        relationTo: 'learning-attempts';
+        value: number | LearningAttempt;
+      } | null)
+    | ({
+        relationTo: 'learning-completions';
+        value: number | LearningCompletion;
+      } | null)
+    | ({
+        relationTo: 'learning-assignments';
+        value: number | LearningAssignment;
+      } | null)
+    | ({
+        relationTo: 'learning-certificates';
+        value: number | LearningCertificate;
+      } | null)
+    | ({
+        relationTo: 'learning-certificate-files';
+        value: number | LearningCertificateFile;
+      } | null)
+    | ({
+        relationTo: 'learning-notifications';
+        value: number | LearningNotification;
+      } | null)
+    | ({
+        relationTo: 'learning-audit';
+        value: number | LearningAudit;
       } | null)
     | ({
         relationTo: 'media';
@@ -6591,6 +7107,288 @@ export interface PartnerCertificateFilesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-tracks_select".
+ */
+export interface LearningTracksSelect<T extends boolean = true> {
+  name?: T;
+  key?: T;
+  status?: T;
+  order?: T;
+  departments?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-courses_select".
+ */
+export interface LearningCoursesSelect<T extends boolean = true> {
+  title?: T;
+  track?: T;
+  status?: T;
+  description?: T;
+  assessment?: T;
+  certifying?: T;
+  validityMonths?: T;
+  order?: T;
+  version?: T;
+  publishedAt?: T;
+  retiredAt?: T;
+  copiedFrom?: T;
+  passMark?: T;
+  timeLimitMinutes?: T;
+  questionsPerTest?: T;
+  requiredShare?: T;
+  showAnswers?: T;
+  modules?: T;
+  questions?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-modules_select".
+ */
+export interface LearningModulesSelect<T extends boolean = true> {
+  title?: T;
+  course?: T;
+  status?: T;
+  description?: T;
+  video?: T;
+  videoFile?: T;
+  link?: T;
+  order?: T;
+  durationSeconds?: T;
+  requiredShare?: T;
+  reading?: T;
+  attachments?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-questions_select".
+ */
+export interface LearningQuestionsSelect<T extends boolean = true> {
+  course?: T;
+  type?: T;
+  active?: T;
+  topic?: T;
+  text?: T;
+  options?:
+    | T
+    | {
+        text?: T;
+        correct?: T;
+        id?: T;
+      };
+  explanation?: T;
+  importedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-files_select".
+ */
+export interface LearningFilesSelect<T extends boolean = true> {
+  uploadedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-people_select".
+ */
+export interface LearningPeopleSelect<T extends boolean = true> {
+  email?: T;
+  name?: T;
+  employeeId?: T;
+  department?: T;
+  designation?: T;
+  location?: T;
+  managerEmail?: T;
+  status?: T;
+  joinedOn?: T;
+  source?: T;
+  lastSignIn?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-progress_select".
+ */
+export interface LearningProgressSelect<T extends boolean = true> {
+  person?: T;
+  module?: T;
+  course?: T;
+  courseVersion?: T;
+  completedAt?: T;
+  via?: T;
+  lastPosition?: T;
+  duration?: T;
+  watched?: T;
+  share?: T;
+  ranges?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-attempts_select".
+ */
+export interface LearningAttemptsSelect<T extends boolean = true> {
+  person?: T;
+  personName?: T;
+  course?: T;
+  status?: T;
+  courseVersion?: T;
+  startedAt?: T;
+  expiresAt?: T;
+  submittedAt?: T;
+  score?: T;
+  correct?: T;
+  total?: T;
+  passMark?: T;
+  passed?: T;
+  seed?: T;
+  showAnswers?: T;
+  paper?: T;
+  answers?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-completions_select".
+ */
+export interface LearningCompletionsSelect<T extends boolean = true> {
+  person?: T;
+  course?: T;
+  courseVersion?: T;
+  completedAt?: T;
+  via?: T;
+  attempt?: T;
+  score?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-assignments_select".
+ */
+export interface LearningAssignmentsSelect<T extends boolean = true> {
+  course?: T;
+  courseTitle?: T;
+  status?: T;
+  audience?: T;
+  departments?: T;
+  people?: T;
+  dueMode?: T;
+  dueDate?: T;
+  dueDays?: T;
+  recurMonths?: T;
+  minVersion?: T;
+  note?: T;
+  createdBy?: T;
+  closedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-certificates_select".
+ */
+export interface LearningCertificatesSelect<T extends boolean = true> {
+  number?: T;
+  status?: T;
+  person?: T;
+  course?: T;
+  personName?: T;
+  personEmail?: T;
+  department?: T;
+  courseTitle?: T;
+  courseVersion?: T;
+  trackName?: T;
+  attempt?: T;
+  score?: T;
+  band?: T;
+  issuedAt?: T;
+  expiresAt?: T;
+  revokedAt?: T;
+  revokedBy?: T;
+  revokedReason?: T;
+  supersededBy?: T;
+  reminded?: T;
+  file?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-certificate-files_select".
+ */
+export interface LearningCertificateFilesSelect<T extends boolean = true> {
+  number?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-notifications_select".
+ */
+export interface LearningNotificationsSelect<T extends boolean = true> {
+  audience?: T;
+  personEmail?: T;
+  staffRole?: T;
+  event?: T;
+  key?: T;
+  href?: T;
+  subject?: T;
+  body?: T;
+  readAt?: T;
+  emailedAt?: T;
+  emailTo?: T;
+  emailError?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-audit_select".
+ */
+export interface LearningAuditSelect<T extends boolean = true> {
+  actorEmail?: T;
+  actorName?: T;
+  action?: T;
+  object?: T;
+  objectId?: T;
+  objectLabel?: T;
+  personEmail?: T;
+  from?: T;
+  to?: T;
+  comment?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -7692,6 +8490,59 @@ export interface PartnerSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-settings".
+ */
+export interface LearningSetting {
+  id: number;
+  /**
+   * Learning admins run the desk (courses, assignments, people, certificates, reports, settings); Learning reporters read people and reports.
+   */
+  staff?:
+    | {
+        email: string;
+        name?: string | null;
+        roles?: ('learningAdmin' | 'learningReporter')[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Development sign-ins hold every L&D role (never in production).
+   */
+  devStaffPass?: boolean | null;
+  departments?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  dueSoonDays?: number | null;
+  newJoinerDays?: number | null;
+  notifyManagers?: boolean | null;
+  emailEnabled?: boolean | null;
+  training?: {
+    watchShare?: number | null;
+    passMark?: number | null;
+    timeLimitMinutes?: number | null;
+    questionsPerTest?: number | null;
+    showAnswers?: boolean | null;
+  };
+  certificates?: {
+    validityMonths?: number | null;
+    meritFrom?: number | null;
+    distinctionFrom?: number | null;
+    issuer?: string | null;
+    reminderDays?:
+      | {
+          days: number;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -8099,6 +8950,57 @@ export interface PartnerSettingsSelect<T extends boolean = true> {
           | T
           | {
               email?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "learning-settings_select".
+ */
+export interface LearningSettingsSelect<T extends boolean = true> {
+  staff?:
+    | T
+    | {
+        email?: T;
+        name?: T;
+        roles?: T;
+        id?: T;
+      };
+  devStaffPass?: T;
+  departments?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  dueSoonDays?: T;
+  newJoinerDays?: T;
+  notifyManagers?: T;
+  emailEnabled?: T;
+  training?:
+    | T
+    | {
+        watchShare?: T;
+        passMark?: T;
+        timeLimitMinutes?: T;
+        questionsPerTest?: T;
+        showAnswers?: T;
+      };
+  certificates?:
+    | T
+    | {
+        validityMonths?: T;
+        meritFrom?: T;
+        distinctionFrom?: T;
+        issuer?: T;
+        reminderDays?:
+          | T
+          | {
+              days?: T;
               id?: T;
             };
       };

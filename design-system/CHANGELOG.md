@@ -2,6 +2,14 @@
 
 Newest first. Each entry names the rule, the reference CSS and the parts it touched, so the system describes the site as built (README.md, "Keeping it current"). Until 2026-10-15 the folder mirrored the Design System artifact unchanged (SOURCE.md).
 
+## 2026-12-08
+
+- **Section 11 · Learning, from the walk-through** (Navin's end-to-end walk of the learning portal): the manager's sheet of one report moves the certificates ledger out of the 360px side column, where it needed a horizontal scrollbar, into the main column under *Completed*, and links each number to the verification page (the desk's certificate sheet refused managers); the side column now holds *In progress* and *The facts*. P30's player says *Back to the course →* under the last module's video instead of *Next module →*, on both portals (the player takes the label from the page). LearningParts and PartnerParts README. No CSS change; no artboard (neither portal has one).
+
+## 2026-12-07
+
+- **Section 11 · Learning opened** with the employee learning portal (`docs/learning-portal/01-build-plan.md` L1–L6): `LearningParts` (L1 the assignment state and the due cell, L2 the person cell, L3 the compliance bar, L4 the read panel for a module without a video, L5 a module's outside link; the assignment form on `checks`, `seg-choice` and `due-row`; the desk strip; the employee certificate on P33's sheet with its own words) in `src/app/(learning)/learning.css` over `portal.css` and `partner.css`, whose training parts P29–P33 the portal shares unchanged. README's table and checklist name section 11.
+
 ## 2026-12-03
 
 - **HomeLanding, the hero's feeds removed** (Navin: no value added): the row of six feed towers and the seventh under the hero's actions is gone, with `towerFrame` and the `tower` drawing; the hero ends on its actions. HomeLanding README; the artboard.

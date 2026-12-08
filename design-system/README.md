@@ -125,6 +125,7 @@ The parts have the file's names, in the READMEs, the code comments and the CMS l
 | 08 · Labs, with the record rail | `components/LabsParts/README.md` | `src/app/(frontend)/research.css` | `src/components/research`, `src/app/(frontend)/research` |
 | 09 · Support | `components/SupportParts/README.md` | `src/app/(portal)/portal.css` | `src/components/support`, `src/app/(portal)/support` |
 | 10 · Partners | `components/PartnerParts/README.md` | `src/app/(partner)/partner.css` (over `portal.css`) | `src/components/partner`, `src/app/(partner)` |
+| 11 · Learning | `components/LearningParts/README.md` | `src/app/(learning)/learning.css` (over `portal.css` and `partner.css`) | `src/components/learning`, `src/app/(learning)` |
 | Tokens | this file | `tokens.json`, generated to `tokens.css` | imported by the frontend and portal stylesheets |
 | Page designs | `designs/README.md` | the artboards in `designs/`, on the same two files | the templates in `docs/page-shapes.md` |
 
@@ -132,8 +133,8 @@ The parts have the file's names, in the READMEs, the code comments and the CMS l
 
 The design system describes the site as built, so a change to how anything looks is a change to the design system, made in the same commit:
 
-1. **Rules**: the part's `components/<Name>/README.md` (for sections 08, 09 and 10, `LabsParts`, `SupportParts` and `PartnerParts`), and this file when a language-level rule moves.
-2. **Reference CSS**: `components/bundle.css`, or `research.css`, `portal.css` and `partner.css` for the Labs, Support and Partner parts.
+1. **Rules**: the part's `components/<Name>/README.md` (for sections 08, 09, 10 and 11, `LabsParts`, `SupportParts`, `PartnerParts` and `LearningParts`), and this file when a language-level rule moves.
+2. **Reference CSS**: `components/bundle.css`, or `research.css`, `portal.css`, `partner.css` and `learning.css` for the Labs, Support, Partner and Learning parts.
 3. **Reference markup**: the part's `preview.html` when its markup changes.
 4. **Designs**: the artboards in `designs/` that show the part, and `designs/k7chrome.py` for the shared chrome.
 5. **Record**: a line in `CHANGELOG.md` and the `lastChange` note in `design-system.json`.

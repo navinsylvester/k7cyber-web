@@ -123,3 +123,19 @@ Local dev uses Payload's push mode (schema synced on start). Credentials in `.en
   the public `/partners/verify/[id]`; the daily `POST /api/partners/certificates/sweep`; the organisation's standing mirrored onto
   `partner-orgs.certificate`, which the deal gate reads; `deals.requireCertificate` on in the development settings). Next: launch (the
   go-live gate in `05-staging-and-go-live.md` §5) and the M0 items that wait on people.
+
+## Employee learning portal (L1–L6 built 2026-12-07)
+- Start at `docs/learning-portal/01-build-plan.md` (plan, decisions, state, session log); `02-portal-guide.md` is what is built. For K7's
+  own people (sales, support, engineering, everyone), separate from the partner portal's training: own collections `learning-*`
+  (admin group *Employee learning*, Payload role `learningEditor`), own route group `src/app/(learning)/` under `/learning`
+  (`learning.css` = design-system section 11, `LearningParts`), library `src/lib/learning/` (`session.ts` gives `requireLearner()`,
+  `requireManager()`, `requireLearningRole()`), parts in `src/components/learning/`. Tests: `tests/int/learning-*.int.spec.ts`.
+- The door is the existing Microsoft (agent) session for any K7 employee; no Dataverse needed. The person is a `learning-people` row
+  made on the first visit and filled from HR's CSV on the desk; a manager is anyone named as someone's manager email. L&D roles
+  (Learning admin, Learning reporter) by work email in the global `learning-settings`.
+- The engine is the partner portal's (`src/lib/partner/training-model.ts`, the player, the paper, the certificate PDF kit): rows are
+  mapped onto its types. Assignments (everyone · departments · named people; a date or within N days; recurring; a minimum version)
+  are computed per person from `learning-completions`, never stored; the daily `POST /api/learning/sweep` (CRON_SECRET) tells
+  assigned, due soon, overdue (and the manager), and expires and reminds certificates (`K7L-XXXXXX`).
+- `pnpm learning:seed-dev [you@k7computing.com] [--editor]` makes the LP-TEST tracks, courses, people and an assignment.
+

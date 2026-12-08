@@ -1,0 +1,53 @@
+/* K7 Design Language 2.2, section 11 · Learning: the parts the employee learning portal adds to bundle.css, section 09 (portal.css:
+   the chrome, forms, flashes, ledgers, counters) and section 10 (partner.css: the training parts P29–P33 it shares with the partner
+   portal). Rules in design-system/components/LearningParts/README.md. As few new parts as the jobs need: a due date, the compliance
+   bar, the person cell, the read panel, the course's outside link. Radius 0, no shadows but the hairline insets, hover inverts. */
+
+/* ---------- L1 The assignment state: Done solid, Due quiet, Due soon state, Overdue signal (the one that needs someone) ---------- */
+.lp-due { display: inline-flex; flex-direction: column; gap: 4px; }
+.lp-due .when { font: 400 12px/1.4 var(--font-mono); letter-spacing: .02em; color: var(--mu); white-space: nowrap; }
+.lp-due.is-overdue .when { color: var(--acc); }
+
+/* ---------- L2 The person cell: the name in ink, the address and the department beneath in muted ---------- */
+.lp-table td.person { min-width: 200px; max-width: 34ch; overflow-wrap: anywhere; }
+.lp-table td.person .muted { display: block; font-size: 13px; }
+.lp-table td.counts { font: 400 13px/1.4 var(--font-mono); white-space: nowrap; }
+.lp-table td.counts .is-over { color: var(--acc); }
+
+/* ---------- L3 The compliance bar: the reached people as one 6px bar on the track's line, done in ink, overdue in signal ---------- */
+.cbar { display: inline-flex; align-items: center; gap: 10px; }
+.cbar-track { display: flex; width: 160px; height: 6px; background: var(--ln); }
+.cbar-track i { display: block; height: 100%; }
+.cbar-track i.is-done { background: var(--fg); }
+.cbar-track i.is-over { background: var(--signal); }
+.cbar-n { font: 400 12px/1.5 var(--font-mono); letter-spacing: .02em; color: var(--mu); white-space: nowrap; }
+@container (max-width: 520px) { .cbar-track { width: 96px; } }
+
+/* ---------- L4 The read panel: a module without a video is completed by the learner's word, on the decision panel's frame ---------- */
+.lp-read { padding: 20px 22px 24px; box-shadow: inset 0 0 0 1px var(--fg); margin-top: clamp(24px, 3cqw, 32px); }
+.lp-read.is-done { box-shadow: inset 0 0 0 1px var(--ln); }
+.lp-read h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.02em; }
+.lp-read p { margin: 0 0 14px; font-size: 15px; color: var(--mu); }
+
+/* ---------- L5 The outside link: a module's page elsewhere (SharePoint, Confluence), a filed row with the host in mono ---------- */
+.lp-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--fg); text-decoration: none; margin-bottom: clamp(20px, 2.4cqw, 28px); transition: background .24s var(--ease), color .24s; }
+.lp-link:hover { background: var(--fg); color: var(--bg); }
+.lp-link strong { font-weight: 600; }
+.lp-link .host { font: 400 12px/1.4 var(--font-mono); letter-spacing: .02em; color: var(--mu); }
+.lp-link:hover .host { color: inherit; }
+
+/* ---------- The forms: department checks reuse P7's `checks`; the due choice and the number fields share one row ---------- */
+.lp-form .due-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 24px; align-items: end; }
+.lp-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.lp-form legend { padding: 0; margin-bottom: 10px; }
+
+/* ---------- The import's refused rows, the CSV hints ---------- */
+.lp-hint { font-size: 14px; color: var(--mu); margin: 8px 0 0; }
+.lp-hint code { font: 400 12px/1.5 var(--font-mono); }
+
+/* ---------- A short list on hairlines (the side column's in-progress courses) ---------- */
+.lp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
+.lp-list li { padding: 10px 0; border-bottom: 1px solid var(--ln); font-size: 15px; }
+
+/* A closing link under a sheet's last ledger keeps the ledger's distance. */
+.sheet.ws > p.more { margin: clamp(20px, 2.4cqw, 28px) 0 0; }

@@ -7,7 +7,8 @@ import { auth } from '@/auth'
    /partners/portal/k7/* needs an agent session (the role is checked in requireK7Role, which needs Payload), the rest of
    /partners/portal/* a partner session; the door and the portal's front page (its visitor side) are public, and an agent
    is sent from the front page to the desk. A partner session counts for nothing on /support and a
-   customer session for nothing on /partners: one cookie, three kinds, each side sees only its own. Running Auth.js here also
+   customer session for nothing on /partners: one cookie, three kinds, each side sees only its own. The learning portal (/learning)
+   takes an agent session of any K7 employee; the person row and the roles are checked in requireLearner, which needs Payload. Running Auth.js here also
    keeps the session cookie refreshed. */
 
 const signInUrl = (req: { url: string; nextUrl: { pathname: string; search: string } }, agent: boolean) => {
@@ -27,6 +28,16 @@ const partnerSignInUrl = (req: { url: string; nextUrl: { pathname: string; searc
 export default auth((req) => {
   const { pathname } = req.nextUrl
   const session = req.auth?.user
+  // The employee learning portal (docs/learning-portal/01-build-plan.md decision 5): any Microsoft (agent) session; the door is public.
+  if (pathname === '/learning' || pathname.startsWith('/learning/')) {
+    if (/^\/learning\/sign-in(\/|$)/.test(pathname)) return NextResponse.next()
+    if (session?.kind !== 'agent') {
+      const u = new URL('/learning/sign-in', req.url)
+      u.searchParams.set('next', pathname + req.nextUrl.search)
+      return NextResponse.redirect(u)
+    }
+    return NextResponse.next()
+  }
   if (pathname.startsWith('/partners/portal')) {
     if (/^\/partners\/portal\/(sign-in|verify)(\/|$)/.test(pathname)) return NextResponse.next()
     if (pathname.startsWith('/partners/portal/k7')) {
@@ -50,4 +61,4 @@ export default auth((req) => {
   return NextResponse.next()
 })
 
-export const config = { matcher: ['/support/:path*', '/partners/portal/:path*'] }
+export const config = { matcher: ['/support/:path*', '/partners/portal/:path*', '/learning', '/learning/:path*'] }

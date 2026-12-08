@@ -64,7 +64,7 @@ export default async function ModulePage({ params }: { params: Promise<{ courseI
       <div className="phome mod-layout">
         <div>
           {source ? (
-            <Player source={source} postUrl={`${PARTNER_TRAINING}/progress`} moduleId={m.id} courseId={course.id} initial={{ ranges: mine?.ranges ?? [], duration: m.durationSeconds ?? mine?.duration ?? null, position: mine?.lastPosition ?? 0, share, complete }} required={required} nextHref={next ? `${courseHref}/${next.id}` : courseHref} />
+            <Player source={source} postUrl={`${PARTNER_TRAINING}/progress`} moduleId={m.id} courseId={course.id} initial={{ ranges: mine?.ranges ?? [], duration: m.durationSeconds ?? mine?.duration ?? null, position: mine?.lastPosition ?? 0, share, complete }} required={required} nextHref={next ? `${courseHref}/${next.id}` : courseHref} nextLabel={next ? 'Next module →' : 'Back to the course →'} />
           ) : (
             <WatchLine share={0} required={required} duration={null} complete={false} noVideo />
           )}
