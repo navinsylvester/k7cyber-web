@@ -3,6 +3,7 @@ import Credentials from 'next-auth/providers/credentials'
 import MicrosoftEntraID from 'next-auth/providers/microsoft-entra-id'
 
 import { agentScope, devAgentDoorEnabled, probeToken, refreshAgentToken } from '@/lib/dataverse/auth'
+import { LEARNING_OTP_PURPOSE, codeDoorAllows, codeDoorOpen } from '@/lib/learning/code-door'
 import { retrieve, whoAmI } from '@/lib/dataverse/client'
 import { entity } from '@/lib/dataverse/odata'
 import type { Row } from '@/lib/dataverse/types'
@@ -17,9 +18,11 @@ import type { PartnerRole } from '@/types/next-auth'
    - partner: the partner portal's door (partner-portal/02-build-plan.md decision 3): the same signed code with its own purpose,
      mapped to an active `partner-users` row in an approved organisation. Roles are re-read from Payload on every request.
    - dev-agent (development only, SUPPORT_DEV_AGENT=probe): the probe's device-code token stands in for an agent. Leave it
-     off on any host other people can reach; SUPPORT_DEV_SERVICE=probe keeps the customer side working without it. */
+     off on any host other people can reach; SUPPORT_DEV_SERVICE=probe keeps the customer side working without it.
+   - learning-code (testing only, LEARNING_CODE_DOOR lists the addresses; learning-portal/01-build-plan.md decision 11): the same
+     signed code with the learning purpose makes a `learner` session, which only /learning accepts. Never on a deployment. */
 
-type AgentToken = { kind?: 'agent' | 'customer' | 'partner'; accessToken?: string; refreshToken?: string; expiresAt?: number; userId?: string; contactId?: string; accountId?: string | null; partnerUserId?: string; orgId?: string; roles?: PartnerRole[]; dev?: boolean; error?: string }
+type AgentToken = { kind?: 'agent' | 'customer' | 'partner' | 'learner'; accessToken?: string; refreshToken?: string; expiresAt?: number; userId?: string; contactId?: string; accountId?: string | null; partnerUserId?: string; orgId?: string; roles?: PartnerRole[]; dev?: boolean; error?: string }
 
 const entraConfigured = Boolean(process.env.AUTH_MICROSOFT_ENTRA_ID_ID && process.env.AUTH_MICROSOFT_ENTRA_ID_SECRET)
 
@@ -45,7 +48,8 @@ providers.push(
     credentials: { token: { type: 'text' }, code: { type: 'text' } },
     async authorize(c) {
       const r = verifyOtp(typeof c?.token === 'string' ? c.token : null, typeof c?.code === 'string' ? c.code : '')
-      if (!r.ok || r.payload.purpose === PARTNER_OTP_PURPOSE) return null
+      // Only the support door's own purposes: a code issued at the partner or learning door never makes a customer.
+      if (!r.ok || (r.payload.purpose !== 'sign-in' && r.payload.purpose !== 'register')) return null
       const p = r.payload
       const service = { kind: 'service' as const }
       const identity =
@@ -74,6 +78,22 @@ providers.push(
     },
   }),
 )
+
+if (codeDoorOpen()) {
+  providers.push(
+    Credentials({
+      id: 'learning-code',
+      name: 'Learning test code',
+      credentials: { token: { type: 'text' }, code: { type: 'text' } },
+      async authorize(c) {
+        const r = verifyOtp(typeof c?.token === 'string' ? c.token : null, typeof c?.code === 'string' ? c.code : '')
+        if (!r.ok || r.payload.purpose !== LEARNING_OTP_PURPOSE || !codeDoorAllows(r.payload.email)) return null
+        // The person row is found or made by requireLearner on the first page, as for a Microsoft sign-in.
+        return { id: `learner:${r.payload.email}`, name: r.payload.firstName || null, email: r.payload.email, kind: 'learner' }
+      },
+    }),
+  )
+}
 
 if (devAgentDoorEnabled()) {
   providers.push(
@@ -125,6 +145,8 @@ export const authConfig: NextAuthConfig = {
           t.partnerUserId = user.partnerUserId
           t.orgId = user.orgId
           t.roles = user.roles ?? []
+        } else if (user.kind === 'learner') {
+          t.kind = 'learner'
         } else if (user.kind === 'agent' && user.dev) {
           t.kind = 'agent'
           t.dev = true

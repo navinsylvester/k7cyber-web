@@ -138,4 +138,7 @@ Local dev uses Payload's push mode (schema synced on start). Credentials in `.en
   are computed per person from `learning-completions`, never stored; the daily `POST /api/learning/sweep` (CRON_SECRET) tells
   assigned, due soon, overdue (and the manager), and expires and reminds certificates (`K7L-XXXXXX`).
 - `pnpm learning:seed-dev [you@k7computing.com] [--editor]` makes the LP-TEST tracks, courses, people and an assignment.
+- Tester round 1 (2026-12-08): `pnpm learning:seed-testers` reads the git-ignored `scripts/.learning-testers.json` (testers as Learning admins,
+  `/admin` Learning editors, three `lp-test-<key>-N` reports each). The test code door (decision 11, `LEARNING_CODE_DOOR` in `.env`) lets listed
+  addresses in with an on-screen code as a `learner` session, which counts under `/learning` only; shut on a deployment.
 

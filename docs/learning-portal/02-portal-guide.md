@@ -17,11 +17,28 @@ learning portal*. The testers' server is a production build: `scripts/serve.sh r
 A second dev server beside the testers' production build is `pnpm dev:side` (:3200). It sets `AUTH_URL` and `NEXT_PUBLIC_SERVER_URL`
 to `http://localhost:3200`: Auth.js rebuilds the request URL from `AUTH_URL`, so with `.env`'s tunnel value the proxy would send
 `/learning` to the tunnel (the :3000 build), and Payload's admin would call the other server. Microsoft sign-in does not work there
-(the redirect URI is not registered); walk it with locally minted sessions.
+(the redirect URI is not registered); walk it with locally minted sessions, or through the test code door (§2).
+
+**Testers (round 1, 2026-12-08).** `pnpm learning:seed-testers` reads the testers from `scripts/.learning-testers.json` (git-ignored:
+key, name, the address their session carries, their `/admin` login) and makes each one a `learning-people` row, a Learning admin in
+the settings, a Payload Learning editor (a new user's generated password goes to `scripts/.learning-testers-passwords.txt`, git-ignored,
+for the portal team to hand over one by one; `--reset-passwords` makes new ones), and three LP-TEST reports managed by them,
+`lp-test-<key>-1/2/3@k7computing.com`, which sign in through the test code door. It closes the earlier walk-throughs' assignments 2–5
+and adds the named-people assignment *LP-TEST Code of conduct* (within 7 days, dated 2026-11-24) for every report Three, so those start
+overdue. The session address matters: the Microsoft door's tenant is k7support.onmicrosoft.com, and a user whose Entra *Email* is blank
+(Jaishankar's) arrives with the UPN, not the k7computing.com mailbox the CRM shows. Read it on the user's Entra profile before listing.
 
 ## 2. The door (decision 5)
 `src/proxy.ts` sends any request under `/learning` without an agent session to `/learning/sign-in?next=…`; the sign-in page offers
-*Sign in with Microsoft* (and the probe in development). `requireLearner()` (`src/lib/learning/session.ts`) finds the person by the
+*Sign in with Microsoft* (and the probe in development). The test code door (decision 11) is a second way in for testing only:
+while `LEARNING_CODE_DOOR` lists addresses (`lp-test-*@k7computing.com,someone@k7computing.com`, `*` never crossing the @), the sign-in
+page adds *Sign in with a code*; a listed address gets a six-digit code (the support door's signed token with the purpose
+`learning-sign-in`, cookie `k7-learning-otp` on `/learning`, the mail allowlist and the per-address and per-client limits), shown on
+`/learning/sign-in/code` where no mail can go (the partner door's rule), and the `learning-code` provider makes a session of the kind
+`learner`. That kind counts under `/learning` only: the proxy and the support side take agents and customers by name, the partner side
+partners and agents, and the customer provider refuses any code that is not the support door's own. `requireLearner()` re-checks a
+learner session's address against the list on every request, so taking it off (or the door off) ends the session; shut on a deployment
+whatever the variable says. `requireLearner()` (`src/lib/learning/session.ts`) finds the person by the
 session's email or makes their `learning-people` row (source *signIn*), refuses a leaver (status *left*) back to the door with the
 reason, and reads the L&D roles (`staffRolesFor`) and the direct reports on every request. A partner or customer session is told to
 sign in with a K7 account. The support portal's `NoDataverseAccess` does not matter here.
@@ -29,6 +46,7 @@ sign in with a K7 account. The support portal's `NoDataverseAccess` does not mat
 ## 3. Routes (`src/app/(learning)/learning/`, own root layout, `noindex`, `force-dynamic`, `portal.css` + `partner.css` + `learning.css`)
 | route | who | what |
 |---|---|---|
+| `/learning/sign-in`, `/sign-in/code` | anyone | the door: Microsoft (and the probe in development); the test code door's two steps while it is open |
 | `/learning` | everyone | hello, the counts, *Assigned to you*, *Carry on*, the latest notices, the ways in |
 | `/learning/courses` (`?view=assigned`) | everyone | assigned courses first, one ledger per open track, assigned courses from other tracks |
 | `/learning/courses/[courseId]` | who may take it | modules, the test or completion panel, the assignment, the attempts; *Confirm version N* on a no-test course |
@@ -110,6 +128,10 @@ writing people no), and 13 pages at 390px without overflow. The certificate PDF 
 - Managers see direct reports only; no skip-level view. No per-person notification preferences; no digest.
 - A revoked certificate does not undo the completion an assignment counts.
 - The scheduler for `/api/learning/sweep` is the host's (not wired into `scripts/serve.sh`).
+- Tester round 1 (2026-12-08): people 12–35 (six testers, each with reports One to Three; Vijai added the same evening), assignment 6 (report Three overdue), the
+  walk-throughs' assignments 2–5 closed; reports One passed *LP-TEST Information security essentials* through the code door
+  (certificates K7L-K6Y38E, -8B8TSJ, -SNN7FM, -HVNCEF, -XSHDMP, -VFZRET), reports Two watched its first module. `.env` holds
+  `LEARNING_CODE_DOOR=lp-test-*@k7computing.com` plus the one tester without a Microsoft account.
 - Test data left in the development database: the LP-TEST rows from the seed and the walk (people 1–8, courses 1–4 with course 4 a
   draft copy of partner course 45, assignments 1–3, certificate K7L-8GF7PS revoked). The walk-through of 2026-12-08 added course 5
   *LP-TEST Handling customer data* (modules 7–8, four questions), assignment 4 (Customer Support, within 7 days), Engineer One's

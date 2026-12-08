@@ -15,8 +15,8 @@ import { Bell } from './Parts'
    Agents see the bell (S35) before their name and the workspace strip beneath the header (WorkspaceBar) on workspace pages. */
 export const PortalHeader: React.FC = async () => {
   const session = await auth()
-  // A partner-portal session belongs to the other side of the house; here it reads as signed out.
-  const user = session?.user && session.user.kind !== 'partner' ? session.user : undefined
+  // A partner-portal or learning-portal session belongs to another side of the house; here it reads as signed out.
+  const user = session?.user && (session.user.kind === 'agent' || session.user.kind === 'customer') ? session.user : undefined
   const agent = user?.kind === 'agent'
   const links = agent
     ? [

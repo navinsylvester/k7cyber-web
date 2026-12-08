@@ -19,4 +19,6 @@ The employee learning portal's parts, section 11 (reference CSS: `src/app/(learn
 
 **The desk strip (`DeskNav`)** section 09's `wsbar` with the desk's pages as research tabs: Desk, Courses, Assignments, People, Certificates, Reports, Settings; a Learning reporter sees Desk, People and Reports.
 
+**The test code door** while the server lists test addresses (`LEARNING_CODE_DOOR`, decision 11) the sign-in page adds a second panel under the hero: section 10's sign-in block on `g-paper` with the label *Test accounts · this test system only*, *Sign in with a code.*, one Field and a line button (the Microsoft button stays the primary action), the door's errors in that panel. The code step is the partner verify page as it is (`code-input`, the on-screen code in a Flash). Shut, the page is the hero alone.
+
 **The certificate** the employee certificate is section 10's P33 sheet with its own words: the tab reads *Certificate of completion · K7 Learning*, the person's department under their name, *has passed* or *has completed* the course, *No expiry* where a course sets none, the number `K7L-XXXXXX` with the pixel, and the verification address marked *(K7 staff)* because the page asks for a sign-in. Drawn by the partner generator's kit (`certificateKit`), so the paper, faces, frame, tab, mark and QR are the same.

@@ -25,7 +25,7 @@ type SP = { email?: string; firstName?: string; lastName?: string; mobile?: stri
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
   const s = await auth()
-  if (s?.user) redirect(s.user.kind === 'agent' ? '/support/workspace' : '/support/cases')
+  if (s?.user?.kind === 'agent' || s?.user?.kind === 'customer') redirect(s.user.kind === 'agent' ? '/support/workspace' : '/support/cases')
   const next = sp.next && sp.next.startsWith('/support') ? sp.next : undefined
   const org = sp.kind === 'organisation'
   return (

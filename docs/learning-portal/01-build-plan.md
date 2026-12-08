@@ -25,6 +25,7 @@ route, cache or proxy code.
 | L5 | Certificates on certifying courses: number, PDF with QR (the partner generator), validity per course, recertification, revoke, verification for signed-in staff | **built 2026-12-07** |
 | L6 | Reports: compliance per assignment by department, overdue, completions; CSV | **built 2026-12-07** |
 | L7 | Hardening and go-live: the route-door test, the Entra assignment for all staff, SMTP, the scheduler | **open** (§6) |
+| T1 | Tester round 1: five testers as Learning admins and `/admin` editors, three test reports each, the test code door (decision 11) | **set up 2026-12-08**; the testers' email is a Claude Doc |
 
 ## 2. Decisions (2026-12-07, Navin chose 1–4; the rest follow from them)
 1. **A separate catalogue.** Employee content lives in its own collections (`learning-*`, admin group *Employee learning*),
@@ -64,6 +65,12 @@ route, cache or proxy code.
     section 09's chrome and section 10's training parts plus section 11 (`learning.css`). Off in production unless
     `LEARNING_PORTAL_ENABLED=1`. Files under `uploads/learning` and `uploads/learning-certificates`, served only through the
     portal's routes. Mail from `LEARNING_MAIL_FROM` through the shared `sendMail` (SMTP and the allowlist rule).
+11. **A test code door (2026-12-08, Navin's choice for tester round 1).** The Microsoft door knows only the k7support.onmicrosoft.com
+    tenant: one tester (Katherine) has no account there, and the LP-TEST reports placed under each tester have none at all. While
+    `LEARNING_CODE_DOOR` lists addresses, those addresses sign in with a one-time code (shown on screen where no mail can go, as on
+    the partner door) into a session of their own kind, `learner`, which only `/learning` accepts. For testing only: shut on a
+    deployment whatever the variable says, re-checked on every request. It does not answer L7's question of how every employee
+    reaches the Microsoft door in production.
 
 ## 3. Where it lives
 - Routes: `src/app/(learning)/learning/…` (learner: home, courses, course, module, test, result, certificates, verify, team,
@@ -160,3 +167,26 @@ route, cache or proxy code.
   and no outside page shows it as L5's *Open the video ↗* (`outsideVideo` from the shared `toModule`); the course page and the desk say
   how many questions the paper really holds (`paperSize`, `paperText`: the rule's count, or the whole askable bank when smaller). The
   partner progress race noted above is fixed there the same way (`docs/partner-portal/02-build-plan.md`, session 30). L7 is still next.
+- **2026-12-08 — tester round 1 set up.** Navin named five testers (Rathna, Navin, Ashok, Jaishankar, Katherine) to get every role.
+  Found in Entra: the Microsoft door's tenant is k7support.onmicrosoft.com; four testers sign in there with their UPNs (Jaishankar's
+  Entra *Email* is blank, so his session carries his k7support.onmicrosoft.com UPN, not the k7computing.com address the CRM shows);
+  Katherine has no account in the tenant. Navin chose the test code door (decision 11) over a guest invite. Built: `code-door.ts`
+  (pure, tested), the `learning-code` provider and the `learner` session kind, the sign-in panel and `/learning/sign-in/code`; the
+  support side now takes agents and customers by name (proxy, header, sign-in, register, `requireCustomer`, `optionalSession`) and
+  the customer provider refuses any code but its own. `pnpm learning:seed-testers` (testers in the git-ignored
+  `scripts/.learning-testers.json`): people, Learning admin rows, Payload Learning editors (passwords in the git-ignored
+  `scripts/.learning-testers-passwords.txt`), three reports each, assignment 6 dated 2026-11-24 so every report Three is overdue,
+  assignments 2–5 closed. Reports One and Two walked through the door in headless Chrome on `dev:side` (five passes and certificates,
+  five first modules). Checked: Katherine through the door reaches home, Team (Three overdue, One done, Two in progress) and the desk;
+  her session is sent to the sign-in pages on `/support/workspace`, `/support/cases`, `/partners/portal/k7` and `/partners/portal/deals`;
+  unlisted addresses (another k7computing.com address, a tester's Microsoft UPN, a gmail lp-test address) are refused; both door pages at
+  390px without overflow. tsc, ESLint, `learning-routes` (8), `learning-code-door` (4), `learning-model` (22). L7 is still next.
+  Before the `/admin` accounts went out, the website template's open access was closed (it let any signed-in editor edit pages,
+  menus, media and forms, read every form submission, and change any Payload user, the admin's password included): users are made
+  and removed by an admin and otherwise edit only themselves; pages, the header and footer globals, forms and redirects are the
+  admin's; form submissions are read by the admin only (anyone still submits); media is the admin's, Labs and marketing editors';
+  categories the admin's and Labs editors'. Checked through `/api/access` and direct writes as the Learning and Marketing editors
+  on the testers' build. Testers' build rebuilt twice (last `F9g9Ot90Q79Rp8yXP54O7`, 2026-12-08 14:34Z); the sweep run once at
+  14:29Z (every tester has *Assigned* and their report Three's overdue notice). The testers' email is the Claude Doc
+  https://claude.ai/artifact/X5xNJJS8EZu8izixcUNazw. Vijai (Microsoft, the k7support.onmicrosoft.com address his
+  partner-portal sessions carried) added as the sixth tester the same evening, his reports walked through the tunnel.

@@ -1,9 +1,10 @@
 import type { DefaultSession } from 'next-auth'
 
-/* Three kinds of session share one Auth.js instance (08-implementation-plan.md §2; partner-portal/02-build-plan.md decision 3):
-   agents (Entra ID, Dataverse as themselves), customers (one-time code, mapped to a contact) and partner users (one-time code,
-   mapped to a `partner-users` row and its organisation). Dataverse tokens stay in the encrypted JWT and never enter `session`. */
-export type PortalUserKind = 'agent' | 'customer' | 'partner'
+/* Four kinds of session share one Auth.js instance (08-implementation-plan.md §2; partner-portal/02-build-plan.md decision 3):
+   agents (Entra ID, Dataverse as themselves), customers (one-time code, mapped to a contact), partner users (one-time code,
+   mapped to a `partner-users` row and its organisation) and learners (the learning portal's test code door, an address on
+   LEARNING_CODE_DOOR; learning-portal/01-build-plan.md decision 11), which count under /learning only. Dataverse tokens stay in the encrypted JWT and never enter `session`. */
+export type PortalUserKind = 'agent' | 'customer' | 'partner' | 'learner'
 export type PartnerRole = 'admin' | 'sales' | 'technical'
 
 declare module 'next-auth' {

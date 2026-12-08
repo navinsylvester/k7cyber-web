@@ -5,14 +5,16 @@ import { auth } from '@/auth'
 import { isDeployed } from '@/lib/env'
 
 import type { LActor } from './audit'
+import { codeDoorAllows } from './code-door'
 import { LEARNING, staffRolesFor, type Person, type StaffRole } from './model'
 import { directReports, ensurePerson } from './people'
 import { getLearningSettings } from './settings'
 
 /* Who is calling the learning portal (decisions 5 and 6). Any Microsoft (agent) session of a K7 workforce account: the person row
    is found by email or made on the first visit, re-read on every request so a leaver is refused at once. No Dataverse token is
-   needed here, so a session that could not reach Dataverse (`NoDataverseAccess`) is as good as any. Partner and customer sessions
-   count for nothing. The L&D roles come from `learning-settings.staff`; a manager is anyone with direct reports. */
+   needed here, so a session that could not reach Dataverse (`NoDataverseAccess`) is as good as any. A `learner` session from the
+   test code door (decision 11) is as good as a Microsoft one while its address stays on LEARNING_CODE_DOOR. Partner and customer
+   sessions count for nothing. The L&D roles come from `learning-settings.staff`; a manager is anyone with direct reports. */
 
 export type LearnerContext = {
   kind: 'learner'
@@ -36,15 +38,16 @@ export const signInHref = (o: { next?: string; error?: string } = {}): string =>
   return q ? `${SIGN_IN}?${q}` : SIGN_IN
 }
 
-type Found = { ok: true; me: LearnerContext } | { ok: false; why: 'none' | 'kind' | 'left' }
+type Found = { ok: true; me: LearnerContext } | { ok: false; why: 'none' | 'kind' | 'left' | 'door' }
 
 const fromSession = async (): Promise<Found> => {
   const s = await auth()
   if (!s?.user) return { ok: false, why: 'none' }
-  if (s.user.kind !== 'agent' || !s.user.email) return { ok: false, why: 'kind' }
+  if ((s.user.kind !== 'agent' && s.user.kind !== 'learner') || !s.user.email) return { ok: false, why: 'kind' }
+  if (s.user.kind === 'learner' && !codeDoorAllows(s.user.email)) return { ok: false, why: 'door' }
   const person = await ensurePerson(s.user.email, s.user.name ?? '')
   if (person.status !== 'active') return { ok: false, why: 'left' }
-  const dev = Boolean(s.user.dev)
+  const dev = s.user.kind === 'agent' && Boolean(s.user.dev)
   const [settings, reports] = await Promise.all([getLearningSettings(), directReports(person.email)])
   const roles = staffRolesFor(person.email, settings, { dev, production: isDeployed() })
   return { ok: true, me: { kind: 'learner', person, email: person.email, name: person.name || s.user.name || person.email, dev, roles, reports, actor: { email: person.email, name: person.name || person.email, kind: 'person' } } }
@@ -53,7 +56,7 @@ const fromSession = async (): Promise<Found> => {
 /** The signed-in employee, or the door. */
 export const requireLearner = async (next?: string): Promise<LearnerContext> => {
   const r = await fromSession()
-  if (!r.ok) redirect(signInHref({ next, error: r.why === 'left' ? 'left' : r.why === 'kind' ? 'kind' : undefined }))
+  if (!r.ok) redirect(signInHref({ next, error: r.why === 'none' ? undefined : r.why }))
   return r.me
 }
 
@@ -81,10 +84,10 @@ export const tryLearner = async (): Promise<LearnerContext | null> => {
   }
 }
 
-/** For the door: what kind of session is here (never redirects, never makes a row). */
+/** For the door: what kind of session is here (never redirects, never makes a row). `agent` is any session this portal takes. */
 export const sessionKind = async (): Promise<'none' | 'agent' | 'other'> => {
   const s = await auth()
-  return !s?.user ? 'none' : s.user.kind === 'agent' && s.user.email ? 'agent' : 'other'
+  return !s?.user ? 'none' : (s.user.kind === 'agent' || s.user.kind === 'learner') && s.user.email ? 'agent' : 'other'
 }
 
 export const isDesk = (me: Pick<LearnerContext, 'roles'>): boolean => me.roles.includes('learningAdmin') || me.roles.includes('learningReporter')

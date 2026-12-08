@@ -42,7 +42,10 @@ describe('the learning portal’s doors', () => {
       expect(bodies.length).toBeGreaterThan(0)
       for (const b of bodies) {
         const name = b.slice(0, b.indexOf('('))
-        const gated = /\b(requireLearner|requireLearningRole|admin)\(/.test(b) || /^(signOutAction|learningSignIn)$/.test(name)
+        // The door's own actions open no record: the Microsoft and probe buttons, and the test code door, which asks
+        // codeDoorAllows before it sends or uses a code.
+        const door = /^(signOutAction|learningSignIn)$/.test(name) || (/^(requestLearningCode|verifyLearningCode|resendLearningCode)$/.test(name) && /\bcodeDoorAllows\(/.test(b))
+        const gated = /\b(requireLearner|requireLearningRole|admin)\(/.test(b) || door
         expect(gated, `${rel(f)} ${name}`).toBe(true)
       }
     }
@@ -56,6 +59,17 @@ describe('the learning portal’s doors', () => {
   it('gates /learning in the proxy', () => {
     const proxy = readFileSync(path.resolve(__dirname, '../../src/proxy.ts'), 'utf8')
     expect(proxy).toMatch(/'\/learning', '\/learning\/:path\*'/)
-    expect(proxy).toMatch(/session\?\.kind !== 'agent'/)
+    expect(proxy).toMatch(/session\?\.kind !== 'agent' && session\?\.kind !== 'learner'/)
+  })
+
+  it('keeps the learner kind to /learning', () => {
+    const proxy = readFileSync(path.resolve(__dirname, '../../src/proxy.ts'), 'utf8')
+    // The support side takes agents and customers by name, so a learner (or partner) session reads as signed out there.
+    expect(proxy).toMatch(/session\.kind === 'agent' \|\| session\.kind === 'customer'/)
+    const auth = readFileSync(path.resolve(__dirname, '../../src/auth.ts'), 'utf8')
+    expect(auth).toMatch(/purpose !== 'sign-in' && r\.payload\.purpose !== 'register'/)
+    expect(auth).toMatch(/LEARNING_OTP_PURPOSE \|\| !codeDoorAllows\(/)
+    const session = readFileSync(path.resolve(__dirname, '../../src/lib/learning/session.ts'), 'utf8')
+    expect(session).toMatch(/kind === 'learner' && !codeDoorAllows\(/)
   })
 })
