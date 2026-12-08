@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { Pid } from '@/components/partner/Parts'
-import { approvedAt, CONFLICT_MATCH_LABEL, daysLeft, dealSourceLabel, formatInr, protectionShare, type Conflict, type Deal } from '@/lib/partner/deals-model'
+import { approvedAt, CONFLICT_MATCH_LABEL, daysLeft, dealSourceLabel, extensionsGranted, formatInr, protectionShare, type Conflict, type Deal } from '@/lib/partner/deals-model'
 import { DEAL_STATUS_LABEL, type DealStatus } from '@/lib/partner/status'
 import { bytes, dmy, dmyHm, initials, relative } from '@/lib/support/format'
 
@@ -13,12 +13,12 @@ import { bytes, dmy, dmyHm, initials, relative } from '@/lib/support/format'
 /** The deal number, K7D-00001, in the P1 shape. */
 export const Did: React.FC<{ id: string; href?: string; display?: boolean }> = ({ id, href, display }) => <Pid id={id || 'K7D-—'} href={href} display={display} />
 
-/** P13 Deal state: signal where someone must act now (K7: Submitted, Extension requested; the partner: Information requested),
-    Approved solid, the three closed states dimmed. */
+/** P13 Deal state: signal where someone must act now (K7: Submitted, Extension requested, Close reported; the partner:
+    Information requested), Approved and Won solid, Lost and the other closed states dimmed. */
 export const DealStateTag: React.FC<{ status: DealStatus; audience?: 'partner' | 'k7' }> = ({ status, audience = 'k7' }) => {
-  const signal = audience === 'k7' ? status === 'submitted' || status === 'extensionRequested' : status === 'infoRequested'
-  const closed = status === 'rejected' || status === 'expired' || status === 'withdrawn'
-  const cls = signal ? 'tag tag-signal' : status === 'approved' ? 'tag tag-solid' : closed ? 'tag tag-closed' : 'tag tag-state'
+  const signal = audience === 'k7' ? status === 'submitted' || status === 'extensionRequested' || status === 'closeReported' : status === 'infoRequested'
+  const closed = status === 'lost' || status === 'rejected' || status === 'expired' || status === 'withdrawn'
+  const cls = signal ? 'tag tag-signal' : status === 'approved' || status === 'won' ? 'tag tag-solid' : closed ? 'tag tag-closed' : 'tag tag-state'
   return <span className={cls}>{DEAL_STATUS_LABEL[status]}</span>
 }
 
@@ -120,7 +120,8 @@ export const Protection: React.FC<{ deal: Deal }> = ({ deal }) => {
   const share = protectionShare(from, deal.protectionEnds)
   const left = daysLeft(deal.protectionEnds)
   if (share === null || left === null) return null
-  const over = left <= 0 || deal.status === 'expired'
+  const over = left <= 0 || deal.status === 'expired' || deal.status === 'won' || deal.status === 'lost' || deal.status === 'withdrawn'
+  const times = extensionsGranted(deal)
   return (
     <div className="protect" aria-label="Deal protection">
       <div className="protect-bar" role="img" aria-label={over ? 'Protection ended' : `${Math.round(share * 100)}% of the protection period used`}>
@@ -129,9 +130,9 @@ export const Protection: React.FC<{ deal: Deal }> = ({ deal }) => {
       <div className="protect-line">
         <span className="label">
           Protected from {from ? dmy(from) : '—'} to <strong>{deal.protectionEnds ? dmy(deal.protectionEnds) : '—'}</strong>
-          {deal.extension.granted ? ' · extended once' : ''}
+          {times ? ` · extended ${times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`}` : ''}
         </span>
-        <span className={`label${over ? '' : left <= 14 ? ' is-ending' : ''}`}>{over ? (deal.status === 'withdrawn' ? 'released' : 'ended') : `${left} day${left === 1 ? '' : 's'} left`}</span>
+        <span className={`label${over ? '' : left <= 14 ? ' is-ending' : ''}`}>{over ? (deal.status === 'withdrawn' ? 'released' : deal.status === 'won' || deal.status === 'lost' ? `closed ${deal.status}` : 'ended') : `${left} day${left === 1 ? '' : 's'} left`}</span>
       </div>
     </div>
   )

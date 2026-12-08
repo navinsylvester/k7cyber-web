@@ -17,6 +17,7 @@ const VIEWS: { key: NonNullable<OrgFilter['status']>; label: string }[] = [
   { key: 'approved', label: 'Approved' },
   { key: 'suspended', label: 'Suspended' },
   { key: 'edits', label: 'Edits waiting' },
+  { key: 'waivers', label: 'Waivers asked' },
 ]
 
 /* Every organisation in the programme, for Channel Managers (01-requirements.md §2 "views all partners"; M3): the counters, the
@@ -36,13 +37,13 @@ export default async function K7PartnersPage({ searchParams }: { searchParams: P
   )
   return (
     <>
-      <K7Nav active="partners" roles={me.roles} counts={{ partners: counts.edits }} />
+      <K7Nav active="partners" roles={me.roles} counts={{ partners: counts.edits + counts.waivers }} />
       <section className="sheet ws g-paper">
         <div className="ws-head">
           <div className="ws-head-main">
             <span className="label muted">Partner desk · partners</span>
             <h1 className="h-util">Who is in the programme.</h1>
-            <p className="lede">Every approved organisation, its people and its record. Decide the legal-identity edits that wait here; suspend and reinstate; set a certificate waiver.</p>
+            <p className="lede">Every approved organisation, its people and its record. Decide the legal-identity edits and the waiver requests that wait here; suspend and reinstate; set a certificate waiver.</p>
           </div>
         </div>
         {sp.ok && <Flash>{sp.ok}</Flash>}
@@ -50,6 +51,7 @@ export default async function K7PartnersPage({ searchParams }: { searchParams: P
 
         <div className="kpis" style={{ marginBottom: 'clamp(32px, 4cqw, 48px)' }}>
           {counter('Edits waiting', counts.edits, `${K7_PARTNERS}?status=edits`, true)}
+          {counter('Waivers asked', counts.waivers, `${K7_PARTNERS}?status=waivers`, true)}
           {counter('Approved', counts.approved, `${K7_PARTNERS}?status=approved`)}
           {counter('Suspended', counts.suspended, `${K7_PARTNERS}?status=suspended`)}
         </div>
@@ -72,7 +74,7 @@ export default async function K7PartnersPage({ searchParams }: { searchParams: P
         </form>
 
         {list.rows.length === 0 ? (
-          <Empty label={VIEWS.find((v) => v.key === status)?.label}>{sp.q ? `Nothing matches “${sp.q}”.` : status === 'edits' ? 'No legal-identity edit is waiting.' : 'No organisation in this view. Approved applications become organisations.'}</Empty>
+          <Empty label={VIEWS.find((v) => v.key === status)?.label}>{sp.q ? `Nothing matches “${sp.q}”.` : status === 'edits' ? 'No legal-identity edit is waiting.' : status === 'waivers' ? 'No partner is asking for a certificate waiver.' : 'No organisation in this view. Approved applications become organisations.'}</Empty>
         ) : (
           <div className="filed ledger">
             <span className="ftab label">
@@ -99,7 +101,7 @@ export default async function K7PartnersPage({ searchParams }: { searchParams: P
                       </td>
                       <td className="title" style={{ position: 'relative' }}>
                         <Link href={`${K7_PARTNERS}/${o.partnerId}`}>
-                          {o.pendingLegalEdit && <i className="pixel" aria-label="Legal-identity edit waiting" style={{ marginRight: 8 }} />}
+                          {(o.pendingLegalEdit || o.waiverRequest) && <i className="pixel" aria-label={o.pendingLegalEdit ? 'Legal-identity edit waiting' : 'Certificate waiver asked'} style={{ marginRight: 8 }} />}
                           {o.name}
                         </Link>
                         {o.tradeName && o.tradeName !== o.name && <div className="muted">{o.tradeName}</div>}

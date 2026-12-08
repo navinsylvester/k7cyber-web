@@ -6,6 +6,7 @@ import { Empty, Flash, Strip } from '@/components/partner/Parts'
 import { CourseLedger } from '@/components/partner/Training'
 import { requirePartner } from '@/lib/partner/session'
 import { PARTNER_CERTIFICATES } from '@/lib/partner/certificates'
+import { PARTNER_USERS } from '@/lib/partner/members'
 import { PARTNER_TRAINING, trainingFor } from '@/lib/partner/training'
 
 export const metadata: Metadata = { title: 'Training' }
@@ -27,13 +28,14 @@ export default async function TrainingPage({ searchParams }: { searchParams: Pro
   const modulesDone = rows.reduce((t, r) => t + r.standing.modulesDone, 0)
   const modulesTotal = rows.reduce((t, r) => t + r.standing.modulesTotal, 0)
   const admin = me.roles.includes('admin')
+  const learner = me.roles.some((r) => r === 'sales' || r === 'technical')
   return (
     <section className="sheet ws g-paper">
       <div className="ws-head">
         <div className="ws-head-main">
           <span className="label muted">{me.org.tradeName || me.org.name} · training</span>
           <h1 className="h-util">Your training.</h1>
-          <p className="lede">Self-paced videos with a test per course. A module counts once you have watched most of it; the test unlocks when every module of the course is complete. Passing earns an individual certificate, a PDF with a number anyone can verify; it stands for a year, and the test opens again before it lapses.</p>
+          <p className="lede">Self-paced videos with a test per course, open to everyone in your organisation with the Sales or Technical role: nobody needs to allocate them. A module counts once you have watched most of it; the test unlocks when every module of the course is complete. Passing earns an individual certificate, a PDF with a number anyone can verify; it stands for a year, and the test opens again before it lapses.</p>
         </div>
         <div className="ws-actions">
           {admin ? (
@@ -55,7 +57,23 @@ export default async function TrainingPage({ searchParams }: { searchParams: Pro
         ]}
       />
       {groups.length === 0 ? (
-        <Empty label="Training">{me.roles.some((r) => r === 'sales' || r === 'technical') ? 'No course is published for your roles yet. K7 publishes the Sales and Technical tracks here as the programme opens; you will be told when one does.' : 'Training tracks are for the Sales and Technical roles. Ask your Partner Admin to add one of them to your account to take a course; as Partner Admin you can read the organisation’s progress.'}</Empty>
+        <Empty label="Training">
+          {learner ? (
+            'No course is published for your roles yet. K7 publishes the Sales and Technical tracks here as the programme opens; you will be told when one does.'
+          ) : (
+            <>
+              Nobody allocates training: each track opens to a role, Sales to the Sales role and Technical to the Technical role. Your account holds Partner Admin only.{' '}
+              <Link className="link-u" href={`${PARTNER_USERS}/${me.user.id}`}>
+                Add Sales or Technical to your own account
+              </Link>{' '}
+              and the track opens here; give the same roles to your colleagues on{' '}
+              <Link className="link-u" href={PARTNER_USERS}>
+                Users
+              </Link>
+              .
+            </>
+          )}
+        </Empty>
       ) : (
         <CourseLedger groups={groups} href={(r) => `${PARTNER_TRAINING}/${r.course.id}`} />
       )}

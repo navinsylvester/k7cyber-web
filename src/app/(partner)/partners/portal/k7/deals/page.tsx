@@ -12,6 +12,7 @@ import { dealCounts, K7_DEALS, listDealsK7, type DealView } from '@/lib/partner/
 import { daysLeft, formatInr } from '@/lib/partner/deals-model'
 import { owedOutboxCount } from '@/lib/partner/mirror'
 import { requireK7Role } from '@/lib/partner/session'
+import { isProtectedStatus } from '@/lib/partner/status'
 import { getPartnerSettings } from '@/lib/partner/settings'
 import { readingFor } from '@/lib/partner/sla'
 import { dealClock } from '@/lib/partner/sla-model'
@@ -25,6 +26,7 @@ type SP = { view?: string; q?: string; page?: string; ok?: string; error?: strin
 const VIEWS: { key: DealView; label: string }[] = [
   { key: 'submitted', label: 'New' },
   { key: 'extensionRequested', label: 'Extensions' },
+  { key: 'closeReported', label: 'Closes to confirm' },
   { key: 'infoRequested', label: 'Awaiting partner' },
   { key: 'approved', label: 'Approved' },
   { key: 'closed', label: 'Closed' },
@@ -54,7 +56,7 @@ export default async function K7DealsPage({ searchParams }: { searchParams: Prom
           <div className="ws-head-main">
             <span className="label muted">Partner desk · deals</span>
             <h1 className="h-util">What partners have registered.</h1>
-            <p className="lede">New registrations and extension requests, oldest first. Open one, read the conflicts, decide; the partner is told at every step and the opportunity is written to Dynamics on approval.</p>
+            <p className="lede">New registrations, extension requests and reported closes, oldest first. Open one, read the conflicts, decide; the partner is told at every step and the opportunity is written to Dynamics on approval.</p>
           </div>
           <div className="ws-actions">
             <form action={sweepDealsAction}>
@@ -85,6 +87,7 @@ export default async function K7DealsPage({ searchParams }: { searchParams: Prom
         <div className="kpis" style={{ marginBottom: 'clamp(32px, 4cqw, 48px)' }}>
           {counter('New', counts.submitted, `${K7_DEALS}?view=submitted`, true)}
           {counter('Extensions', counts.extensionRequested, `${K7_DEALS}?view=extensionRequested`, true)}
+          {counter('Closes to confirm', counts.closeReported, `${K7_DEALS}?view=closeReported`, true)}
           {counter('Awaiting partner', counts.infoRequested, `${K7_DEALS}?view=infoRequested`)}
           {counter('Approved', counts.approved, `${K7_DEALS}?view=approved`)}
           {counter('Ending soon', counts.endingSoon, `${K7_DEALS}?view=approved`)}
@@ -129,14 +132,14 @@ export default async function K7DealsPage({ searchParams }: { searchParams: Prom
                     <th scope="col">Status</th>
                     <th scope="col">Conflicts</th>
                     <th scope="col">Protection</th>
-                    <th scope="col">{view === 'submitted' || view === 'extensionRequested' ? 'Waiting' : 'Updated'}</th>
+                    <th scope="col">{view === 'submitted' || view === 'extensionRequested' || view === 'closeReported' ? 'Waiting' : 'Updated'}</th>
                     {(view === 'submitted' || view === 'extensionRequested') && <th scope="col">Decision due</th>}
                   </tr>
                 </thead>
                 <tbody>
                   {list.rows.map((d) => {
-                    const left = d.status === 'approved' || d.status === 'extensionRequested' ? daysLeft(d.protectionEnds) : null
-                    const waiting = d.status === 'extensionRequested' ? d.extension.requestedAt : d.submittedAt
+                    const left = isProtectedStatus(d.status) ? daysLeft(d.protectionEnds) : null
+                    const waiting = d.status === 'extensionRequested' ? d.extension.requestedAt : d.status === 'closeReported' ? d.close.reportedAt : d.submittedAt
                     const clock = view === 'submitted' || view === 'extensionRequested' ? dealClock(d) : null
                     return (
                       <tr className="row" key={d.id}>
@@ -162,7 +165,7 @@ export default async function K7DealsPage({ searchParams }: { searchParams: Prom
                         <td className="status">{d.conflicts.length ? <span className="tag tag-signal">{d.conflicts.length}</span> : <span className="muted">none</span>}</td>
                         <td className="text">{left !== null && d.protectionEnds ? `to ${dmy(d.protectionEnds)} · ${left > 0 ? `${left} d` : 'ended'}` : <span className="muted">—</span>}</td>
                         <td className="num" title={waiting ?? d.updatedAt}>
-                          {view === 'submitted' || view === 'extensionRequested' ? (waiting ? relative(waiting) : '—') : relative(d.updatedAt)}
+                          {view === 'submitted' || view === 'extensionRequested' || view === 'closeReported' ? (waiting ? relative(waiting) : '—') : relative(d.updatedAt)}
                         </td>
                         {(view === 'submitted' || view === 'extensionRequested') && (
                           <td className="status">

@@ -337,7 +337,7 @@ a.kpi:hover { background: var(--tn); color: inherit; }
 .g-signal .sub-head::after { background: var(--on-signal); }
 /* Over a block that opens on its own ink rule (a ledger, rows, facts, a thread, the empty state) the heading stands on that rule
    instead: no hairline of its own, the segment lies on the rule. The class is doubled to outrank a context's margin. */
-.sub-head.sub-head:has(+ :is(.acts, .board, .case-list, .chat-rows, .conf-list, .convo, .dthread, .empty, .events, .facts, .impact, .kpi-rows, .kpis, .ledit, .meta-rows, .mini-rows, .mods, .ntf, .rate-block, .rule-lines, .rules, .slastrip, .suggest, .sweep-box, .table-wrap, .item-rows, .tl)) { border-bottom: 0; margin-bottom: 0; }
+.sub-head.sub-head:has(+ :is(.acts, .board, .case-list, .chat-rows, .conf-list, .convo, .doc-list, .dthread, .empty, .events, .facts, .impact, .kpi-rows, .kpis, .ledit, .meta-rows, .mini-rows, .mods, .ntf, .rate-block, .rule-lines, .rules, .slastrip, .suggest, .sweep-box, .table-wrap, .item-rows, .tl)) { border-bottom: 0; margin-bottom: 0; }
 .mini-rows { border-top: 1px solid var(--fg); }
 .mini-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--ln); text-decoration: none; transition: background .24s var(--ease), color .24s, padding .24s var(--ease); }
 a.mini-row:hover { background: var(--fg); color: var(--bg); padding-left: 10px; padding-right: 10px; }

@@ -202,3 +202,21 @@ export const contactBody = (c: { name: string; designation: string; email: strin
   if (c.mobile) body.mobilephone = normaliseMobile(c.mobile).slice(0, 50)
   return body
 }
+
+/* ---------- Supporting documents (tester round, 2026-12-07) ---------- */
+
+export type ApplicationFile = { id: string; name: string; mime: string; size: number; label: string; uploadedBy: string; createdAt: string }
+
+const DOC_EXT = /\.(pdf|png|jpe?g|webp|docx?|xlsx?|zip)$/i
+const DOC_MIME = /^(application\/pdf|image\/(png|jpeg|webp)|application\/(msword|vnd\.openxmlformats-officedocument\.(wordprocessingml\.document|spreadsheetml\.sheet)|vnd\.ms-excel|zip|x-zip-compressed))$/
+
+/** Why one document is refused, or null: PDF, an image, Word, Excel or zip, up to `maxBytes`. */
+export const applicationFileProblem = (f: { name: string; mime: string; size: number }, maxBytes: number): string | null => {
+  if (!f.size) return `${f.name || 'The file'} is empty.`
+  if (f.size > maxBytes) return `${f.name} is over ${Math.round(maxBytes / 1024 / 1024)} MB.`
+  if (!DOC_MIME.test(f.mime) && !DOC_EXT.test(f.name)) return `${f.name}: a PDF, an image, a Word or Excel file, or a zip.`
+  return null
+}
+
+/** The applicant's answer to a clarification, kept on the resubmission's row of the record (at most 2,000 characters). */
+export const replyText = (v: string): string => v.trim().replace(/\r\n/g, '\n').slice(0, 2000)

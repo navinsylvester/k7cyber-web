@@ -100,7 +100,7 @@ export const PartnerSettings: GlobalConfig = {
                   type: 'row',
                   fields: [
                     { name: 'protectionDays', type: 'number', min: 1, defaultValue: 90, required: true, admin: { width: '33%', description: 'Deal protection from approval.' } },
-                    { name: 'extensionDays', type: 'number', min: 1, defaultValue: 90, required: true, admin: { width: '33%', description: 'One extension per deal (decision 15).' } },
+                    { name: 'extensionDays', type: 'number', min: 1, defaultValue: 180, required: true, admin: { width: '33%', description: 'The furthest one extension may reach past the current end; the partner names the date (decision 15, revised 2026-12-07).' } },
                     { name: 'approvalSlaHours', type: 'number', min: 1, defaultValue: 48, required: true, admin: { width: '34%', description: 'Working hours for a decision on a deal, an extension or an application before the breach notice (M8; the hours are on the SLA tab).' } },
                   ],
                 },

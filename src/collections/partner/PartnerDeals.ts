@@ -15,6 +15,9 @@ export const DEAL_STATUS_OPTIONS = [
   { label: 'Approved', value: 'approved' },
   { label: 'Rejected', value: 'rejected' },
   { label: 'Extension requested', value: 'extensionRequested' },
+  { label: 'Close reported', value: 'closeReported' },
+  { label: 'Won', value: 'won' },
+  { label: 'Lost', value: 'lost' },
   { label: 'Expired', value: 'expired' },
   { label: 'Withdrawn', value: 'withdrawn' },
 ]
@@ -103,7 +106,7 @@ export const PartnerDeals: CollectionConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'kind', type: 'select', options: ['submitted', 'decision', 'note', 'extension', 'amendment', 'system'], required: true, admin: { width: '20%' } },
+            { name: 'kind', type: 'select', options: ['submitted', 'decision', 'note', 'extension', 'close', 'amendment', 'system'], required: true, admin: { width: '20%' } },
             { name: 'side', type: 'select', options: ['partner', 'k7', 'system'], required: true, admin: { width: '15%' } },
             { name: 'byName', type: 'text', admin: { width: '20%' } },
             { name: 'byEmail', type: 'text', admin: { width: '25%' } },
@@ -120,7 +123,7 @@ export const PartnerDeals: CollectionConfig = {
       fields: [
         { name: 'submittedAt', type: 'date', index: true, admin: { width: '25%' } },
         { name: 'decidedAt', type: 'date', admin: { width: '25%' } },
-        { name: 'protectionEnds', type: 'date', index: true, admin: { width: '25%', description: 'From approval, the settings’ protection days; one extension (decision 15).' } },
+        { name: 'protectionEnds', type: 'date', index: true, admin: { width: '25%', description: 'From approval, the settings’ protection days; each granted extension moves it to the date granted (decision 15, revised 2026-12-07).' } },
         { name: 'endingNoticeAt', type: 'date', admin: { width: '25%', description: 'When the protection-ending notice went out.' } },
       ],
     },
@@ -133,10 +136,22 @@ export const PartnerDeals: CollectionConfig = {
     {
       name: 'extension',
       type: 'group',
-      admin: { description: 'The one extension a partner may ask for before the protection ends (FR-DEAL-07, decision 15).' },
+      admin: { description: 'The latest extension request (FR-DEAL-07, decision 15 as revised 2026-12-07): the date the partner asked to be protected until and K7’s answer. A deal may be extended again after each decision; the thread keeps the earlier ones.' },
       fields: [
-        { type: 'row', fields: [{ name: 'requestedAt', type: 'date', admin: { width: '34%' } }, { name: 'requestedBy', type: 'text', admin: { width: '33%' } }, { name: 'reason', type: 'text', admin: { width: '33%' } }] },
+        { type: 'row', fields: [{ name: 'requestedAt', type: 'date', admin: { width: '25%' } }, { name: 'requestedBy', type: 'text', admin: { width: '25%' } }, { name: 'until', type: 'date', admin: { width: '20%', description: 'Protect until (asked).' } }, { name: 'reason', type: 'text', admin: { width: '30%' } }] },
         { type: 'row', fields: [{ name: 'decidedAt', type: 'date', admin: { width: '34%' } }, { name: 'decidedBy', type: 'text', admin: { width: '33%' } }, { name: 'granted', type: 'checkbox', admin: { width: '33%' } }] },
+        { name: 'note', type: 'text' },
+      ],
+    },
+    {
+      name: 'close',
+      type: 'group',
+      admin: { description: 'How the partner says the deal closed (tester round, 2026-12-07): won with the order or lost with the reason; the Deal Desk confirms (won · lost) or sends it back (approved). The CRM’s state still decides the dashboard and the schemes.' },
+      fields: [
+        { type: 'row', fields: [{ name: 'outcome', type: 'select', options: ['won', 'lost'], admin: { width: '20%' } }, { name: 'reportedAt', type: 'date', admin: { width: '25%' } }, { name: 'reportedBy', type: 'text', admin: { width: '55%' } }] },
+        { type: 'row', fields: [{ name: 'orderValue', type: 'number', admin: { width: '25%' } }, { name: 'orderDate', type: 'date', admin: { width: '25%' } }, { name: 'poNumber', type: 'text', admin: { width: '25%' } }, { name: 'lostTo', type: 'text', admin: { width: '25%' } }] },
+        { name: 'reason', type: 'text' },
+        { type: 'row', fields: [{ name: 'decidedAt', type: 'date', admin: { width: '34%' } }, { name: 'decidedBy', type: 'text', admin: { width: '33%' } }, { name: 'confirmed', type: 'checkbox', admin: { width: '33%' } }] },
         { name: 'note', type: 'text' },
       ],
     },

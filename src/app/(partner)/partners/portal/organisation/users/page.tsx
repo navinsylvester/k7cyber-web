@@ -61,7 +61,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <tbody>
                     {members.map((m) => (
                       <tr className={`row${m.status === 'disabled' ? ' is-off' : ''}`} key={m.id}>
-                        <td className="title who">
+                        <td className="title person">
                           <Link href={`${PARTNER_USERS}/${m.id}`}>
                             {m.name}
                             {m.id === me.user.id ? ' (you)' : ''}

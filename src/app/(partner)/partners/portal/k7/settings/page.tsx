@@ -131,7 +131,7 @@ export default async function K7SettingsPage({ searchParams }: { searchParams: P
                       </legend>
                       <div className="checks">{PARTNER_TYPES.map((t) => check(`type_${t}`, PARTNER_TYPE_LABEL[t], s.partnerTypes.includes(t)))}</div>
                     </fieldset>
-                    <Field id="regions" label="K7 regions" span hint="One per line: code, name. The Channel Manager assigns one of these on approval; it goes to the CRM account's region, so name them as the CRM does.">
+                    <Field id="regions" label="K7 regions" span hint="One per line: code, name; add a line to add a region. The Channel Manager assigns one of these on approval; it goes to the CRM account's region, so name them as the CRM does. The countries, states or cities a partner covers go in words in its territory, on the partner's sheet.">
                       <textarea id="regions" name="regions" rows={5} defaultValue={s.regions.map((r) => `${r.code}, ${r.name}`).join('\n')} placeholder={'N, North\nS, South\nWCE, West and Central'} />
                     </Field>
                     <Field id="terms_version" label="Terms version" hint="Stored on every application with the time of acceptance.">
@@ -170,7 +170,7 @@ export default async function K7SettingsPage({ searchParams }: { searchParams: P
                     <Field id="deals_protectionDays" label="Protection (days)">
                       <input id="deals_protectionDays" name="deals_protectionDays" inputMode="numeric" defaultValue={s.deals.protectionDays} />
                     </Field>
-                    <Field id="deals_extensionDays" label="Extension (days)">
+                    <Field id="deals_extensionDays" label="Longest extension (days)" hint="How far past the current end one extension may reach. The partner names the date and may ask again after each decision.">
                       <input id="deals_extensionDays" name="deals_extensionDays" inputMode="numeric" defaultValue={s.deals.extensionDays} />
                     </Field>
                     <Field id="deals_approvalSlaHours" label="Decision within (working hours)" hint="Deals, extensions and applications; the working hours and who else is told are under Approval SLA on this tab.">

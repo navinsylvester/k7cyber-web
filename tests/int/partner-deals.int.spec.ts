@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { accountVertical, canRequestExtension, conflictsAmong, conflictWith, customerKey, daysLeft, emailDomain, EMPTY_DEAL_INPUT, linesFrom, opportunityBodies, protectionEnd, protectionShare, registerBlocked, toDeal, validateDeal, type ConflictCandidate, type Deal, type Product } from '@/lib/partner/deals-model'
+import { accountVertical, canRequestExtension, closeLine, conflictsAmong, conflictWith, customerKey, daysLeft, emailDomain, EMPTY_DEAL_INPUT, endOfDay, extensionDateError, extensionWindow, linesFrom, partnerMayReportClose, opportunityBodies, protectionEnd, protectionShare, registerBlocked, toDeal, validateClose, validateDeal, type ConflictCandidate, type Deal, type Product } from '@/lib/partner/deals-model'
 import { alreadyLine, canDecideDeal, canMoveDeal, DEAL_DECISION_TO, dealDecisionNeedsComment, isRepeatedDealDecision, isRepeatedExtension } from '@/lib/partner/status'
 
 /* Deal registration without a tenant (docs/partner-portal/04-portal-guide.md M4): the status machine of 01-requirements §7.2, the
@@ -77,12 +77,40 @@ describe('protection', () => {
     expect(protectionShare('2026-10-22T00:00:00.000Z', '2026-11-21T00:00:00.000Z', new Date('2026-11-06T00:00:00.000Z'))).toBeCloseTo(0.5, 2)
     expect(protectionShare(null, null)).toBeNull()
   })
-  it('allows one extension while approved and inside the window', () => {
-    const base = { status: 'approved' as const, protectionEnds: '2099-01-01T00:00:00.000Z', extension: { requestedAt: null, requestedBy: '', reason: '', decidedAt: null, decidedBy: '', granted: false, note: '' } }
+  it('allows an extension whenever the deal is approved and inside the window', () => {
+    const base = { status: 'approved' as const, protectionEnds: '2099-01-01T00:00:00.000Z' }
     expect(canRequestExtension(base)).toBe(true)
-    expect(canRequestExtension({ ...base, extension: { ...base.extension, requestedAt: '2026-10-22T00:00:00.000Z' } })).toBe(false)
+    expect(canRequestExtension({ ...base, status: 'extensionRequested' })).toBe(false)
+    expect(canRequestExtension({ ...base, status: 'closeReported' })).toBe(false)
     expect(canRequestExtension({ ...base, protectionEnds: '2020-01-01T00:00:00.000Z' })).toBe(false)
     expect(canRequestExtension({ ...base, status: 'submitted' })).toBe(false)
+  })
+
+  it('offers dates from the day after the end to the longest extension, starting at the expected closure', () => {
+    const end = '2027-05-22T23:59:59.000Z'
+    expect(extensionWindow(end, '2027-08-05', 180)).toEqual({ min: '2027-05-23', max: '2027-11-18', suggested: '2027-08-05' })
+    expect(extensionWindow(end, '2028-08-05', 180).suggested).toBe('2027-11-18')
+    expect(extensionWindow(end, '2027-03-01', 180).suggested).toBe('2027-06-21')
+    expect(extensionDateError('2027-08-05', end, 180)).toBeNull()
+    expect(extensionDateError('2027-05-22', end, 180)).toMatch(/after the current end/)
+    expect(extensionDateError('2027-11-19', end, 180)).toMatch(/at most 180 days/)
+    expect(extensionDateError('2027-08-06', end, 180, '2027-08-05')).toMatch(/asked for 2027-08-05/)
+    expect(extensionDateError('nope', end, 180)).toMatch(/date/)
+    expect(endOfDay('2027-08-05')).toBe('2027-08-05T23:59:59.000Z')
+  })
+
+  it('checks a close report: a win needs the order, a loss its reason', () => {
+    const today = '2026-12-07'
+    expect(validateClose({ outcome: '', orderValue: null, orderDate: '', poNumber: '', reason: '', lostTo: '' }, today)).toEqual({ outcome: 'Won or lost.' })
+    expect(Object.keys(validateClose({ outcome: 'won', orderValue: 0, orderDate: '2026-12-08', poNumber: '', reason: '', lostTo: '' }, today)).sort()).toEqual(['orderDate', 'orderValue'])
+    expect(validateClose({ outcome: 'won', orderValue: 450000, orderDate: today, poNumber: '', reason: '', lostTo: '' }, today)).toEqual({})
+    expect(validateClose({ outcome: 'lost', orderValue: null, orderDate: '', poNumber: '', reason: 'no', lostTo: '' }, today)).toEqual({ reason: 'Why the customer did not buy.' })
+    expect(closeLine({ outcome: 'won', orderValue: 450000, orderDate: '2026-12-01', poNumber: '4471', reason: '', lostTo: '' })).toBe('Won · ₹4,50,000 · ordered 2026-12-01 · PO 4471')
+    expect(closeLine({ outcome: 'lost', orderValue: null, orderDate: '', poNumber: '', reason: 'Budget cut', lostTo: 'Quick Heal' })).toBe('Lost · to Quick Heal · Budget cut')
+    expect(closeLine({ outcome: 'won', orderValue: 1, orderDate: '', poNumber: 'PO-R3-001', reason: '', lostTo: '' })).toBe('Won · ₹1 · PO-R3-001')
+    expect(partnerMayReportClose('approved')).toBe(true)
+    expect(partnerMayReportClose('extensionRequested')).toBe(false)
+    expect(partnerMayReportClose('won')).toBe(false)
   })
 })
 

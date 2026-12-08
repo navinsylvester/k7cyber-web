@@ -69,7 +69,7 @@ export const canMoveOrg = (from: OrgStatus, to: OrgStatus): boolean => from !== 
 
 /* ---------- Deals (01-requirements.md §7.2; M4) ---------- */
 
-export const DEAL_STATUSES = ['submitted', 'infoRequested', 'approved', 'rejected', 'extensionRequested', 'expired', 'withdrawn'] as const
+export const DEAL_STATUSES = ['submitted', 'infoRequested', 'approved', 'rejected', 'extensionRequested', 'closeReported', 'won', 'lost', 'expired', 'withdrawn'] as const
 export type DealStatus = (typeof DEAL_STATUSES)[number]
 
 export const DEAL_STATUS_LABEL: Record<DealStatus, string> = {
@@ -78,6 +78,9 @@ export const DEAL_STATUS_LABEL: Record<DealStatus, string> = {
   approved: 'Approved',
   rejected: 'Rejected',
   extensionRequested: 'Extension requested',
+  closeReported: 'Close reported',
+  won: 'Won',
+  lost: 'Lost',
   expired: 'Expired',
   withdrawn: 'Withdrawn',
 }
@@ -89,6 +92,9 @@ export const DEAL_STATUS_HINT: Record<DealStatus, string> = {
   approved: 'Registered and protected. The sales stage now comes from K7’s CRM.',
   rejected: 'Not accepted. The reason is in the thread.',
   extensionRequested: 'Your extension request is with K7.',
+  closeReported: 'You reported how the deal closed; K7 confirms it. The protection holds while they do.',
+  won: 'Closed as won. K7 sales records the order in the CRM; the dashboard follows the CRM.',
+  lost: 'Closed as lost. The customer is free to be registered again.',
   expired: 'The protection period ended. Register the deal again if it is still live.',
   withdrawn: 'You withdrew this registration.',
 }
@@ -96,8 +102,11 @@ export const DEAL_STATUS_HINT: Record<DealStatus, string> = {
 const DEAL_NEXT: Record<DealStatus, readonly DealStatus[]> = {
   submitted: ['infoRequested', 'approved', 'rejected', 'withdrawn'],
   infoRequested: ['submitted', 'withdrawn'],
-  approved: ['extensionRequested', 'expired', 'withdrawn'],
+  approved: ['extensionRequested', 'closeReported', 'expired', 'withdrawn'],
   extensionRequested: ['approved', 'expired', 'withdrawn'],
+  closeReported: ['won', 'lost', 'approved', 'expired', 'withdrawn'],
+  won: [],
+  lost: [],
   rejected: [],
   expired: [],
   withdrawn: [],
@@ -106,12 +115,16 @@ const DEAL_NEXT: Record<DealStatus, readonly DealStatus[]> = {
 export const canMoveDeal = (from: DealStatus, to: DealStatus): boolean => DEAL_NEXT[from]?.includes(to) ?? false
 
 /** Waiting on K7: the approver's queue by default. */
-export const OPEN_DEAL_STATUSES: readonly DealStatus[] = ['submitted', 'extensionRequested']
+export const OPEN_DEAL_STATUSES: readonly DealStatus[] = ['submitted', 'extensionRequested', 'closeReported']
 /** Live: registered or on its way, not closed; these take part in the conflict check (open or inside protection). */
-export const LIVE_DEAL_STATUSES: readonly DealStatus[] = ['submitted', 'infoRequested', 'approved', 'extensionRequested']
-/** Protected: approved and inside the window (an extension request keeps the protection while it waits). */
-export const PROTECTED_DEAL_STATUSES: readonly DealStatus[] = ['approved', 'extensionRequested']
-export const isClosedDeal = (s: DealStatus): boolean => s === 'rejected' || s === 'expired' || s === 'withdrawn'
+export const LIVE_DEAL_STATUSES: readonly DealStatus[] = ['submitted', 'infoRequested', 'approved', 'extensionRequested', 'closeReported']
+/** Protected: approved and inside the window (an extension request or a reported close keeps the protection while it waits). */
+export const PROTECTED_DEAL_STATUSES: readonly DealStatus[] = ['approved', 'extensionRequested', 'closeReported']
+export const isProtectedStatus = (s: DealStatus): boolean => (PROTECTED_DEAL_STATUSES as readonly string[]).includes(s)
+/** Closed: nothing more happens to the registration. Won and lost are the partner's report as K7 confirmed it (tester round,
+    2026-12-07); the CRM's own state still decides the dashboard. */
+export const CLOSED_DEAL_STATUSES: readonly DealStatus[] = ['won', 'lost', 'rejected', 'expired', 'withdrawn']
+export const isClosedDeal = (s: DealStatus): boolean => (CLOSED_DEAL_STATUSES as readonly string[]).includes(s)
 
 /** The Deal Desk Approver's decisions on a submitted deal (FR-DEAL-05). "Approve with changes" is approval with the corrected
     value, close date or customer name recorded. */
@@ -138,4 +151,4 @@ export const isRepeatedExtension = (from: DealStatus, ext: { decidedAt: string |
 
 const DONE: Record<Decision | DealDecision, string> = { approve: 'approved', approveWithChanges: 'approved', reject: 'rejected', clarify: 'sent back for clarification', requestInfo: 'sent back for more information' }
 /** The ok flash for a repeated decision: "Already approved by Asha." */
-export const alreadyLine = (d: Decision | DealDecision | 'grant' | 'decline', by = ''): string => `Already ${d === 'grant' ? 'extended' : d === 'decline' ? 'declined' : DONE[d]}${by.trim() ? ` by ${by.trim()}` : ''}.`
+export const alreadyLine = (d: Decision | DealDecision | 'grant' | 'decline' | 'confirm', by = ''): string => `Already ${d === 'grant' ? 'extended' : d === 'decline' ? 'declined' : d === 'confirm' ? 'confirmed' : DONE[d]}${by.trim() ? ` by ${by.trim()}` : ''}.`

@@ -12,13 +12,13 @@ import { Crumbs } from '@/components/support/Parts'
 import { crmRegionOfState } from '@/lib/geo'
 import { objectAudit } from '@/lib/partner/audit'
 import { outboxOf } from '@/lib/partner/mirror'
-import { findByNumber, K7_APPLICATIONS, orgOfApplication } from '@/lib/partner/registration'
+import { applicationFiles, findByNumber, K7_APPLICATIONS, orgOfApplication } from '@/lib/partner/registration'
 import { requireK7Role } from '@/lib/partner/session'
 import { getPartnerSettings } from '@/lib/partner/settings'
 import { readingFor } from '@/lib/partner/sla'
 import { applicationClock } from '@/lib/partner/sla-model'
 import { DECISION_LABEL, decisionPath, type Decision } from '@/lib/partner/status'
-import { dmy, dmyHm, relative } from '@/lib/support/format'
+import { bytes, dmy, dmyHm, relative } from '@/lib/support/format'
 
 import { assignAction, decideAction, runOutboxAction } from '../actions'
 
@@ -38,7 +38,8 @@ export default async function K7ApplicationPage({ params, searchParams }: { para
   const me = await requireK7Role(['channelManager'], `${K7_APPLICATIONS}/${number}`)
   const app = await findByNumber(number)
   if (!app) notFound()
-  const [settings, trail, org, jobs] = await Promise.all([getPartnerSettings(), objectAudit('partner-applications', app.id), orgOfApplication(app), app.orgId ? outboxOf('partner-orgs', app.orgId) : Promise.resolve([])])
+  const [settings, trail, org, jobs, docs] = await Promise.all([getPartnerSettings(), objectAudit('partner-applications', app.id), orgOfApplication(app), app.orgId ? outboxOf('partner-orgs', app.orgId) : Promise.resolve([]), applicationFiles(app.id)])
+  const answers = app.decisions.filter((d) => d.to === 'submitted' && d.comment && d.comment !== 'Resubmitted after clarification')
   const regions = settings.regions.filter((r) => app.regions.includes(r.code)).map((r) => r.name)
   const decisions = (['approve', 'clarify', 'reject'] as Decision[]).filter((d) => decisionPath(app.status, d).length)
   const mineToTake = app.status === 'submitted' || (app.status === 'underReview' && app.assignee.email !== me.email)
@@ -85,6 +86,46 @@ export default async function K7ApplicationPage({ params, searchParams }: { para
         <div className="phome">
           <div>
             <ApplicationSummary app={app} regions={regions} k7 />
+            <div className="app-docs">
+              <h2 className="sub-head">Supporting documents</h2>
+              {docs.length ? (
+                <ol className="doc-list">
+                  {docs.map((d) => (
+                    <li key={d.id}>
+                      <a className="tag" href={`${K7_APPLICATIONS}/${app.number}/file/${d.id}`}>
+                        {d.name} <span className="muted">{bytes(d.size)}</span>
+                      </a>
+                      {d.label && <span className="hint">{d.label}</span>}
+                      <span className="hint when" title={dmyHm(d.createdAt)}>
+                        {dmy(d.createdAt)}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="hint">None attached. To ask for one (the certificate of incorporation, the GST registration), send the application back for clarification and say what you need; the applicant attaches it on the last step and resubmits.</p>
+              )}
+              {answers.length > 0 && (
+                <>
+                  <h2 className="sub-head" style={{ marginTop: 28 }}>
+                    The applicant’s answers
+                  </h2>
+                  <ol className="ntf">
+                    {answers.map((d, i) => (
+                      <li key={i}>
+                        <span className="ntf-when" title={dmyHm(d.at)}>
+                          {dmy(d.at)}
+                        </span>
+                        <div className="ntf-body">
+                          <strong>{d.byName || d.byEmail}</strong>
+                          <p style={{ whiteSpace: 'pre-line' }}>{d.comment}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+            </div>
             {trail.length > 0 && (
               <>
                 <h2 className="sub-head" style={{ marginTop: 40 }}>
@@ -128,7 +169,7 @@ export default async function K7ApplicationPage({ params, searchParams }: { para
                         <label key={d}>
                           <input type="radio" name="decision" value={d} defaultChecked={i === 0} required />
                           <span className="t">{DECISION_LABEL[d]}</span>
-                          <span className="d">{d === 'approve' ? 'Creates the organisation and the Partner Admin.' : d === 'reject' ? 'Final. The reason goes to the applicant.' : 'The applicant edits and resubmits; it comes back as new.'}</span>
+                          <span className="d">{d === 'approve' ? 'Creates the organisation and the Partner Admin.' : d === 'reject' ? 'Final. The reason goes to the applicant.' : 'The applicant edits, attaches what you ask for and resubmits with an answer; it comes back as new.'}</span>
                         </label>
                       ))}
                     </div>

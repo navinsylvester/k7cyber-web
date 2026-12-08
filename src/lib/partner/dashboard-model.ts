@@ -106,7 +106,10 @@ export const dealOutcome = (d: Pick<Deal, 'status' | 'crm'>): Outcome => {
   if (sn.statecode === 2) return 'lost'
   if (sn.statecode === 0) return sn.statuscode === STATUS_ON_HOLD ? 'onHold' : 'open'
   if (d.status === 'submitted' || d.status === 'infoRequested') return 'awaiting'
-  if (d.status === 'approved' || d.status === 'extensionRequested') return 'notInCrm'
+  if (d.status === 'approved' || d.status === 'extensionRequested' || d.status === 'closeReported') return 'notInCrm'
+  // No CRM reading yet: the close the Deal Desk confirmed stands in until the CRM says otherwise (the CRM wins once read).
+  if (d.status === 'won') return 'won'
+  if (d.status === 'lost') return 'lost'
   return 'closed'
 }
 
@@ -116,10 +119,10 @@ export const isOpenOutcome = (o: Outcome): boolean => o === 'awaiting' || o === 
 export const pipelineValue = (d: Pick<Deal, 'expectedValue' | 'crm'>): number => d.crm.snapshot.estimatedValue ?? d.expectedValue
 
 /** The actual order value of a won deal (FR-DASH-02): `actualvalue`, else the invoice amount, else the estimate. Null unless won. */
-export const orderValue = (d: Pick<Deal, 'status' | 'expectedValue' | 'crm'>): number | null => {
+export const orderValue = (d: Pick<Deal, 'status' | 'expectedValue' | 'crm'> & { close?: { orderValue: number | null } }): number | null => {
   if (dealOutcome(d) !== 'won') return null
   const sn = d.crm.snapshot
-  return sn.actualValue ?? sn.invoiceAmount ?? sn.estimatedValue ?? d.expectedValue
+  return sn.actualValue ?? sn.invoiceAmount ?? sn.estimatedValue ?? d.close?.orderValue ?? d.expectedValue
 }
 
 /** The stage as the ledger shows it: the CRM's stage label, else what the portal knows. */

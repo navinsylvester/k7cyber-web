@@ -66,6 +66,50 @@ export const toLegalEdit = (v: unknown): LegalEdit | null => {
   return { name: s(r.name), gstin: s(r.gstin), pan: s(r.pan), proposedAt: s(r.proposedAt), proposedBy: { id: s(by.id), name: s(by.name), email: s(by.email) }, reason: s(r.reason) }
 }
 
+/* ---------- The certificate waiver request (tester round, 2026-12-07) ---------- */
+
+/** A partner's request to register deals before it is certified (decision 8): who asked, until when, why. One at a time; the
+    Channel Manager grants it by setting the waiver (on that date or another) or declines it with a reason. */
+export type WaiverRequest = { at: string; byName: string; byEmail: string; until: string | null; reason: string }
+
+export const toWaiverRequest = (v: unknown): WaiverRequest | null => {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null
+  const r = v as Raw
+  if (!s(r.at)) return null
+  const until = s(r.until).slice(0, 10)
+  return { at: s(r.at), byName: s(r.byName), byEmail: s(r.byEmail), until: /^\d{4}-\d{2}-\d{2}$/.test(until) ? until : null, reason: s(r.reason) }
+}
+
+/** Why this person may not ask for a waiver now, or null: Partner Admins and Sales users (the people who register deals) ask,
+    while the gate is on and closed to them or the waiver ends within 30 days, one request at a time, with a reason and, if
+    they name one, a date after today and after the current waiver. */
+export const waiverAskBlocked = (
+  o: { gateOn: boolean; certified: boolean; waiverUntil: string | null; request: WaiverRequest | null; roles: string[] },
+  until: string,
+  reason: string,
+  today = new Date().toISOString().slice(0, 10),
+): string | null => {
+  if (!o.roles.includes('admin') && !o.roles.includes('sales')) return 'A Partner Admin or a Sales user asks for the waiver.'
+  if (o.request) return `Your request of ${o.request.at.slice(0, 10)} is with K7.`
+  if (!o.gateOn) return 'Deal registration does not need a certificate at the moment; there is nothing to waive.'
+  if (o.certified) return 'Your organisation is certified; no waiver is needed.'
+  const runs = o.waiverUntil ? o.waiverUntil.slice(0, 10) : ''
+  if (runs && runs >= today && Date.parse(runs) - Date.parse(today) > 30 * 86400000) return `A waiver runs to ${runs}; ask again within 30 days of its end.`
+  if (until) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Number.isNaN(Date.parse(until))) return 'The date, like 2027-03-31.'
+    if (until <= today) return 'The date must be after today.'
+    if (runs && until <= runs) return `The current waiver runs to ${runs}; ask for a later date.`
+  }
+  if (reason.trim().length < 3) return 'Tell K7 why you need to register deals before certification.'
+  return null
+}
+
+/** Whether the waiver form belongs on the page at all (the reasons that are not about the form's own fields). */
+export const mayAskWaiver = (o: Parameters<typeof waiverAskBlocked>[0], today = new Date().toISOString().slice(0, 10)): boolean => {
+  const r = waiverAskBlocked(o, '', 'xxx', today)
+  return r === null
+}
+
 /* ---------- The people (FR-ROLE-01, FR-ROLE-02) ---------- */
 
 export const USER_STATUSES = ['invited', 'active', 'disabled'] as const

@@ -60,7 +60,7 @@ describe('the clock', () => {
   })
 
   it('runs from the request while an extension waits', () => {
-    const d = deal({ status: 'extensionRequested', submittedAt: '2026-09-01T04:30:00.000Z', extension: { requestedAt: '2026-10-20T04:30:00.000Z', requestedBy: 'x', reason: 'r', decidedAt: null, decidedBy: '', granted: false, note: '' } })
+    const d = deal({ status: 'extensionRequested', submittedAt: '2026-09-01T04:30:00.000Z', extension: { requestedAt: '2026-10-20T04:30:00.000Z', requestedBy: 'x', reason: 'r', until: null, decidedAt: null, decidedBy: '', granted: false, note: '' } })
     expect(dealClock(d)).toMatchObject({ kind: 'deal', startedAt: '2026-10-20T04:30:00.000Z', href: '/partners/portal/k7/deals/K7D-00001' })
   })
 

@@ -2,13 +2,13 @@
 
 import { redirect } from 'next/navigation'
 
-import { addDealNote, amendDeal, decideDeal, decideExtension, filesFrom, findDealByNumber, K7_DEALS, sweepDeals, type DealChanges } from '@/lib/partner/deals'
+import { addDealNote, amendDeal, decideClose, decideDeal, decideExtension, filesFrom, findDealByNumber, K7_DEALS, sweepDeals, type DealChanges } from '@/lib/partner/deals'
 import { drainOutbox, loadJob, runJob } from '@/lib/partner/mirror'
 import { requireK7Role } from '@/lib/partner/session'
 import { syncDeals } from '@/lib/partner/sync'
 import type { DealDecision } from '@/lib/partner/status'
 
-/* The Deal Desk Approver's actions (FR-DEAL-05, FR-DEAL-07, FR-DEAL-09): decide a submitted deal, decide an extension, amend an
+/* The Deal Desk Approver's actions (FR-DEAL-05, FR-DEAL-07, FR-DEAL-09): decide a submitted deal, decide an extension, confirm or send back a reported close, amend an
    approved deal, add a note, run the CRM job, run the sweep, read the opportunities back for the dashboard (M5). The role and the state are re-checked on the server; the library
    writes the trail and tells the partner. */
 
@@ -43,10 +43,19 @@ export async function decideDealAction(form: FormData): Promise<void> {
 export async function decideExtensionAction(form: FormData): Promise<void> {
   const { me, deal, dealId } = await load(form)
   const grant = f(form, 'decision') === 'grant'
-  const r = await decideExtension(deal, grant, f(form, 'note'), me)
+  const r = await decideExtension(deal, grant, f(form, 'until'), f(form, 'note'), me)
   if (!r.ok) return back(dealId, { error: r.error })
   if (r.already) return back(dealId, { ok: r.already })
   back(dealId, { ok: grant ? `Extended to ${r.deal.protectionEnds?.slice(0, 10)}; the partner is told.` : 'Declined; the partner has your reason.' })
+}
+
+export async function decideCloseAction(form: FormData): Promise<void> {
+  const { me, deal, dealId } = await load(form)
+  const confirm = f(form, 'decision') === 'confirm'
+  const r = await decideClose(deal, confirm, f(form, 'note'), me)
+  if (!r.ok) return back(dealId, { error: r.error })
+  if (r.already) return back(dealId, { ok: r.already })
+  back(dealId, { ok: confirm ? `Closed as ${r.deal.status}; the partner is told.${r.deal.crm.opportunityNo ? ` Record it on ${r.deal.crm.opportunityNo} in the CRM; the dashboard follows the CRM.` : ''}` : 'Sent back; the partner has your reason.' })
 }
 
 export async function amendDealAction(form: FormData): Promise<void> {

@@ -93,6 +93,7 @@ export interface Config {
     'partner-orgs': PartnerOrg;
     'partner-users': PartnerUser;
     'partner-applications': PartnerApplication;
+    'partner-application-files': PartnerApplicationFile;
     'partner-audit': PartnerAudit;
     'partner-notifications': PartnerNotification;
     'partner-outbox': PartnerOutbox;
@@ -187,6 +188,7 @@ export interface Config {
     'partner-orgs': PartnerOrgsSelect<false> | PartnerOrgsSelect<true>;
     'partner-users': PartnerUsersSelect<false> | PartnerUsersSelect<true>;
     'partner-applications': PartnerApplicationsSelect<false> | PartnerApplicationsSelect<true>;
+    'partner-application-files': PartnerApplicationFilesSelect<false> | PartnerApplicationFilesSelect<true>;
     'partner-audit': PartnerAuditSelect<false> | PartnerAuditSelect<true>;
     'partner-notifications': PartnerNotificationsSelect<false> | PartnerNotificationsSelect<true>;
     'partner-outbox': PartnerOutboxSelect<false> | PartnerOutboxSelect<true>;
@@ -2694,6 +2696,10 @@ export interface PartnerOrg {
    */
   regions?: string[] | null;
   /**
+   * The countries, states or cities the partner covers, in words (tester round, 2026-12-07): the applicant’s answer at approval, then the Channel Manager’s. Read by people, not by the rules; the region decides collateral and schemes.
+   */
+  territory?: string | null;
+  /**
    * Filled by the outbox when the mirror creates the account and the primary contact (03-dynamics-exploration.md §6).
    */
   crm?: {
@@ -2720,6 +2726,18 @@ export interface PartnerOrg {
    * Why the Channel Manager suspended it (M3); every user of the organisation reads it.
    */
   suspendedReason?: string | null;
+  /**
+   * A partner’s request for a certificate waiver (tester round, 2026-12-07): at, byName, byEmail, until, reason. Cleared when the Channel Manager sets the waiver or declines; null when none.
+   */
+  waiverRequest?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   /**
    * A legal-identity edit (legal name, GSTIN, PAN) awaiting K7 re-approval (FR-REG-07, M3): the proposed values, who proposed them, when, why. Written by the portal; null when none.
    */
@@ -2850,6 +2868,33 @@ export interface PartnerApplication {
   };
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Supporting documents on partner applications, up to 10 MB each, written by the portal; served only through the K7 application sheet.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partner-application-files".
+ */
+export interface PartnerApplicationFile {
+  id: number;
+  /**
+   * The partner-applications row.
+   */
+  applicationId?: string | null;
+  uploadedBy?: string | null;
+  /**
+   * What it is, in the applicant’s words.
+   */
+  label?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3028,7 +3073,17 @@ export interface PartnerDeal {
    * K7D-00001, given at submission; the registration ID of FR-DEAL-06 once approved.
    */
   dealId: string;
-  status: 'submitted' | 'infoRequested' | 'approved' | 'rejected' | 'extensionRequested' | 'expired' | 'withdrawn';
+  status:
+    | 'submitted'
+    | 'infoRequested'
+    | 'approved'
+    | 'rejected'
+    | 'extensionRequested'
+    | 'closeReported'
+    | 'won'
+    | 'lost'
+    | 'expired'
+    | 'withdrawn';
   org: number | PartnerOrg;
   /**
    * The organisation’s K7P number, copied for the ledgers.
@@ -3100,7 +3155,7 @@ export interface PartnerDeal {
    */
   thread?:
     | {
-        kind: 'submitted' | 'decision' | 'note' | 'extension' | 'amendment' | 'system';
+        kind: 'submitted' | 'decision' | 'note' | 'extension' | 'close' | 'amendment' | 'system';
         side: 'partner' | 'k7' | 'system';
         byName?: string | null;
         byEmail?: string | null;
@@ -3118,7 +3173,7 @@ export interface PartnerDeal {
   submittedAt?: string | null;
   decidedAt?: string | null;
   /**
-   * From approval, the settings’ protection days; one extension (decision 15).
+   * From approval, the settings’ protection days; each granted extension moves it to the date granted (decision 15, revised 2026-12-07).
    */
   protectionEnds?: string | null;
   /**
@@ -3136,15 +3191,36 @@ export interface PartnerDeal {
     noticedFor?: string | null;
   };
   /**
-   * The one extension a partner may ask for before the protection ends (FR-DEAL-07, decision 15).
+   * The latest extension request (FR-DEAL-07, decision 15 as revised 2026-12-07): the date the partner asked to be protected until and K7’s answer. A deal may be extended again after each decision; the thread keeps the earlier ones.
    */
   extension?: {
     requestedAt?: string | null;
     requestedBy?: string | null;
+    /**
+     * Protect until (asked).
+     */
+    until?: string | null;
     reason?: string | null;
     decidedAt?: string | null;
     decidedBy?: string | null;
     granted?: boolean | null;
+    note?: string | null;
+  };
+  /**
+   * How the partner says the deal closed (tester round, 2026-12-07): won with the order or lost with the reason; the Deal Desk confirms (won · lost) or sends it back (approved). The CRM’s state still decides the dashboard and the schemes.
+   */
+  close?: {
+    outcome?: ('won' | 'lost') | null;
+    reportedAt?: string | null;
+    reportedBy?: string | null;
+    orderValue?: number | null;
+    orderDate?: string | null;
+    poNumber?: string | null;
+    lostTo?: string | null;
+    reason?: string | null;
+    decidedAt?: string | null;
+    decidedBy?: string | null;
+    confirmed?: boolean | null;
     note?: string | null;
   };
   /**
@@ -3623,6 +3699,9 @@ export interface PartnerMailTemplate {
     | 'org.legal-edit-declined'
     | 'org.suspended'
     | 'org.reinstated'
+    | 'org.waiver-requested'
+    | 'org.waiver-granted'
+    | 'org.waiver-declined'
     | 'user.invited'
     | 'user.roles-changed'
     | 'user.disabled'
@@ -3638,6 +3717,9 @@ export interface PartnerMailTemplate {
     | 'deal.extension-requested'
     | 'deal.extension-granted'
     | 'deal.extension-declined'
+    | 'deal.close-reported'
+    | 'deal.close-confirmed'
+    | 'deal.close-declined'
     | 'deal.withdrawn'
     | 'deal.protection-ending'
     | 'deal.expired'
@@ -4862,6 +4944,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'partner-applications';
         value: number | PartnerApplication;
+      } | null)
+    | ({
+        relationTo: 'partner-application-files';
+        value: number | PartnerApplicationFile;
       } | null)
     | ({
         relationTo: 'partner-audit';
@@ -6354,6 +6440,7 @@ export interface PartnerOrgsSelect<T extends boolean = true> {
   pin?: T;
   website?: T;
   regions?: T;
+  territory?: T;
   crm?:
     | T
     | {
@@ -6370,6 +6457,7 @@ export interface PartnerOrgsSelect<T extends boolean = true> {
   waiverUntil?: T;
   suspendedAt?: T;
   suspendedReason?: T;
+  waiverRequest?: T;
   pendingLegalEdit?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -6459,6 +6547,24 @@ export interface PartnerApplicationsSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partner-application-files_select".
+ */
+export interface PartnerApplicationFilesSelect<T extends boolean = true> {
+  applicationId?: T;
+  uploadedBy?: T;
+  label?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6629,10 +6735,27 @@ export interface PartnerDealsSelect<T extends boolean = true> {
     | {
         requestedAt?: T;
         requestedBy?: T;
+        until?: T;
         reason?: T;
         decidedAt?: T;
         decidedBy?: T;
         granted?: T;
+        note?: T;
+      };
+  close?:
+    | T
+    | {
+        outcome?: T;
+        reportedAt?: T;
+        reportedBy?: T;
+        orderValue?: T;
+        orderDate?: T;
+        poNumber?: T;
+        lostTo?: T;
+        reason?: T;
+        decidedAt?: T;
+        decidedBy?: T;
+        confirmed?: T;
         note?: T;
       };
   conflicts?: T;
@@ -8287,7 +8410,7 @@ export interface PartnerSetting {
      */
     protectionDays: number;
     /**
-     * One extension per deal (decision 15).
+     * The furthest one extension may reach past the current end; the partner names the date (decision 15, revised 2026-12-07).
      */
     extensionDays: number;
     /**

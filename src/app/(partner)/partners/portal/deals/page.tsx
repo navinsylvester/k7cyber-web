@@ -8,6 +8,7 @@ import { Pager, qs } from '@/components/support/Parts'
 import { dealCounts, listDeals, listProducts, PARTNER_DEALS, registerGate, type DealView } from '@/lib/partner/deals'
 import { daysLeft, formatInr } from '@/lib/partner/deals-model'
 import { requirePartner } from '@/lib/partner/session'
+import { isProtectedStatus } from '@/lib/partner/status'
 import { dmy, relative } from '@/lib/support/format'
 
 export const metadata: Metadata = { title: 'Deals' }
@@ -53,6 +54,14 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
           {blocked ? (
             <span className="hint" title={blocked}>
               Registration is not open to you: {blocked}
+              {blocked.includes('certificate') ? (
+                <>
+                  {' '}
+                  <Link className="link-u" href={`${PARTNER_DEALS}/new#waiver`}>
+                    Ask K7 for a waiver →
+                  </Link>
+                </>
+              ) : null}
             </span>
           ) : (
             <Link className="btn btn-primary" href={`${PARTNER_DEALS}/new`}>
@@ -65,11 +74,11 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
       {sp.error && <Flash kind="error">{sp.error}</Flash>}
 
       <div className="kpis" style={{ marginBottom: 'clamp(32px, 4cqw, 48px)' }}>
-        {counter('With K7', counts.submitted + counts.extensionRequested, `${PARTNER_DEALS}?view=submitted`)}
+        {counter('With K7', counts.submitted + counts.extensionRequested + counts.closeReported, `${PARTNER_DEALS}?view=submitted`)}
         {counter('Need your answer', counts.infoRequested, `${PARTNER_DEALS}?view=infoRequested`, true)}
         {counter('Approved', counts.approved, `${PARTNER_DEALS}?view=approved`)}
         {counter('Ending soon', counts.endingSoon, `${PARTNER_DEALS}?view=approved`, true)}
-        {counter('Closed', counts.rejected + counts.expired + counts.withdrawn, `${PARTNER_DEALS}?view=closed`)}
+        {counter('Closed', counts.won + counts.lost + counts.rejected + counts.expired + counts.withdrawn, `${PARTNER_DEALS}?view=closed`)}
       </div>
 
       <form className="views deal-filters" action={PARTNER_DEALS} method="get" role="search">
@@ -146,7 +155,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Promis
               </thead>
               <tbody>
                 {list.rows.map((d) => {
-                  const left = d.status === 'approved' || d.status === 'extensionRequested' ? daysLeft(d.protectionEnds) : null
+                  const left = isProtectedStatus(d.status) ? daysLeft(d.protectionEnds) : null
                   return (
                     <tr className="row" key={d.id}>
                       <td className="id">

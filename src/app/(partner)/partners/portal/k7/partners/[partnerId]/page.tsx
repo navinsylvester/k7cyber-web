@@ -18,7 +18,7 @@ import { requireK7Role } from '@/lib/partner/session'
 import { getPartnerSettings, PARTNER_TYPE_LABEL } from '@/lib/partner/settings'
 import { dmy, dmyHm, relative } from '@/lib/support/format'
 
-import { decideLegalEditAction, setOrgStatusAction, setRegionAction, setWaiverAction } from '../actions'
+import { decideLegalEditAction, setAreaAction, setOrgStatusAction, setWaiverAction } from '../actions'
 
 export const metadata: Metadata = { title: 'Partner' }
 
@@ -33,6 +33,8 @@ const Row: React.FC<{ k: string; v: React.ReactNode; sans?: boolean }> = ({ k, v
    decline with a note, FR-REG-07), the people, the record; in the side column suspension and reinstatement with a reason, the
    certificate waiver (decision 8), the application it came from and the CRM account. The organisation's own scope is used for
    its people and its trail, the same reads the partner side makes. */
+const dayFromToday = (n: number): string => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10)
+
 export default async function K7PartnerPage({ params, searchParams }: { params: Promise<{ partnerId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const [{ partnerId }, sp] = await Promise.all([params, searchParams])
   const me = await requireK7Role(['channelManager'], `${K7_PARTNERS}/${partnerId}`)
@@ -45,6 +47,9 @@ export default async function K7PartnerPage({ params, searchParams }: { params: 
   const changes = edit ? legalChanges(org, edit) : []
   const job = jobs[0]
   const admins = members.filter((m) => m.status !== 'disabled' && m.roles.includes('admin'))
+  const territory = org.territory || app?.territory || ''
+  const ask = org.waiverRequest
+  const in90 = dayFromToday(90)
   return (
     <>
       <K7Nav active="partners" roles={me.roles} />
@@ -70,7 +75,7 @@ export default async function K7PartnerPage({ params, searchParams }: { params: 
             { label: 'Status', value: <OrgStateTag status={org.status} /> },
             { label: 'Type', value: <TypeTag type={org.type} /> },
             { label: 'Users', value: `${String(members.filter((m) => m.status !== 'disabled').length).padStart(2, '0')} active or invited` },
-            { label: 'Certificate', value: cert.current && cert.state !== 'none' ? <Link href={k7CertificateHref(cert.current)}>{cert.state === 'valid' || cert.state === 'expiring' ? `${cert.state === 'expiring' ? 'Expiring' : 'Valid'} to ${dmy(cert.current.expiresAt)}` : cert.state === 'requested' ? 'Requested · to issue' : cert.state === 'declined' ? 'Declined' : cert.state === 'expired' ? 'Expired' : 'Revoked'}</Link> : org.waiverUntil ? `Waived to ${dmy(org.waiverUntil)}` : settings.deals.requireCertificate ? 'None (gate on)' : 'None (gate off)' },
+            { label: 'Certificate', value: <>{cert.current && cert.state !== 'none' ? <Link href={k7CertificateHref(cert.current)}>{cert.state === 'valid' || cert.state === 'expiring' ? `${cert.state === 'expiring' ? 'Expiring' : 'Valid'} to ${dmy(cert.current.expiresAt)}` : cert.state === 'requested' ? 'Requested · to issue' : cert.state === 'declined' ? 'Declined' : cert.state === 'expired' ? 'Expired' : 'Revoked'}</Link> : org.waiverUntil ? `Waived to ${dmy(org.waiverUntil)}` : settings.deals.requireCertificate ? 'None (gate on)' : 'None (gate off)'}{ask ? <> · <span className="tag tag-signal">Waiver asked</span></> : null}</> },
             { label: 'CRM account', value: org.crm.accountCode || (job ? job.state : '—') },
           ]}
         />
@@ -81,6 +86,52 @@ export default async function K7PartnerPage({ params, searchParams }: { params: 
         )}
         <div className="phome">
           <div>
+            {ask && (
+              <div className="pending" id="waiver" style={{ marginBottom: 'clamp(28px, 3cqw, 40px)' }}>
+                <h2>
+                  <i className="pixel" aria-hidden="true" /> Certificate waiver to decide
+                </h2>
+                <p className="hint" style={{ margin: 0 }}>
+                  {ask.byName || ask.byEmail} asked on {dmyHm(ask.at)}
+                  {ask.until ? ` for a waiver until ${dmy(ask.until)}` : ''}. Reason: {ask.reason}
+                </p>
+                <p className="hint" style={{ margin: '8px 0 16px' }}>
+                  {settings.deals.requireCertificate ? 'The deal gate is on: without a certificate or a waiver the organisation cannot register deals.' : 'The certificate gate is off in the settings; a waiver is recorded for when it is switched on.'}
+                  {org.waiverUntil ? ` The current waiver runs to ${dmy(org.waiverUntil)}.` : ''} Certificate rule for a {PARTNER_TYPE_LABEL[org.type]}: {cert.rule.configured ? ruleText(cert.rule) : 'none set'}.
+                </p>
+                <form action={setWaiverAction} className="form-grid" style={{ gap: 16 }}>
+                  <input type="hidden" name="partnerId" value={org.partnerId} />
+                  <fieldset className="field span-2" style={{ border: 0, padding: 0, margin: 0 }}>
+                    <legend className="label" style={{ marginBottom: 10 }}>
+                      Decision
+                    </legend>
+                    <div className="choice">
+                      <label>
+                        <input type="radio" name="decision" value="grant" defaultChecked required />
+                        <span className="t">Grant</span>
+                        <span className="d">The organisation registers deals without a certificate until the date below; the Partner Admins and {ask.byName || 'the requester'} are told.</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="decision" value="decline" required />
+                        <span className="t">Decline</span>
+                        <span className="d">Nothing changes; they read your reason and may ask again.</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <Field id="ask-until" label="Waive until" hint={ask.until ? 'The date asked for; change it if you grant less or more.' : 'They named no date; 90 days is filled in.'}>
+                    <input id="ask-until" name="until" type="date" defaultValue={ask.until ?? in90} min={new Date().toISOString().slice(0, 10)} />
+                  </Field>
+                  <Field id="ask-note" label="Note to the partner" span hint="Required to decline.">
+                    <textarea id="ask-note" name="note" rows={3} />
+                  </Field>
+                  <div className="form-actions span-2">
+                    <button className="btn btn-primary" type="submit">
+                      Record the decision →
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
             {edit && (
               <div className="pending" style={{ marginBottom: 'clamp(28px, 3cqw, 40px)' }}>
                 <h2>
@@ -138,6 +189,7 @@ export default async function K7PartnerPage({ params, searchParams }: { params: 
                   <Row k="Registered address" v={org.address ? `${org.address}, ${org.city}, ${org.state} ${org.pin}, ${org.country}` : ''} />
                   <Row k="Website" v={org.website ? <a href={org.website} rel="noreferrer" target="_blank">{org.website.replace(/^https?:\/\//, '')}</a> : ''} />
                   <Row k="K7 region" v={regions.join(', ')} />
+                  <Row k="Territory" v={territory ? <span style={{ whiteSpace: 'pre-line' }}>{territory}</span> : ''} />
                 </dl>
               </div>
             </div>
@@ -163,7 +215,7 @@ export default async function K7PartnerPage({ params, searchParams }: { params: 
                     <tbody>
                       {members.map((m) => (
                         <tr className={`row${m.status === 'disabled' ? ' is-off' : ''}`} key={m.id}>
-                          <td className="title who">
+                          <td className="title person">
                             {m.name}
                             <div className="muted">
                               {m.email}
@@ -253,27 +305,34 @@ export default async function K7PartnerPage({ params, searchParams }: { params: 
                 )}
               </p>
             </div>
-            {settings.regions.length > 0 && (
-              <div>
-                <h2>K7 region</h2>
-                <p className="hint" style={{ margin: '0 0 12px' }}>
-                  Assigned by K7; it decides the collateral and schemes the partner sees{app?.territory ? `. The application asked for: ${app.territory}` : ''}.
-                </p>
-                <form action={setRegionAction} className="form-grid" style={{ gap: 12 }}>
-                  <input type="hidden" name="partnerId" value={org.partnerId} />
-                  <Field id="region" label="Region" span select>
+            <div>
+              <h2>Region and territory</h2>
+              <p className="hint" style={{ margin: '0 0 12px' }}>
+                The K7 region is one of the settings’ list (named as the CRM names them; add more on{' '}
+                <Link className="link-u" href="/partners/portal/k7/settings?tab=programme">
+                  Settings → Programme
+                </Link>
+                ); it decides the collateral and schemes the partner sees. The territory is in words: the countries, states or cities the partner covers{app?.territory && !org.territory ? '. It starts with what the application asked for' : ''}.
+              </p>
+              <form action={setAreaAction} className="form-grid" style={{ gap: 12 }}>
+                <input type="hidden" name="partnerId" value={org.partnerId} />
+                {settings.regions.length > 0 && (
+                  <Field id="region" label="K7 region" span select>
                     <select id="region" name="region" defaultValue={org.regions[0] ?? ''} required>
                       <Options empty="Choose…" items={settings.regions.map((r) => ({ value: r.code, label: r.name }))} />
                     </select>
                   </Field>
-                  <div className="form-actions span-2">
-                    <button className="btn btn-line btn-sm" type="submit">
-                      Save the region
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
+                )}
+                <Field id="territory" label="Territory" span hint="For example: Tamil Nadu and Kerala; Karnataka (Bengaluru only); Sri Lanka.">
+                  <textarea id="territory" name="territory" rows={3} maxLength={1000} defaultValue={territory} />
+                </Field>
+                <div className="form-actions span-2">
+                  <button className="btn btn-line btn-sm" type="submit">
+                    Save
+                  </button>
+                </div>
+              </form>
+            </div>
             <div>
               <h2>Certificate waiver</h2>
               <p className="hint" style={{ margin: '0 0 12px' }}>

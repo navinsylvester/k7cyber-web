@@ -25,6 +25,8 @@ const DEAL = ['dealId', 'customer', 'partner', 'partnerId', 'value', 'closeDate'
 const APP = ['application', 'company', 'type', 'contact']
 const SCHEME = ['scheme', 'partner', 'partnerId', 'startDate', 'endDate']
 const ORG = ['partner', 'partnerId']
+const WAIVER = ['partner', 'partnerId', 'until', 'reason', 'requestedBy']
+const CLOSE = [...DEAL, 'outcome', 'close', 'reason']
 const USER = ['partner', 'partnerId', 'user', 'roles']
 const TRAINING = ['course', 'track', 'user', 'score', 'partner', 'partnerId']
 const CERT = ['certificate', 'course', 'track', 'user', 'band', 'issued', 'expires', 'verifyUrl', 'partner', 'partnerId']
@@ -42,6 +44,9 @@ export const EVENTS: readonly EventDef[] = [
   ev('org.legal-edit-declined', 'organisation', 'Legal-identity edit declined', 'partner', 'immediate', ORG, 'To the Partner Admins with K7’s note.'),
   ev('org.suspended', 'organisation', 'Organisation suspended', 'partner', 'immediate', ORG, 'To every user of the organisation, with the reason.'),
   ev('org.reinstated', 'organisation', 'Organisation reinstated', 'partner', 'immediate', ORG, 'To every user when the suspension is lifted.'),
+  ev('org.waiver-requested', 'organisation', 'Certificate waiver asked', 'k7', 'immediate', WAIVER, 'To the Channel Managers when a partner asks to register deals before it is certified.'),
+  ev('org.waiver-granted', 'organisation', 'Certificate waiver granted', 'partner', 'immediate', WAIVER, 'To the Partner Admins and whoever asked, with the date the waiver runs to.'),
+  ev('org.waiver-declined', 'organisation', 'Certificate waiver declined', 'partner', 'immediate', WAIVER, 'To the Partner Admins and whoever asked, with the Channel Manager’s reason.'),
   ev('user.invited', 'users', 'User invited', 'partner', 'immediate', USER, 'To the person a Partner Admin adds: the door and their roles.'),
   ev('user.roles-changed', 'users', 'Roles changed', 'partner', 'digest', USER, 'To the person whose roles a Partner Admin changed.'),
   ev('user.disabled', 'users', 'User disabled', 'partner', 'immediate', USER, 'To the person a Partner Admin disabled.'),
@@ -54,9 +59,12 @@ export const EVENTS: readonly EventDef[] = [
   ev('deal.info-requested', 'deals', 'Information requested', 'partner', 'immediate', DEAL, 'To the partner: what K7 needs before deciding.'),
   ev('deal.amended', 'deals', 'Deal amended by K7', 'partner', 'digest', DEAL, 'To the partner when K7 changes the value, the closure date or the customer after approval.'),
   ev('deal.note', 'deals', 'Note on a deal', 'partner', 'digest', DEAL, 'To the other side when a note or a file is added; the partner’s notes go to the approvers, K7’s to the partner.'),
-  ev('deal.extension-requested', 'deals', 'Extension requested', 'k7', 'immediate', DEAL, 'To the Deal Desk Approvers when a partner asks for the one extension.'),
+  ev('deal.extension-requested', 'deals', 'Extension requested', 'k7', 'immediate', DEAL, 'To the Deal Desk Approvers when a partner asks to protect a deal until a later date.'),
   ev('deal.extension-granted', 'deals', 'Extension granted', 'partner', 'immediate', DEAL, 'To the partner, with the new end of the protection.'),
   ev('deal.extension-declined', 'deals', 'Extension declined', 'partner', 'immediate', DEAL, 'To the partner, with K7’s reason.'),
+  ev('deal.close-reported', 'deals', 'Close reported', 'k7', 'immediate', CLOSE, 'To the Deal Desk Approvers when a partner reports a deal won or lost.'),
+  ev('deal.close-confirmed', 'deals', 'Close confirmed', 'partner', 'immediate', CLOSE, 'To the partner when K7 confirms the deal won or lost.'),
+  ev('deal.close-declined', 'deals', 'Close report sent back', 'partner', 'immediate', CLOSE, 'To the partner, with K7’s reason; the deal is approved again.'),
   ev('deal.withdrawn', 'deals', 'Deal withdrawn', 'k7', 'digest', DEAL, 'To the Deal Desk Approvers when the partner withdraws a live deal.'),
   ev('deal.protection-ending', 'deals', 'Protection ending', 'partner', 'immediate', DEAL, 'To the partner and the approvers once, the configured days before the protection ends.'),
   ev('deal.expired', 'deals', 'Protection ended', 'partner', 'immediate', DEAL, 'To the partner when the sweep expires an approved deal.'),
@@ -184,6 +192,10 @@ export const SAMPLE_VARS: Record<string, string> = {
   waitingSince: '21-10-2026 10:15',
   hours: '48',
   overdueBy: '6 h',
+  until: '31-03-2027',
+  requestedBy: 'Ravi Kumar',
+  outcome: 'won',
+  close: 'Won · ₹4,50,000 · ordered 2026-12-01 · PO 4471',
 }
 
 /* ---------- The variables the call sites supply ---------- */

@@ -7,6 +7,7 @@ import { Field, Flash, LegalChanges, OrgStateTag, Pid, Strip, TypeTag } from '@/
 import { isIndia } from '@/lib/geo'
 import { orgAudit } from '@/lib/partner/audit'
 import { listMembers } from '@/lib/partner/members'
+import { loadApplication } from '@/lib/partner/registration'
 import { PARTNER_ORG, scopedOrg } from '@/lib/partner/organisation'
 import { legalChanges } from '@/lib/partner/organisation-model'
 import { requirePartner } from '@/lib/partner/session'
@@ -32,6 +33,7 @@ export default async function OrganisationPage({ searchParams }: { searchParams:
   const [org, settings, members, trail] = await Promise.all([scopedOrg(me.scope).then((o) => o ?? me.org), getPartnerSettings(), listMembers(me.scope), orgAudit(me.scope, 8)])
   const admin = me.roles.includes('admin')
   const regionNames = settings.regions.filter((r) => org.regions.includes(r.code)).map((r) => r.name)
+  const territory = org.territory || (org.applicationId ? ((await loadApplication(org.applicationId))?.territory ?? '') : '')
   const edit = org.pendingLegalEdit
   const changes = edit ? legalChanges(org, edit) : []
   const standing = members.filter((m) => m.status !== 'disabled').length
@@ -61,7 +63,7 @@ export default async function OrganisationPage({ searchParams }: { searchParams:
           { label: 'Status', value: <OrgStateTag status={org.status} /> },
           { label: 'Partner since', value: org.createdAt ? dmy(org.createdAt) : '—' },
           { label: 'Users', value: admin ? <Link href={`${PARTNER_ORG}/users`}>{String(standing).padStart(2, '0')} active or invited</Link> : `${String(standing).padStart(2, '0')} active or invited` },
-          { label: 'Partner certificate', value: <Link href="/partners/portal/certificates">{org.certificate.status === 'valid' ? `Valid${org.certificate.until ? ` to ${dmy(org.certificate.until)}` : ''}` : org.certificate.status === 'expired' ? 'Expired' : org.certificate.status === 'revoked' ? 'Revoked' : org.waiverUntil ? `Waived to ${dmy(org.waiverUntil)}` : 'Not yet'}</Link> },
+          { label: 'Partner certificate', value: <Link href="/partners/portal/certificates">{org.certificate.status === 'valid' ? `Valid${org.certificate.until ? ` to ${dmy(org.certificate.until)}` : ''}` : org.certificate.status === 'expired' ? 'Expired' : org.certificate.status === 'revoked' ? 'Revoked' : org.waiverUntil ? `Waived to ${dmy(org.waiverUntil)}` : org.waiverRequest ? 'Waiver asked' : 'Not yet'}</Link> },
         ]}
       />
       <div className="phome">
@@ -105,6 +107,7 @@ export default async function OrganisationPage({ searchParams }: { searchParams:
                 <Row k="Registered address" v={org.address ? `${org.address}, ${org.city}, ${org.state} ${org.pin}, ${org.country}` : ''} />
                 <Row k="Website" v={org.website ? <a href={org.website} rel="noreferrer" target="_blank">{org.website.replace(/^https?:\/\//, '')}</a> : ''} />
                 <Row k="K7 region" v={regionNames.length ? `${regionNames.join(', ')} (assigned by K7)` : 'Not assigned yet'} />
+                <Row k="Territory" v={territory ? <span style={{ whiteSpace: 'pre-line' }}>{territory} (set by K7)</span> : 'Not set yet'} />
               </dl>
             </div>
           </div>

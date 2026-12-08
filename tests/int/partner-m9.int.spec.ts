@@ -48,9 +48,13 @@ describe('the deal machine, every pair (01-requirements.md §7.2)', () => {
     expect(matrix(DEAL_STATUSES, canMoveDeal)).toEqual({
       submitted: ['infoRequested', 'approved', 'rejected', 'withdrawn'],
       infoRequested: ['submitted', 'withdrawn'],
-      approved: ['extensionRequested', 'expired', 'withdrawn'],
+      approved: ['extensionRequested', 'closeReported', 'expired', 'withdrawn'],
       rejected: [],
       extensionRequested: ['approved', 'expired', 'withdrawn'],
+      // Tester round, 2026-12-07: the partner reports the close; the Deal Desk confirms (won, lost) or sends it back.
+      closeReported: ['approved', 'won', 'lost', 'expired', 'withdrawn'],
+      won: [],
+      lost: [],
       expired: [],
       withdrawn: [],
     })
@@ -60,7 +64,7 @@ describe('the deal machine, every pair (01-requirements.md §7.2)', () => {
   })
   it('the state sets partition the machine the way the queue, the conflict check and the protection need', () => {
     const closed = DEAL_STATUSES.filter(isClosedDeal)
-    expect(closed).toEqual(['rejected', 'expired', 'withdrawn'])
+    expect(closed).toEqual(['rejected', 'won', 'lost', 'expired', 'withdrawn'])
     expect([...LIVE_DEAL_STATUSES, ...closed].sort()).toEqual([...DEAL_STATUSES].sort())
     for (const s of OPEN_DEAL_STATUSES) expect(LIVE_DEAL_STATUSES).toContain(s)
     for (const s of PROTECTED_DEAL_STATUSES) expect(LIVE_DEAL_STATUSES).toContain(s)

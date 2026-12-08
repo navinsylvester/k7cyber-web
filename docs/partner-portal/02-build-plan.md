@@ -100,7 +100,8 @@ portal is imported. The CRM has no partner-programme tables of its own
 8. **Deal registration gate**: until M11 a deal needs an Approved, active organisation and an active
    user. The certificate requirement of FR-DEAL-01 is `partner-settings.deals.requireCertificate`,
    off by default, switched on after M11, with a per-organisation waiver date for the Channel Manager
-   (appendix 7).
+   (appendix 7). *Added 2026-12-07 (tester round 3, item 13):* a Partner Admin or Sales user asks for the waiver on the
+   register page (why, and until when if they know); the Channel Managers grant it with a date or decline it with a reason.
 9. **Content is edited in the Payload admin** (`/admin`) by the Marketing Admin (collateral, schemes)
    and later the Training Admin (courses): that is what "without a code release" means here, and it
    avoids building a second CMS. Partners never see `/admin`. Staff who edit content get a Payload
@@ -134,8 +135,12 @@ portal is imported. The CRM has no partner-programme tables of its own
     in batches, `$select` of the dashboard fields) and writes the snapshot onto the deal
     (`partner-deals.crm`); pages read the snapshot only and show "Last updated". Differences between
     the portal's value and the CRM's go to `partner-audit` and the CRM's value wins.
-15. **One extension per deal**, same length as the protection period, both configurable in
-    `partner-settings` (appendix 13).
+15. ~~**One extension per deal**, same length as the protection period, both configurable in
+    `partner-settings` (appendix 13).~~ *Reopened 2026-12-07 (tester round 3, item 16: a deal closing in eight months could
+    not be protected to its closure; Navin chose "extend to a date"):* the partner names the date the deal should stay
+    protected until (pre-filled with the expected closure when it falls inside the window), at most `deals.extensionDays`
+    past the current end (now the longest extension, default 180); the approver grants that date or an earlier one, or
+    declines; the partner may ask again after each decision while the deal is protected.
 16. **Schemes carry slabs** (threshold, benefit text, amount) and targets by value; eligibility is
     computed from the portal's deals whose CRM snapshot says won (`statecode` 1, `actualclosedate`
     in the window, `actualvalue`), reviewed and published by the Scheme Admin (appendix 15).
@@ -166,7 +171,8 @@ portal is imported. The CRM has no partner-programme tables of its own
 22. **A track opens to the partner roles it names** (Sales → `sales`, Technical → `technical`); a user
     learns a track when they hold one of its roles, a track that names none opens to everyone, and a
     Partner Admin without a learning role reads the organisation's progress (FR-TRN-11) but takes no
-    course. The Training Admin is a Payload user with the new `trainingEditor` role for `/admin`
+    course. *2026-12-07 (tester round 3, item 14):* nobody allocates training; the page tells an admin-only user to add the
+    Sales or Technical role to their own account, with the link. The Training Admin is a Payload user with the new `trainingEditor` role for `/admin`
     (the training collections, read-only on progress and attempts) and the portal role by work email
     for the desk, like the Marketing Admin (decision 9).
 23. **The training rules live in `partner-settings.training`** (watch share 90%, pass mark 70%, time
@@ -190,6 +196,18 @@ portal is imported. The CRM has no partner-programme tables of its own
     window a retake is recorded beside it and prints nothing. Individual certificates stand 12 months, the organisation's 12
     months, both configurable; reminders go once per threshold (60, 30) to the holder and the Partner Admins; the sweep also
     issues certificates for passes recorded before M11, so no learner is left without one.
+27. **How a deal closed is reported by the partner and confirmed by K7** (2026-12-07, tester round 3, item 17; Navin chose
+    "report, K7 confirms"): on an approved deal the partner reports *won* (order value, order date, PO number, the PO file) or
+    *lost* (why, to whom); the deal waits as *Close reported* (still protected, on the Deal Desk's queue) and the Deal Desk
+    confirms it (*Won* or *Lost*, closed, protection over) or sends it back with a reason. The portal writes nothing to the CRM
+    for it (decision 2 stands): K7 sales closes the opportunity by hand, and the dashboard and the schemes still follow the
+    CRM's state; a confirmed close stands in on the dashboard only until the CRM has been read. The sweep no longer expires an
+    approved deal whose opportunity the CRM already shows won or lost.
+28. **Supporting documents on an application and a territory in words** (2026-12-07, tester round 3, items 12 and 15): the
+    applicant attaches up to ten documents (PDF, image, Word, Excel, zip; 10 MB each) on the last step while the application
+    is a draft or sent back, and answers a clarification in words with the resubmission; the Channel Managers read both on the
+    application sheet. The applicant's territory carries onto the organisation, where the Channel Manager edits it in words
+    beside the K7 region (Navin chose "open territory field"); the region list stays the settings' CRM regions.
 ## 4. Where it lives
 ```
 src/app/(partner)/                       own root layout (site header, noindex, dynamic, partner.css)
@@ -964,3 +982,66 @@ change a line rather than write from nothing; each is either already true of the
   `/partners/portal` and `/partners`, and by curl on `/support` and `/`. Not changed (not asked): the certificate's issuer default
   and its PDF line (*K7 Computing Private Limited · … · k7computing.com/partners*), the notification signature and the
   `@k7computing.com` mail addresses.
+
+- **2026-12-07 (28)** — **Tester round 3: items 12–18** (raised on the 2026-11-20 tunnel; Navin's decisions in the session: extend
+  to a date, report-and-confirm closes, an open territory field, fix the training message; decisions 8 and 22 amended, 15
+  reopened, 27 and 28 new). (18) The users ledger's overlap was real: the person cell carried the header chip's class `who`
+  (inline-flex, nowrap), so the cell stopped being a table cell and a long address and designation ran under the role tags;
+  now `person`, on the partner's users page and the K7 people list. (14) Training is not allocated: a track opens to the
+  Sales or Technical role; the tester's account was Partner Admin only and the page told them to ask their Partner Admin. The
+  empty state now says so and links the admin to their own account. (15) `partner-orgs.territory` in words, carried from the
+  application and edited beside the K7 region on the partner's sheet (*Region and territory*); shown on both organisation
+  pages; the settings' regions hint says how to add one. (13) The waiver request: on the register page while the certificate
+  gate closes it (`requestWaiver`, `partner-orgs.waiverRequest`), *Waivers asked* on the partners ledger and the desk counts,
+  *Certificate waiver to decide* on the sheet (grant with a date, the note carried; decline with a reason); events
+  `org.waiver-requested/-granted/-declined`. (12) Supporting documents on the application (`partner-application-files`, the
+  terms step's upload and remove, the K7 sheet's list and file route, the status page's list) and the applicant's answer to a
+  clarification on the resubmission's record row. (16) Extensions to a date (`extension.until`, `extensionWindow`,
+  `extensionDateError`; `deals.extensionDays` is now the longest one extension, default 180; another request after each
+  decision). (17) The close report: `closeReported` → `won` | `lost` (or back to approved/expired), `partner-deals.close`,
+  `reportClose` / `decideClose`, events `deal.close-reported/-confirmed/-declined`; the dashboard shows a confirmed close until
+  the CRM is read; schemes still count CRM wins only; the sweep skips a deal the CRM already shows won or lost. Also: every
+  ledger's view switch wraps on a phone (the deal queue's and the partners ledger's ran off 390px); `.doc-list` joins S30's list.
+  Checked: tsc clean, lint 0 errors, partner suite 257 passed with `PARTNER_DB_TESTS=1` (new: dated extensions, the second
+  request, the close sent back and confirmed in `partner-deals-db`; the waiver rule and the document check pure), the whole int
+  suite 402 passed. Walked end to end in Chrome on a local-only `next dev -p 3100` (probe door and `AUTH_URL` for that process,
+  stopped after; the probe token cache had a stray `}` at its end since 2026-12-03, trimmed after a backup in the session
+  scratchpad): applicant *PP-TEST Round3 Systems Private Limited* (`pp-test-round3@k7computing.com`) K7PA-00042 submitted
+  04:18:36Z with a GST PDF, sent back 04:20:03Z asking for the incorporation certificate, attached and resubmitted with an answer
+  04:20:58Z, approved 04:21:23Z → **K7P-00038**, **UAT account ACC-2612-00170 created 04:21:40Z** (09:51:40 IST); territory edited
+  04:22:07Z; training message followed and Sales added to the admin's own account; waiver asked 04:23:51Z, declined 04:24:54Z,
+  asked again 04:25:44Z, granted to 2027-03-07 at 04:26:12Z; settings `deals.extensionDays` 90 → 180 on the Deals and SLA tab
+  about 04:27Z; deal **K7D-00148** (closure 2027-08-05, the tester's case) registered 04:27:31Z, approved 04:28:05Z, **UAT
+  opportunity OPP-2612-00274 created 04:28:19Z**; extension to 2027-08-05 asked 04:29:18Z and granted 04:29:54Z; reported won
+  (₹8,50,000, PO file) 04:36:36Z, confirmed 04:37:33Z (the opportunity on UAT is still open: closing it is sales' job by hand).
+  390 px in a frame: five partner pages and eight K7 pages, no horizontal scroll; light theme checked and set back to dark.
+  Served to testers: `scripts/serve.sh rebuild` 04:41:20Z → serving 04:42:32Z (build `fPPV1szhMykvN-om9JUgN`). **The testers'
+  tunnel `mines-via-lopez-stewart` has been dead since 2026-12-05 10:10:32Z** ("Tunnel not found"); the classifier refused
+  `scripts/dev-tunnel.sh down` to Claude again, so the rotation is Navin's. Not committed (Navin commits).
+- **2026-12-07 (29)** — **Testers' email for training, from course to certificate, and the walk behind it.** The email is a Claude Doc
+  (https://claude.ai/artifact/QJoJNrTQ5YgiNM8DXqqMrb): accounts, three browser windows, Parts 1–7 (build a course in the admin, the
+  Partner Admin invites a Sales and a Technical employee, watch and pass, fail-resume-pass, progress on both sides, the company
+  certificate and the deal gate, then version, inactive question, revoke and recertify, renewal, retire, disable), known limits, how to
+  report. Links carry the placeholder `TESTER-ADDRESS` until the tunnel is rotated. Seeded for the round (local only, no CRM job) at
+  06:41:51Z: **K7P-00041** *PP-TEST Academy One* (`pp-test-academy-1@k7computing.com`), **K7P-00042** *Academy Two* (`-2@`), **K7P-00043**
+  *Academy Check* (`-check@`), each VAR, approved, a Partner Admin only. Walked end to end on the testers' production build (:3000, Playwright
+  on system Chrome) with the Check company: course 44 *PP-TEST Example: Selling K7 Endpoint Security (check)* built in the admin as
+  pp-test-trainer (two MP4-link modules 72–73, questions 165–167 by hand, 168–169 by the CSV import), published; *Check Seller*
+  (`-check-sales@`) invited, watched, passed 3/3 → K7P-C-EPS6B5 06:46:35Z; *Check Engineer* (`-check-tech@`) passed the Technical course 5/5 →
+  K7P-C-5J7HDX 06:50:32Z and the rule raised K7P-O-SC2C9F; issued through the probe door on a local-only `next start -p 3100` (stopped after)
+  06:51:33Z; the deal form opened for K7P-00043; course 44 retired 06:52:28Z (gone from the learner's list, certificate kept). The check
+  certificates carry the dead tunnel host in their verify link. **Found:** a module without a playable video (reading only, or a YouTube
+  link) can never complete, so it locks the course's test (`courseStanding` counts every published module; only the player posts progress);
+  the email tells testers to give every module a video. Also seen: the course page and the K7 sheet say "10 questions" when the bank holds
+  fewer (the paper asks the whole bank). Not committed (Navin commits).
+  Later the same session, a live walk-through for Navin in his Chrome with spoken narration (speech-dispatcher, espeak) on a local-only
+  `next start` at 127.0.0.1:3100 (its own AUTH_URL, so sign-ins land back on it; stopped after): K7P-00044 *PP-TEST Academy Demo*
+  (`pp-test-academy-demo@k7computing.com`) seeded; course 45 *PP-TEST Demo: Selling K7 Endpoint Security* (module 74, questions 170–171)
+  built in the admin and published; *Asha Kumar* (`-demo-asha@`, Sales) → K7P-C-Y2XX4A 07:19:46Z, *Ravi Shankar* (`-demo-ravi@`, Technical)
+  → K7P-C-8RWKCT 07:22:47Z, K7P-O-XP5BHC issued 07:24:34Z; course 45 retired after. Seen in passing: the seeded Technical course's
+  description still says its bank is empty (it holds five questions).
+  Tunnel rotated on Navin's request: `https://commissions-traffic-potato-mass.trycloudflare.com` (07:49:29Z), testers' server restarted
+  07:49:52Z, Entra callback added about 07:53Z and the Microsoft door checked through it; the testers' email now carries this address.
+  The LiveChat trial's webhook still points at the old tunnel.
+  The LiveChat trial's `chat_deactivated` webhook was re-created for the new tunnel about 08:00Z (new secret in `.env`, old webhook
+  deleted, server restarted 08:02:53Z); the route answered 401 to a wrong secret and 200 to the new one. A real chat end to end is Navin's check.

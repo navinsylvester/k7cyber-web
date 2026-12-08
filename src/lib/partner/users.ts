@@ -2,7 +2,7 @@ import 'server-only'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
-import { toLegalEdit, type LegalEdit } from './organisation-model'
+import { toLegalEdit, toWaiverRequest, type LegalEdit, type WaiverRequest } from './organisation-model'
 import { PARTNER_ROLES, PARTNER_TYPES, type PartnerRole, type PartnerType } from './settings-model'
 
 /* Partner users and their organisations, read for sign-in and for every request's context. Nothing here is cached: a
@@ -24,9 +24,11 @@ export type PartnerOrg = {
   pin: string
   website: string
   regions: string[]
+  territory: string
   crm: { accountId: string; accountCode: string; contactId: string }
   certificate: { status: string; until: string | null }
   waiverUntil: string | null
+  waiverRequest: WaiverRequest | null
   suspendedAt: string | null
   suspendedReason: string
   pendingLegalEdit: LegalEdit | null
@@ -60,9 +62,11 @@ export const toOrg = (x: Doc): PartnerOrg => {
     pin: s(x.pin),
     website: s(x.website),
     regions: Array.isArray(x.regions) ? x.regions.map(String) : [],
+    territory: s(x.territory),
     crm: { accountId: s(crm.accountId), accountCode: s(crm.accountCode), contactId: s(crm.contactId) },
     certificate: { status: s(cert.status) || 'none', until: d(cert.until) },
     waiverUntil: d(x.waiverUntil),
+    waiverRequest: toWaiverRequest(x.waiverRequest),
     suspendedAt: d(x.suspendedAt),
     suspendedReason: s(x.suspendedReason),
     pendingLegalEdit: toLegalEdit(x.pendingLegalEdit),

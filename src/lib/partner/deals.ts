@@ -5,7 +5,7 @@ import { getPayload, type Where } from 'payload'
 import { DEAL_FILE_MAX, DEAL_FILE_MIME } from '@/collections/partner/PartnerDealFiles'
 
 import { audit, SYSTEM, type Actor } from './audit'
-import { canRequestExtension, conflictsAmong, customerKey, emailDomain, formatInr, isProtected, k7MayAmend, mayAddNote, partnerMayEdit, partnerMayWithdraw, protectionEnd, registerBlocked, toDeal, toDealFile, toProduct, validateDeal, type Conflict, type Deal, type DealFile, type DealInput, type DealLine, type Product, type ThreadEntry } from './deals-model'
+import { canRequestExtension, closeLine, conflictsAmong, customerKey, emailDomain, endOfDay, extensionDateError, formatInr, isProtected, k7MayAmend, mayAddNote, partnerMayEdit, partnerMayReportClose, partnerMayWithdraw, protectionEnd, registerBlocked, toDeal, toDealFile, toProduct, validateClose, validateDeal, type CloseInput, type Conflict, type Deal, type DealFile, type DealInput, type DealLine, type Product, type ThreadEntry } from './deals-model'
 import { nextId } from './ids'
 import { enqueueOutbox } from './mirror'
 import { notify, type Recipient } from './notify'
@@ -14,7 +14,7 @@ import { normaliseMobile, type FieldErrors } from './registration-model'
 import { orgRel, orgWhere, type OrgScope } from './scope'
 import type { K7Context, PartnerContext } from './session'
 import { getPartnerSettings } from './settings'
-import { alreadyLine, canDecideDeal, canMoveDeal, DEAL_DECISION_LABEL, DEAL_DECISION_TO, DEAL_STATUS_LABEL, dealDecisionNeedsComment, isRepeatedDealDecision, isRepeatedExtension, LIVE_DEAL_STATUSES, OPEN_DEAL_STATUSES, type DealDecision, type DealStatus } from './status'
+import { alreadyLine, canDecideDeal, canMoveDeal, CLOSED_DEAL_STATUSES, DEAL_DECISION_LABEL, DEAL_DECISION_TO, DEAL_STATUS_LABEL, DEAL_STATUSES, dealDecisionNeedsComment, isRepeatedDealDecision, isRepeatedExtension, LIVE_DEAL_STATUSES, OPEN_DEAL_STATUSES, type DealDecision, type DealStatus } from './status'
 import { loadPartnerUser, orgUsers, type PartnerUser } from './users'
 
 /* Deal registrations (01-requirements.md §7, 02-build-plan.md M4): the partner's submission with its number and attachments, the
@@ -74,14 +74,14 @@ export const loadDealById = async (id: string): Promise<Deal | null> => {
   }
 }
 
-export type DealView = 'live' | 'approved' | 'submitted' | 'infoRequested' | 'extensionRequested' | 'closed' | 'rejected' | 'expired' | 'withdrawn' | 'all'
+export type DealView = 'live' | 'approved' | 'submitted' | 'infoRequested' | 'extensionRequested' | 'closeReported' | 'closed' | 'won' | 'lost' | 'rejected' | 'expired' | 'withdrawn' | 'all'
 export type DealFilter = { view?: DealView; q?: string; productId?: string; from?: string; to?: string; min?: number; max?: number; orgId?: string; page?: number; limit?: number }
 export type DealPage = { rows: Deal[]; total: number; page: number; totalPages: number }
 
 const viewWhere = (view: DealView): Where | null => {
   if (view === 'all') return null
   if (view === 'live') return { status: { in: [...LIVE_DEAL_STATUSES] } }
-  if (view === 'closed') return { status: { in: ['rejected', 'expired', 'withdrawn'] } }
+  if (view === 'closed') return { status: { in: [...CLOSED_DEAL_STATUSES] } }
   return { status: { equals: view } }
 }
 
@@ -117,7 +117,7 @@ export const listDeals = (scope: OrgScope, f: DealFilter = {}): Promise<DealPage
 /** The approver's ledger: what waits oldest first, everything else newest first. */
 export const listDealsK7 = (f: DealFilter = {}): Promise<DealPage> => {
   const parts = filterParts(f)
-  const waiting = f.view === 'submitted' || f.view === 'extensionRequested' || f.view === 'live'
+  const waiting = f.view === 'submitted' || f.view === 'extensionRequested' || f.view === 'closeReported' || f.view === 'live'
   return page(parts.length ? { and: parts } : {}, f, waiting ? 'submittedAt' : '-updatedAt')
 }
 
@@ -132,12 +132,12 @@ const countWhere = async (where: Where): Promise<number> => {
 export const dealCounts = async (scope?: OrgScope): Promise<DealCounts> => {
   const settings = await getPartnerSettings()
   const own = (w: Where): Where => (scope ? orgWhere(scope, w) : w)
-  const statuses: DealStatus[] = ['submitted', 'infoRequested', 'approved', 'rejected', 'extensionRequested', 'expired', 'withdrawn']
-  const out = { submitted: 0, infoRequested: 0, approved: 0, rejected: 0, extensionRequested: 0, expired: 0, withdrawn: 0, open: 0, endingSoon: 0 }
+  const statuses: DealStatus[] = [...DEAL_STATUSES]
+  const out = { ...(Object.fromEntries(statuses.map((st) => [st, 0])) as Record<DealStatus, number>), open: 0, endingSoon: 0 }
   const soon = new Date(Date.now() + settings.deals.endingNoticeDays * 86400000).toISOString()
   const [counts, ending] = await Promise.all([Promise.all(statuses.map((st) => countWhere(own({ status: { equals: st } })))), countWhere(own({ and: [{ status: { equals: 'approved' } }, { protectionEnds: { less_than_equal: soon } }, { protectionEnds: { greater_than: new Date().toISOString() } }] }))])
   statuses.forEach((st, i) => (out[st] = counts[i]!))
-  out.open = out.submitted + out.extensionRequested
+  out.open = OPEN_DEAL_STATUSES.reduce((t, st) => t + out[st], 0)
   out.endingSoon = ending
   return out
 }
@@ -396,21 +396,26 @@ export const withdrawDeal = async (me: PartnerContext, dl: Deal, reason: string)
   return { ok: true, deal }
 }
 
-/** The one extension request (FR-DEAL-07, decision 15), before the protection ends. */
-export const requestExtension = async (me: PartnerContext, dl: Deal, reason: string): Promise<DealMove> => {
-  if (!canRequestExtension(dl)) return { ok: false, error: dl.extension.requestedAt ? 'One extension per deal; it has been asked for already.' : 'An extension can be asked for while the deal is approved and protected.' }
+/** An extension request (FR-DEAL-07, decision 15 as revised 2026-12-07): the partner names the date the deal should stay
+    protected until, at most the settings' days past the current end, while the deal is approved and protected. Another may be
+    asked once this one is decided. */
+export const requestExtension = async (me: PartnerContext, dl: Deal, until: string, reason: string): Promise<DealMove> => {
+  if (!canRequestExtension(dl)) return { ok: false, error: dl.status === 'extensionRequested' ? 'An extension request is already with K7.' : 'An extension can be asked for while the deal is approved and protected.' }
+  const settings = await getPartnerSettings()
+  const bad = extensionDateError(until, dl.protectionEnds!, settings.deals.extensionDays)
+  if (bad) return { ok: false, error: bad }
   if (reason.trim().length < 3) return { ok: false, error: 'Tell K7 why the deal needs more time.' }
   const now = new Date().toISOString()
   const deal = await update(dl.id, {
     status: 'extensionRequested',
-    extension: { requestedAt: now, requestedBy: me.user.name || me.user.email, reason: reason.trim(), decidedAt: null, decidedBy: '', granted: false, note: '' },
-    thread: [...threadData(dl), entryData({ kind: 'extension', side: 'partner', byName: me.user.name, byEmail: me.user.email, at: now, to: 'extensionRequested', title: 'Extension requested', text: reason.trim() })],
+    extension: { requestedAt: now, requestedBy: me.user.name || me.user.email, reason: reason.trim(), until, decidedAt: null, decidedBy: '', granted: false, note: '' },
+    thread: [...threadData(dl), entryData({ kind: 'extension', side: 'partner', byName: me.user.name, byEmail: me.user.email, at: now, to: 'extensionRequested', title: 'Extension requested', text: `Protect until ${until}. ${reason.trim()}` })],
   })
-  await audit({ actor: me.actor, object: 'partner-deals', objectId: deal.id, objectLabel: deal.dealId, action: 'deal.extension-requested', from: 'approved', to: 'extensionRequested', orgId: deal.orgId, comment: reason.trim() })
+  await audit({ actor: me.actor, object: 'partner-deals', objectId: deal.id, objectLabel: deal.dealId, action: 'deal.extension-requested', from: 'approved', to: 'extensionRequested', orgId: deal.orgId, comment: `Until ${until}. ${reason.trim()}` })
   await notify({
     event: 'deal.extension-requested', vars: dealVars(deal),
     subject: `Extension asked on deal ${deal.dealId} (${deal.orgPartnerId})`,
-    body: `${deal.orgName} asks to extend the protection on ${deal.customer.name}, which ends ${deal.protectionEnds ? deal.protectionEnds.slice(0, 10) : '—'}. Reason: ${reason.trim()}`,
+    body: `${deal.orgName} asks to protect ${deal.customer.name} until ${until}; the protection now ends ${deal.protectionEnds ? deal.protectionEnds.slice(0, 10) : '—'} and the expected closure is ${deal.closeDate.slice(0, 10)}. Reason: ${reason.trim()}`,
     href: `${K7_DEALS}/${deal.dealId}`,
     to: { kind: 'staff', role: 'dealDeskApprover' },
   })
@@ -494,15 +499,22 @@ export const amendDeal = async (dl: Deal, changes: DealChanges, note: string, me
 
 /** Grant the extension (the window grows by the settings' extension days from its current end) or decline it (the protection
     runs on as before; if it has already run out the deal expires now). */
-export const decideExtension = async (dl: Deal, grant: boolean, note: string, me: K7Context): Promise<DealMove> => {
+/** The approver's answer to an extension request: grant the date asked or an earlier one (still after the current end), or
+    decline with a reason. A request filed before dates were asked for (no `until`) may be granted up to the settings' days. */
+export const decideExtension = async (dl: Deal, grant: boolean, until: string, note: string, me: K7Context): Promise<DealMove> => {
   if (isRepeatedExtension(dl.status, dl.extension, grant)) return { ok: true, deal: dl, already: alreadyLine(grant ? 'grant' : 'decline', dl.extension.decidedBy) }
   if (dl.status !== 'extensionRequested') return { ok: false, error: 'No extension request is waiting.' }
   const text = note.trim()
   if (!grant && text.length < 3) return { ok: false, error: 'Tell the partner why not.' }
   const settings = await getPartnerSettings()
+  const day = grant ? until || dl.extension.until || '' : ''
+  if (grant && dl.protectionEnds) {
+    const bad = extensionDateError(day, dl.protectionEnds, settings.deals.extensionDays, dl.extension.until)
+    if (bad) return { ok: false, error: bad }
+  }
   const now = new Date().toISOString()
   const expiredAlready = !grant && Boolean(dl.protectionEnds) && new Date(dl.protectionEnds!).getTime() <= Date.now()
-  const protectionEnds = grant && dl.protectionEnds ? protectionEnd(dl.protectionEnds, settings.deals.extensionDays) : dl.protectionEnds
+  const protectionEnds = grant && dl.protectionEnds ? (day ? endOfDay(day) : protectionEnd(dl.protectionEnds, settings.deals.extensionDays)) : dl.protectionEnds
   const to: DealStatus = expiredAlready ? 'expired' : 'approved'
   const deal = await update(dl.id, {
     status: to,
@@ -516,6 +528,67 @@ export const decideExtension = async (dl: Deal, grant: boolean, note: string, me
     event: grant ? 'deal.extension-granted' : 'deal.extension-declined', vars: dealVars(deal),
     subject: grant ? `Deal ${deal.dealId}: protection extended` : `Deal ${deal.dealId}: extension not granted`,
     body: grant ? `${deal.customer.name} is now protected until ${protectionEnds!.slice(0, 10)}.${text ? ` ${text}` : ''}` : `K7 did not extend the protection on ${deal.customer.name}. Reason: ${text}${expiredAlready ? ' The protection period has ended.' : ` It ends ${deal.protectionEnds ? deal.protectionEnds.slice(0, 10) : '—'}.`}`,
+    href: `${PARTNER_DEALS}/${deal.dealId}`,
+    to: await partnerRecipients(deal),
+  })
+  return { ok: true, deal }
+}
+
+/* ---------- How the deal closed (tester round, 2026-12-07) ---------- */
+
+/** The partner reports the deal won (the order value and date, the PO number and file when there is one) or lost (why, and to
+    whom). The deal waits on the Deal Desk as Close reported, still protected; nothing is written to the CRM. */
+export const reportClose = async (me: PartnerContext, dl: Deal, input: CloseInput, files: DealFileInput[]): Promise<{ ok: true; deal: Deal } | { ok: false; errors: FieldErrors }> => {
+  if (!partnerMayReportClose(dl.status) || !canMoveDeal(dl.status, 'closeReported')) return { ok: false, errors: { outcome: dl.status === 'extensionRequested' ? 'An extension request is with K7; report the close once it is decided.' : `A deal that is ${DEAL_STATUS_LABEL[dl.status].toLowerCase()} cannot be reported closed.` } }
+  const c: CloseInput = { outcome: input.outcome, orderValue: input.outcome === 'won' ? input.orderValue : null, orderDate: input.outcome === 'won' ? input.orderDate.trim() : '', poNumber: input.outcome === 'won' ? input.poNumber.trim() : '', reason: input.reason.trim(), lostTo: input.outcome === 'lost' ? input.lostTo.trim() : '' }
+  const errors = validateClose(c)
+  if (Object.keys(errors).length) return { ok: false, errors }
+  const now = new Date().toISOString()
+  const who = me.user.name || me.user.email
+  const fileIds = files.length ? await addFiles(dl.id, dl.orgId, files, who) : []
+  const line = closeLine({ ...c, outcome: c.outcome as 'won' | 'lost' })
+  const text = [line, c.outcome === 'won' && c.reason ? c.reason : ''].filter(Boolean).join('\n')
+  const deal = await update(dl.id, {
+    status: 'closeReported',
+    close: { outcome: c.outcome, reportedAt: now, reportedBy: who, orderValue: c.orderValue, orderDate: c.orderDate || null, poNumber: c.poNumber, reason: c.reason, lostTo: c.lostTo, decidedAt: null, decidedBy: '', confirmed: false, note: '' },
+    thread: [...threadData(dl), entryData({ kind: 'close', side: 'partner', byName: me.user.name, byEmail: me.user.email, at: now, to: 'closeReported', title: c.outcome === 'won' ? 'Reported won' : 'Reported lost', text, fileIds })],
+  })
+  await audit({ actor: me.actor, object: 'partner-deals', objectId: deal.id, objectLabel: deal.dealId, action: 'deal.close-reported', from: dl.status, to: 'closeReported', orgId: deal.orgId, comment: line })
+  await notify({
+    event: 'deal.close-reported', vars: { ...dealVars(deal), outcome: c.outcome === 'won' ? 'won' : 'lost', close: line },
+    subject: `Deal ${deal.dealId} (${deal.orgPartnerId}) reported ${c.outcome}`,
+    body: `${deal.orgName} reports ${deal.customer.name} ${c.outcome}: ${line}.${deal.crm.opportunityNo ? ` Confirm it, and record it on ${deal.crm.opportunityNo} in the CRM.` : ' Confirm it on the deal.'}`,
+    href: `${K7_DEALS}/${deal.dealId}`,
+    to: { kind: 'staff', role: 'dealDeskApprover' },
+  })
+  return { ok: true, deal }
+}
+
+/** The Deal Desk's answer to a close report: confirm (the deal closes as won or lost; the protection ends) or send it back with a
+    reason (approved again, or expired when the window has run out meanwhile). The CRM is closed by sales, by hand. */
+export const decideClose = async (dl: Deal, confirm: boolean, note: string, me: K7Context): Promise<DealMove> => {
+  const text = note.trim()
+  if (dl.status !== 'closeReported') {
+    if (dl.close.decidedAt && dl.close.confirmed === confirm && (confirm ? dl.status === 'won' || dl.status === 'lost' : true)) return { ok: true, deal: dl, already: alreadyLine(confirm ? 'confirm' : 'decline', dl.close.decidedBy) }
+    return { ok: false, error: 'No close report is waiting.' }
+  }
+  if (!confirm && text.length < 3) return { ok: false, error: 'Tell the partner why it goes back.' }
+  const outcome = dl.close.outcome === 'lost' ? 'lost' : 'won'
+  const ended = Boolean(dl.protectionEnds) && new Date(dl.protectionEnds!).getTime() <= Date.now()
+  const to: DealStatus = confirm ? outcome : ended ? 'expired' : 'approved'
+  const now = new Date().toISOString()
+  const line = closeLine(dl.close)
+  const deal = await update(dl.id, {
+    status: to,
+    ...(confirm ? { decidedAt: now } : {}),
+    close: { ...dl.close, orderDate: dl.close.orderDate || null, decidedAt: now, decidedBy: me.name || me.email, confirmed: confirm, note: text },
+    thread: [...threadData(dl), entryData({ kind: 'close', side: 'k7', byName: me.name, byEmail: me.email, at: now, to, title: confirm ? `Confirmed ${outcome}` : 'Close report sent back', text: confirm ? [line, text].filter(Boolean).join('\n') : text })],
+  })
+  await audit({ actor: me.actor, object: 'partner-deals', objectId: deal.id, objectLabel: deal.dealId, action: confirm ? 'deal.close-confirmed' : 'deal.close-declined', from: 'closeReported', to, orgId: deal.orgId, comment: confirm ? [line, text].filter(Boolean).join('. ') : text })
+  await notify({
+    event: confirm ? 'deal.close-confirmed' : 'deal.close-declined', vars: { ...dealVars(deal), outcome, close: line, reason: text },
+    subject: confirm ? `Deal ${deal.dealId}: closed as ${outcome}` : `Deal ${deal.dealId}: close report sent back`,
+    body: confirm ? `K7 confirmed ${deal.customer.name} as ${outcome}: ${line}.${text ? ` ${text}` : ''}` : `K7 sent back your report on ${deal.customer.name}. ${text}${to === 'expired' ? ' The protection period has ended.' : ` The deal stays approved and protected until ${deal.protectionEnds ? deal.protectionEnds.slice(0, 10) : '—'}.`}`,
     href: `${PARTNER_DEALS}/${deal.dealId}`,
     to: await partnerRecipients(deal),
   })
@@ -536,6 +609,9 @@ export const sweepDeals = async (now = new Date()): Promise<SweepResult> => {
   const past = await payload.find({ collection: 'partner-deals', where: { and: [{ status: { equals: 'approved' } }, { protectionEnds: { less_than_equal: iso } }] }, limit: 200, depth: 1, overrideAccess: true })
   for (const doc of past.docs as unknown as Doc[]) {
     const dl = toDeal(doc)
+    // The CRM has closed the opportunity already: the registration is not "expired, register again"; the partner reports the
+    // close and the Deal Desk confirms it (tester round, 2026-12-07).
+    if (dl.crm.snapshot.statecode === 1 || dl.crm.snapshot.statecode === 2) continue
     try {
       const deal = await update(dl.id, { status: 'expired', thread: [...threadData(dl), entryData({ kind: 'system', side: 'system', byName: 'Portal', byEmail: '', at: iso, to: 'expired', title: 'Protection ended', text: `The protection period ended on ${dl.protectionEnds!.slice(0, 10)} without an extension.` })] })
       await audit({ actor: SYSTEM, object: 'partner-deals', objectId: deal.id, objectLabel: deal.dealId, action: 'deal.expired', from: 'approved', to: 'expired', orgId: deal.orgId })
@@ -552,7 +628,7 @@ export const sweepDeals = async (now = new Date()): Promise<SweepResult> => {
     try {
       const deal = await update(dl.id, { endingNoticeAt: iso })
       const when = dl.protectionEnds!.slice(0, 10)
-      await notify({ event: 'deal.protection-ending', vars: dealVars(deal), subject: `Deal ${deal.dealId}: protection ends ${when}`, body: `The protection on ${deal.customer.name} ends on ${when}.${dl.extension.requestedAt ? '' : ' You may ask for one extension before then.'}`, href: `${PARTNER_DEALS}/${deal.dealId}`, to: await partnerRecipients(deal) })
+      await notify({ event: 'deal.protection-ending', vars: dealVars(deal), subject: `Deal ${deal.dealId}: protection ends ${when}`, body: `The protection on ${deal.customer.name} ends on ${when}. You may ask K7 to extend it before then, or report how the deal closed.`, href: `${PARTNER_DEALS}/${deal.dealId}`, to: await partnerRecipients(deal) })
       await notify({ event: 'deal.protection-ending', vars: dealVars(deal), subject: `Deal ${deal.dealId} (${deal.orgPartnerId}): protection ends ${when}`, body: `${deal.orgName}'s registration for ${deal.customer.name} ends its protection on ${when}.`, href: `${K7_DEALS}/${deal.dealId}`, to: { kind: 'staff', role: 'dealDeskApprover' } })
       r.noticed.push(deal.dealId)
     } catch (e) {

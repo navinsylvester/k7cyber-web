@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { canMoveUser, isStandingAdmin, legalChanges, memberChangeError, memberRemoveError, normaliseLegal, reenabledStatus, toLegalEdit, validateDetails, validateLegal, validateMember } from '@/lib/partner/organisation-model'
+import { canMoveUser, isStandingAdmin, legalChanges, mayAskWaiver, memberChangeError, memberRemoveError, normaliseLegal, reenabledStatus, toLegalEdit, toWaiverRequest, validateDetails, validateLegal, validateMember, waiverAskBlocked } from '@/lib/partner/organisation-model'
+import { applicationFileProblem, replyText } from '@/lib/partner/registration-model'
 
 /* The organisation and its people without a tenant (docs/partner-portal/04-portal-guide.md M3): what a Partner Admin may change
    at once and what waits for K7 (FR-REG-07), the user status machine, and the rules that keep an organisation from locking
@@ -78,5 +79,48 @@ describe('the people', () => {
     expect(memberRemoveError(admin, sales, [admin, sales])).toBeNull()
     expect(memberRemoveError(sales, admin, [admin, sales])).toMatch(/at least one Partner Admin/)
     expect(memberRemoveError(invitedAdmin, admin, [admin, sales, invitedAdmin])).toBeNull()
+  })
+})
+
+describe('asking for a certificate waiver (tester round, 2026-12-07)', () => {
+  const today = '2026-12-07'
+  const base = { gateOn: true, certified: false, waiverUntil: null as string | null, request: null as ReturnType<typeof toWaiverRequest>, roles: ['admin'] }
+  it('lets a Partner Admin or Sales user ask while the gate is closed to them, once at a time', () => {
+    expect(waiverAskBlocked(base, '', 'A tender closes on 20 December.', today)).toBeNull()
+    expect(waiverAskBlocked({ ...base, roles: ['sales'] }, '2027-03-31', 'Tender.', today)).toBeNull()
+    expect(waiverAskBlocked({ ...base, roles: ['technical'] }, '', 'Tender.', today)).toMatch(/Partner Admin or a Sales user/)
+    expect(waiverAskBlocked({ ...base, gateOn: false }, '', 'Tender.', today)).toMatch(/nothing to waive/)
+    expect(waiverAskBlocked({ ...base, certified: true }, '', 'Tender.', today)).toMatch(/certified/)
+    const request = toWaiverRequest({ at: '2026-12-06T10:00:00.000Z', byName: 'Asha', byEmail: 'asha@x.in', until: '2027-03-31', reason: 'Tender' })
+    expect(request).toEqual({ at: '2026-12-06T10:00:00.000Z', byName: 'Asha', byEmail: 'asha@x.in', until: '2027-03-31', reason: 'Tender' })
+    expect(waiverAskBlocked({ ...base, request }, '', 'Again.', today)).toMatch(/is with K7/)
+    expect(toWaiverRequest(null)).toBeNull()
+    expect(toWaiverRequest({ reason: 'no time' })).toBeNull()
+  })
+  it('checks the date and the reason, and lets a running waiver be extended only near its end', () => {
+    expect(waiverAskBlocked(base, '2026-12-07', 'Tender.', today)).toMatch(/after today/)
+    expect(waiverAskBlocked(base, '31-03-2027', 'Tender.', today)).toMatch(/like 2027-03-31/)
+    expect(waiverAskBlocked(base, '', 'no', today)).toMatch(/why/)
+    expect(waiverAskBlocked({ ...base, waiverUntil: '2027-03-31' }, '', 'Longer.', today)).toMatch(/ask again within 30 days/)
+    expect(waiverAskBlocked({ ...base, waiverUntil: '2026-12-20' }, '2026-12-15', 'Longer.', today)).toMatch(/later date/)
+    expect(waiverAskBlocked({ ...base, waiverUntil: '2026-12-20' }, '2027-02-28', 'Longer.', today)).toBeNull()
+    expect(mayAskWaiver(base, today)).toBe(true)
+    expect(mayAskWaiver({ ...base, gateOn: false }, today)).toBe(false)
+  })
+})
+
+describe('supporting documents on an application (tester round, 2026-12-07)', () => {
+  const MB = 1024 * 1024
+  it('takes PDFs, images, Word, Excel and zip up to the cap', () => {
+    expect(applicationFileProblem({ name: 'incorporation.pdf', mime: 'application/pdf', size: 2 * MB }, 10 * MB)).toBeNull()
+    expect(applicationFileProblem({ name: 'gst.jpg', mime: 'image/jpeg', size: MB }, 10 * MB)).toBeNull()
+    expect(applicationFileProblem({ name: 'profile.docx', mime: '', size: MB }, 10 * MB)).toBeNull()
+    expect(applicationFileProblem({ name: 'big.pdf', mime: 'application/pdf', size: 11 * MB }, 10 * MB)).toMatch(/over 10 MB/)
+    expect(applicationFileProblem({ name: 'run.exe', mime: 'application/x-msdownload', size: MB }, 10 * MB)).toMatch(/a PDF/)
+    expect(applicationFileProblem({ name: 'empty.pdf', mime: 'application/pdf', size: 0 }, 10 * MB)).toMatch(/empty/)
+  })
+  it('keeps the answer to a clarification short and tidy', () => {
+    expect(replyText('  Attached the certificate.\r\n  ')).toBe('Attached the certificate.')
+    expect(replyText('x'.repeat(3000))).toHaveLength(2000)
   })
 })

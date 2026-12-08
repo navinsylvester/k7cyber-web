@@ -4,11 +4,11 @@ import React from 'react'
 
 import { ApplicationSummary } from '@/components/partner/Join'
 import { Aid, AppStateTag, Flash, Strip } from '@/components/partner/Parts'
-import { clarificationNote, findByNumber, JOIN } from '@/lib/partner/registration'
+import { applicationFiles, clarificationNote, findByNumber, JOIN } from '@/lib/partner/registration'
 import { rejectionNote } from '@/lib/partner/registration-model'
 import { getPartnerSettings, PARTNER_TYPE_LABEL } from '@/lib/partner/settings'
 import { APPLICATION_STATUS_HINT } from '@/lib/partner/status'
-import { dmy, dmyHm } from '@/lib/support/format'
+import { bytes, dmy, dmyHm } from '@/lib/support/format'
 
 import { resumeApplication } from '../actions'
 
@@ -36,7 +36,7 @@ export default async function JoinStatusPage({ searchParams }: { searchParams: P
       </section>
     )
   }
-  const settings = await getPartnerSettings()
+  const [settings, docs] = await Promise.all([getPartnerSettings(), applicationFiles(app.id)])
   const regions = settings.regions.filter((r) => app.regions.includes(r.code)).map((r) => r.name)
   const note = app.status === 'clarification' ? clarificationNote(app) : app.status === 'rejected' ? rejectionNote(app) : null
   const shown = app.decisions.filter((d) => d.to !== 'underReview' || d.comment)
@@ -79,7 +79,26 @@ export default async function JoinStatusPage({ searchParams }: { searchParams: P
         </Flash>
       )}
       <div className="phome">
-        <ApplicationSummary app={app} regions={regions} />
+        <div>
+          <ApplicationSummary app={app} regions={regions} />
+          <div className="app-docs">
+            <h2 className="sub-head">Supporting documents</h2>
+            {docs.length ? (
+              <ol className="doc-list">
+                {docs.map((d) => (
+                  <li key={d.id}>
+                    <span className="tag">
+                      {d.name} <span className="muted">{bytes(d.size)}</span>
+                    </span>
+                    {d.label && <span className="hint">{d.label}</span>}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="hint">None attached.{app.status === 'clarification' ? ' If K7 asked for a document, choose Edit and resubmit and attach it on the last step.' : ''}</p>
+            )}
+          </div>
+        </div>
         <aside className="ws-side">
           <div>
             <h2>Record</h2>

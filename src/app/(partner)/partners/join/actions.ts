@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 
 import { currentDraft, JOIN_COOKIE, JOIN_DEVCODE_COOKIE, JOIN_OTP_COOKIE, JOIN_PATH } from '@/lib/partner/join'
 import { OTP_TTL_SECONDS, canSend, canSendFrom, clientKey, issueOtp, normaliseEmail, verifyOtp } from '@/lib/partner/otp'
-import { createDraft, editable, findByNumber, JOIN, markVerified, saveDetails, saveType, submitApplication } from '@/lib/partner/registration'
+import { addApplicationFiles, createDraft, editable, findByNumber, JOIN, markVerified, removeApplicationFile, saveDetails, saveType, submitApplication, type UploadedDoc } from '@/lib/partner/registration'
 import { canonicalCountry, canonicalState } from '@/lib/geo'
 import { EMPTY_COMPANY, indianIds, isMobile, isPartnerType, normaliseMobile, validateCompany, validateContact, validateTerritory, type Company, type SizeBand, type TurnoverBand } from '@/lib/partner/registration-model'
 import { getPartnerSettings } from '@/lib/partner/settings'
@@ -148,7 +148,7 @@ export async function submitApplicationAction(form: FormData): Promise<void> {
   const app = await requireEditable()
   const settings = await getPartnerSettings()
   if (form.get('accept') !== '1') withErrors(`${JOIN}/terms`, { accept: 'Tick the box to accept the programme terms.' })
-  const r = await submitApplication(app, settings.terms.version)
+  const r = await submitApplication(app, settings.terms.version, String(form.get('reply') ?? ''))
   if (!r.ok) {
     const first = Object.values(r.errors)[0] ?? 'Something is missing.'
     if (r.errors.emailVerified) redirect(`${JOIN}/company?e.contactEmail=${encodeURIComponent('Verify the contact email first.')}`)
@@ -158,6 +158,27 @@ export async function submitApplicationAction(form: FormData): Promise<void> {
   const jar = await cookies()
   jar.delete(JOIN_COOKIE)
   redirect(`${JOIN}/submitted?a=${encodeURIComponent(r.app.number)}&k=${encodeURIComponent(r.app.resumeKey)}`)
+}
+
+/** Step 4's supporting documents (tester round, 2026-12-07): the certificate of incorporation, the GST registration, whatever
+    K7 asked for; attached while the application is a draft or sent back, listed back on the same page. */
+export async function addDocumentsAction(form: FormData): Promise<void> {
+  const app = await requireEditable()
+  const files: UploadedDoc[] = []
+  for (const v of form.getAll('files')) {
+    if (!(v instanceof File) || v.size === 0) continue
+    files.push({ name: v.name, mime: v.type || 'application/octet-stream', bytes: Buffer.from(await v.arrayBuffer()) })
+  }
+  const r = await addApplicationFiles(app, files, f(form, 'label'))
+  if (!r.ok) withErrors(`${JOIN}/terms`, { docs: r.error })
+  redirect(`${JOIN}/terms?docs=${r.ok ? r.added : 0}#documents`)
+}
+
+export async function removeDocumentAction(form: FormData): Promise<void> {
+  const app = await requireEditable()
+  const r = await removeApplicationFile(app, f(form, 'fileId'))
+  if (!r.ok) withErrors(`${JOIN}/terms`, { docs: r.error })
+  redirect(`${JOIN}/terms?removed=1#documents`)
 }
 
 /** From the status page after a clarification request: the emailed link's key becomes the join cookie and the steps reopen. */

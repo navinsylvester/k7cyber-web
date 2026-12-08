@@ -91,7 +91,7 @@ export const DEFAULT_PARTNER_SETTINGS: PartnerSettings = {
   partnerTypes: ['distributor', 'integrationPartner', 'var'],
   regions: [],
   terms: { version: '2026-10', url: '' },
-  deals: { protectionDays: 90, extensionDays: 90, approvalSlaHours: 48, endingNoticeDays: 14, requireCertificate: false, conflictCheckCrm: false },
+  deals: { protectionDays: 90, extensionDays: 180, approvalSlaHours: 48, endingNoticeDays: 14, requireCertificate: false, conflictCheckCrm: false },
   crm: { enabled: false, ownerRule: 'approver', ownerId: '', enquirySource: 1, productCategory: 36, accountNamePattern: '{customer}-Fresh-{product}', syncMinutes: 60, features: { ...DEFAULT_CRM_FEATURES } },
   notify: { emailEnabled: true, mailFrom: 'K7 Partner Programme <partners@k7computing.com>', bellRetentionDays: 180, signature: 'K7 Partner Programme\nK7 Computing Pvt Ltd' },
   sla: DEFAULT_SLA_SETTINGS,

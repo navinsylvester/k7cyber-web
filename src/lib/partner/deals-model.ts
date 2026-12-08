@@ -1,6 +1,6 @@
 import { isEmailAddress, isMobile, normaliseMobile, type FieldErrors } from './registration-model'
 import type { PartnerType } from './settings-model'
-import { DEAL_STATUSES, LIVE_DEAL_STATUSES, type DealStatus } from './status'
+import { DEAL_STATUSES, isProtectedStatus, LIVE_DEAL_STATUSES, type DealStatus } from './status'
 
 /* The deal registration as the code reads it (01-requirements.md §7, 02-build-plan.md M4), pure and tested without a tenant:
    the form's validation (FR-DEAL-02, FR-DEAL-03), the gate (decision 8), the protection maths (FR-DEAL-06, FR-DEAL-07, decision
@@ -28,12 +28,22 @@ export type DealLine = { productId: string; name: string; sku: string; quantity:
 export type DealCustomer = { name: string; industry: string; city: string; state: string; contactName: string; designation: string; email: string; phone: string }
 export type Person = { userId: string; name: string; email: string }
 
-export type ThreadKind = 'submitted' | 'decision' | 'note' | 'extension' | 'amendment' | 'system'
+export type ThreadKind = 'submitted' | 'decision' | 'note' | 'extension' | 'close' | 'amendment' | 'system'
+export const THREAD_KINDS: readonly ThreadKind[] = ['submitted', 'decision', 'note', 'extension', 'close', 'amendment', 'system']
 export type DealFile = { id: string; name: string; mime: string; size: number }
 export type ThreadEntry = { kind: ThreadKind; side: 'partner' | 'k7' | 'system'; byName: string; byEmail: string; at: string; to: DealStatus | ''; title: string; text: string; files: DealFile[] }
 
-export type Extension = { requestedAt: string | null; requestedBy: string; reason: string; decidedAt: string | null; decidedBy: string; granted: boolean; note: string }
-export const EMPTY_EXTENSION: Extension = { requestedAt: null, requestedBy: '', reason: '', decidedAt: null, decidedBy: '', granted: false, note: '' }
+/** The latest extension request (FR-DEAL-07): the date the partner asked to be protected until and K7's answer. Earlier
+    requests live on in the thread and the audit; a deal may be extended more than once (tester round, 2026-12-07). */
+export type Extension = { requestedAt: string | null; requestedBy: string; reason: string; until: string | null; decidedAt: string | null; decidedBy: string; granted: boolean; note: string }
+export const EMPTY_EXTENSION: Extension = { requestedAt: null, requestedBy: '', reason: '', until: null, decidedAt: null, decidedBy: '', granted: false, note: '' }
+
+/** How the partner says the deal closed (tester round, 2026-12-07): won with the order, or lost with the reason; K7's Deal Desk
+    confirms or sends it back. The CRM's own state still decides the dashboard and the schemes. */
+export type CloseOutcome = 'won' | 'lost'
+export type CloseReport = { outcome: CloseOutcome | ''; reportedAt: string | null; reportedBy: string; orderValue: number | null; orderDate: string; poNumber: string; reason: string; lostTo: string; decidedAt: string | null; decidedBy: string; confirmed: boolean; note: string }
+export const EMPTY_CLOSE: CloseReport = { outcome: '', reportedAt: null, reportedBy: '', orderValue: null, orderDate: '', poNumber: '', reason: '', lostTo: '', decidedAt: null, decidedBy: '', confirmed: false, note: '' }
+export type CloseInput = { outcome: string; orderValue: number | null; orderDate: string; poNumber: string; reason: string; lostTo: string }
 
 /** A possible conflict with another portal deal: what matched, and whose it is (shown to the approver only, FR-DEAL-04). */
 export type Conflict = { dealId: string; rowId: string; orgPartnerId: string; orgName: string; status: DealStatus; customerName: string; protectionEnds: string | null; matchedOn: ('name' | 'domain' | 'email')[] }
@@ -86,6 +96,7 @@ export type Deal = {
   protectionEnds: string | null
   endingNoticeAt: string | null
   extension: Extension
+  close: CloseReport
   conflicts: Conflict[]
   crm: DealCrm
   createdAt: string
@@ -164,12 +175,16 @@ export const registerBlocked = (org: GateOrg, user: GateUser, requireCertificate
   if (org.status !== 'approved') return 'The organisation is suspended.'
   if (user.status !== 'active') return 'Your user is not active.'
   if (!user.roles.includes('admin') && !user.roles.includes('sales')) return 'Deals are registered by Partner Admins and Sales users.'
-  if (requireCertificate) {
-    const certified = org.certificate.status === 'valid' && (!org.certificate.until || org.certificate.until.slice(0, 10) >= today)
-    const waived = Boolean(org.waiverUntil && org.waiverUntil.slice(0, 10) >= today)
-    if (!certified && !waived) return 'Deal registration needs a valid partner certificate. Ask your Channel Manager about a waiver until your organisation is certified.'
-  }
+  if (certificateGateCloses(org, requireCertificate, today)) return 'Deal registration needs a valid partner certificate. Until your organisation is certified, ask K7 for a waiver.'
   return null
+}
+
+/** The certificate gate alone: on, and the organisation holds neither a valid certificate nor a waiver running today. */
+export const certificateGateCloses = (org: Pick<GateOrg, 'certificate' | 'waiverUntil'>, requireCertificate: boolean, today = new Date().toISOString().slice(0, 10)): boolean => {
+  if (!requireCertificate) return false
+  const certified = org.certificate.status === 'valid' && (!org.certificate.until || org.certificate.until.slice(0, 10) >= today)
+  const waived = Boolean(org.waiverUntil && org.waiverUntil.slice(0, 10) >= today)
+  return !certified && !waived
 }
 
 /* ---------- Protection (FR-DEAL-06, FR-DEAL-07, decision 15) ---------- */
@@ -194,11 +209,68 @@ export const protectionShare = (approvedAt: string | null, ends: string | null, 
   return Math.min(1, Math.max(0, (now.getTime() - a) / (e - a)))
 }
 
-/** Whether the partner may ask for the extension now: approved, inside the window, none asked before (one per deal). */
-export const canRequestExtension = (d: Pick<Deal, 'status' | 'protectionEnds' | 'extension'>, now = new Date()): boolean =>
-  d.status === 'approved' && Boolean(d.protectionEnds) && new Date(d.protectionEnds!).getTime() > now.getTime() && !d.extension.requestedAt
+/** Whether the partner may ask for an extension now: approved and inside the window. Nothing else waits on K7 while the deal
+    is approved, so a second request comes only after the first is decided (tester round, 2026-12-07: no longer one per deal). */
+export const canRequestExtension = (d: Pick<Deal, 'status' | 'protectionEnds'>, now = new Date()): boolean => d.status === 'approved' && Boolean(d.protectionEnds) && new Date(d.protectionEnds!).getTime() > now.getTime()
 
-export const isProtected = (d: Pick<Deal, 'status' | 'protectionEnds'>, now = new Date()): boolean => (d.status === 'approved' || d.status === 'extensionRequested') && Boolean(d.protectionEnds) && new Date(d.protectionEnds!).getTime() > now.getTime()
+export const isProtected = (d: Pick<Deal, 'status' | 'protectionEnds'>, now = new Date()): boolean => isProtectedStatus(d.status) && Boolean(d.protectionEnds) && new Date(d.protectionEnds!).getTime() > now.getTime()
+
+const ymd = (iso: string): string => iso.slice(0, 10)
+const addDays = (day: string, n: number): string => new Date(Date.parse(`${day}T00:00:00.000Z`) + n * DAY).toISOString().slice(0, 10)
+
+/** The protection end for a chosen day: the end of that day (UTC), the same convention as `protectionEnd`. */
+export const endOfDay = (day: string): string => `${day}T23:59:59.000Z`
+
+/** The dates an extension may ask for (tester round, 2026-12-07): from the day after the current end to `maxDays` past it. The
+    form starts at the expected closure when that falls inside the window and later than the end, else 30 days on. */
+export const extensionWindow = (currentEnd: string, closeDate: string, maxDays: number): { min: string; max: string; suggested: string } => {
+  const end = ymd(currentEnd)
+  const min = addDays(end, 1)
+  const max = addDays(end, Math.max(1, Math.round(maxDays)))
+  const close = isoDate(closeDate.slice(0, 10)) ? closeDate.slice(0, 10) : ''
+  const suggested = close && close > end ? (close < max ? close : max) : addDays(end, Math.min(30, Math.max(1, Math.round(maxDays))))
+  return { min, max, suggested }
+}
+
+/** Why a requested or granted date is refused, or null. `upTo` narrows the window further (the approver grants at most what
+    was asked). */
+export const extensionDateError = (day: string, currentEnd: string, maxDays: number, upTo?: string | null): string | null => {
+  if (!isoDate(day)) return 'The date to protect the deal until.'
+  const w = extensionWindow(currentEnd, '', maxDays)
+  if (day < w.min) return `The date must be after the current end, ${ymd(currentEnd)}.`
+  if (day > w.max) return `One extension reaches at most ${Math.round(maxDays)} days past the current end, to ${w.max}.`
+  if (upTo && isoDate(upTo) && day > upTo) return `The partner asked for ${upTo}; grant that date or an earlier one.`
+  return null
+}
+
+/** How many extensions K7 has granted on the deal, from the thread. */
+export const extensionsGranted = (d: Pick<Deal, 'thread'>): number => d.thread.filter((t) => t.kind === 'extension' && t.side === 'k7' && t.title === 'Extension granted').length
+
+/** The partner may report how the deal closed while it is approved (not while an extension waits: K7 decides that first). */
+export const partnerMayReportClose = (status: DealStatus): boolean => status === 'approved'
+
+/** The close report's checks: a win needs the order value and the order date (not in the future), a loss its reason. */
+export const validateClose = (c: CloseInput, today = new Date().toISOString().slice(0, 10)): FieldErrors => {
+  const e: FieldErrors = {}
+  if (c.outcome !== 'won' && c.outcome !== 'lost') {
+    e.outcome = 'Won or lost.'
+    return e
+  }
+  if (c.outcome === 'won') {
+    if (c.orderValue === null || !Number.isFinite(c.orderValue) || c.orderValue <= 0) e.orderValue = 'The order value in rupees.'
+    else if (c.orderValue > 1_000_000_000_000) e.orderValue = 'That value is too large.'
+    if (!isoDate(c.orderDate)) e.orderDate = 'The date of the order.'
+    else if (c.orderDate > today) e.orderDate = 'The order date cannot be in the future.'
+    if (c.poNumber.length > 80) e.poNumber = 'At most 80 characters.'
+  } else if (c.reason.trim().length < 3) e.reason = 'Why the customer did not buy.'
+  return e
+}
+
+/** One line for the thread and the notices: "Won · ₹4,50,000 · ordered 2026-12-01 · PO 4471" or "Lost · to Quick Heal · budget cut". */
+export const closeLine = (c: Pick<CloseReport, 'outcome' | 'orderValue' | 'orderDate' | 'poNumber' | 'reason' | 'lostTo'>): string =>
+  c.outcome === 'won'
+    ? ['Won', c.orderValue !== null ? formatInr(c.orderValue) : '', c.orderDate ? `ordered ${c.orderDate.slice(0, 10)}` : '', c.poNumber ? (/^po\b/i.test(c.poNumber) ? c.poNumber : `PO ${c.poNumber}`) : ''].filter(Boolean).join(' · ')
+    : ['Lost', c.lostTo ? `to ${c.lostTo}` : '', c.reason].filter(Boolean).join(' · ')
 
 /** The partner may edit the registration only while K7 has asked for information (FR-DEAL-09). */
 export const partnerMayEdit = (status: DealStatus): boolean => status === 'infoRequested'
@@ -207,7 +279,7 @@ export const mayAddNote = (status: DealStatus): boolean => (LIVE_DEAL_STATUSES a
 /** The partner may withdraw anything that is not already closed. */
 export const partnerMayWithdraw = (status: DealStatus): boolean => (LIVE_DEAL_STATUSES as readonly string[]).includes(status)
 /** K7 may amend the value, the close date or the customer name while the deal is approved (FR-DEAL-09). */
-export const k7MayAmend = (status: DealStatus): boolean => status === 'approved' || status === 'extensionRequested'
+export const k7MayAmend = (status: DealStatus): boolean => status === 'approved' || status === 'extensionRequested' || status === 'closeReported'
 
 /* ---------- The conflict check (FR-DEAL-04) ---------- */
 
@@ -241,7 +313,7 @@ export type ConflictCandidate = Pick<Deal, 'id' | 'dealId' | 'status' | 'orgPart
 export const conflictWith = (subject: ConflictSubject, c: ConflictCandidate, now = new Date()): Conflict | null => {
   if (subject.id && c.id === subject.id) return null
   if (!(LIVE_DEAL_STATUSES as readonly string[]).includes(c.status)) return null
-  if ((c.status === 'approved' || c.status === 'extensionRequested') && c.protectionEnds && new Date(c.protectionEnds).getTime() <= now.getTime()) return null
+  if (isProtectedStatus(c.status) && c.protectionEnds && new Date(c.protectionEnds).getTime() <= now.getTime()) return null
   const matchedOn: Conflict['matchedOn'] = []
   if (subject.customerKey && c.customerKey === subject.customerKey) matchedOn.push('name')
   if (subject.emailDomain && c.emailDomain === subject.emailDomain) matchedOn.push('domain')
@@ -464,6 +536,7 @@ export const toDeal = (x: Raw): Deal => {
   const rb = (x.registeredBy ?? {}) as Raw
   const rs = (x.reseller ?? {}) as Raw
   const ex = (x.extension ?? {}) as Raw
+  const cl = (x.close ?? {}) as Raw
   const crm = (x.crm ?? {}) as Raw
   return {
     id: s(x.id),
@@ -486,7 +559,7 @@ export const toDeal = (x: Raw): Deal => {
     notes: s(x.notes),
     thread: Array.isArray(x.thread)
       ? (x.thread as Raw[]).map((t) => ({
-          kind: (['submitted', 'decision', 'note', 'extension', 'amendment', 'system'] as ThreadKind[]).includes(t.kind as ThreadKind) ? (t.kind as ThreadKind) : 'note',
+          kind: THREAD_KINDS.includes(t.kind as ThreadKind) ? (t.kind as ThreadKind) : 'note',
           side: t.side === 'k7' ? 'k7' : t.side === 'system' ? 'system' : 'partner',
           byName: s(t.byName),
           byEmail: s(t.byEmail),
@@ -501,7 +574,21 @@ export const toDeal = (x: Raw): Deal => {
     decidedAt: d(x.decidedAt),
     protectionEnds: d(x.protectionEnds),
     endingNoticeAt: d(x.endingNoticeAt),
-    extension: { requestedAt: d(ex.requestedAt), requestedBy: s(ex.requestedBy), reason: s(ex.reason), decidedAt: d(ex.decidedAt), decidedBy: s(ex.decidedBy), granted: ex.granted === true, note: s(ex.note) },
+    extension: { requestedAt: d(ex.requestedAt), requestedBy: s(ex.requestedBy), reason: s(ex.reason), until: d(ex.until) ? d(ex.until)!.slice(0, 10) : null, decidedAt: d(ex.decidedAt), decidedBy: s(ex.decidedBy), granted: ex.granted === true, note: s(ex.note) },
+    close: {
+      outcome: cl.outcome === 'won' || cl.outcome === 'lost' ? cl.outcome : '',
+      reportedAt: d(cl.reportedAt),
+      reportedBy: s(cl.reportedBy),
+      orderValue: typeof cl.orderValue === 'number' && Number.isFinite(cl.orderValue) ? cl.orderValue : null,
+      orderDate: s(cl.orderDate).slice(0, 10),
+      poNumber: s(cl.poNumber),
+      reason: s(cl.reason),
+      lostTo: s(cl.lostTo),
+      decidedAt: d(cl.decidedAt),
+      decidedBy: s(cl.decidedBy),
+      confirmed: cl.confirmed === true,
+      note: s(cl.note),
+    },
     conflicts: Array.isArray(x.conflicts) ? x.conflicts.map(toConflict).filter((v): v is Conflict => v !== null) : [],
     crm: { opportunityId: s(crm.opportunityId), opportunityNo: s(crm.opportunityNo), customerAccountId: s(crm.customerAccountId), customerContactId: s(crm.customerContactId), noteId: s(crm.noteId), snapshot: toSnapshot(crm.snapshot) },
     createdAt: s(x.createdAt),

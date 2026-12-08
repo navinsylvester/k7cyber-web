@@ -42,7 +42,7 @@ export default async function K7HomePage() {
   const onClock = sla ? (cm ? sla.applications.open : 0) + (dda ? sla.deals.open : 0) : 0
   return (
     <>
-    <K7Nav active="home" roles={me.roles} counts={{ applications: counts?.submitted, partners: orgs?.edits, deals: deals?.open, collateral: library?.withoutFile, schemes: schemes ? schemes.pending + schemes.due + schemes.disputes : undefined, training: training?.banksEmpty, certificates: certs?.requests || undefined, reports: breached || undefined }} />
+    <K7Nav active="home" roles={me.roles} counts={{ applications: counts?.submitted, partners: orgs ? orgs.edits + orgs.waivers : undefined, deals: deals?.open, collateral: library?.withoutFile, schemes: schemes ? schemes.pending + schemes.due + schemes.disputes : undefined, training: training?.banksEmpty, certificates: certs?.requests || undefined, reports: breached || undefined }} />
     <section className="sheet ws g-paper">
       <div className="ws-head">
         <div className="ws-head-main">
@@ -57,8 +57,8 @@ export default async function K7HomePage() {
           { label: 'Roles', value: <StaffRoleTags roles={me.roles} /> },
           { label: 'Unread', value: <Link href="/partners/portal/k7/notifications">{String(unread).padStart(2, '0')} notifications</Link> },
           ...(counts ? [{ label: 'Applications', value: <Link href="/partners/portal/k7/applications">{String(counts.submitted + counts.underReview).padStart(2, '0')} open · {String(counts.submitted).padStart(2, '0')} new</Link> }] : [{ label: 'Staff listed', value: String(settings.staff.length).padStart(2, '0') }]),
-          ...(orgs ? [{ label: 'Partners', value: <Link href="/partners/portal/k7/partners">{String(orgs.approved).padStart(2, '0')} approved{orgs.edits ? ` · ${String(orgs.edits).padStart(2, '0')} edits waiting` : ''}</Link> }] : []),
-          ...(deals ? [{ label: 'Deals', value: <Link href="/partners/portal/k7/deals">{String(deals.submitted).padStart(2, '0')} new · {String(deals.extensionRequested).padStart(2, '0')} extensions · {String(deals.approved).padStart(2, '0')} protected</Link> }] : []),
+          ...(orgs ? [{ label: 'Partners', value: <Link href="/partners/portal/k7/partners">{String(orgs.approved).padStart(2, '0')} approved{orgs.edits ? ` · ${String(orgs.edits).padStart(2, '0')} edits waiting` : ''}{orgs.waivers ? ` · ${String(orgs.waivers).padStart(2, '0')} waivers asked` : ''}</Link> }] : []),
+          ...(deals ? [{ label: 'Deals', value: <Link href="/partners/portal/k7/deals">{String(deals.submitted).padStart(2, '0')} new · {String(deals.extensionRequested).padStart(2, '0')} extensions{deals.closeReported ? ` · ${String(deals.closeReported).padStart(2, '0')} closes to confirm` : ''} · {String(deals.approved).padStart(2, '0')} protected</Link> }] : []),
           ...(library ? [{ label: 'Collateral', value: <Link href="/partners/portal/k7/collateral">{String(library.published).padStart(2, '0')} published{library.withoutFile ? ` · ${String(library.withoutFile).padStart(2, '0')} without a file` : ''} · {String(library.downloads30).padStart(2, '0')} downloads in 30 days</Link> }] : []),
           ...(sla ? [{ label: 'Approval SLA', value: <Link href="/partners/portal/k7/reports">{String(onClock).padStart(2, '0')} on the clock{breached ? ` · ${String(breached).padStart(2, '0')} past the target` : ''}</Link> }] : []),
           ...(training ? [{ label: 'Training', value: <Link href="/partners/portal/k7/training">{String(training.published).padStart(2, '0')} courses live{training.banksEmpty ? ` · ${String(training.banksEmpty).padStart(2, '0')} without a bank` : ''} · {String(training.passes30).padStart(2, '0')} passes in 30 days</Link> }] : []),
@@ -91,7 +91,7 @@ export default async function K7HomePage() {
           <div>
             <h2>Settings</h2>
             <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-              Protection {settings.deals.protectionDays} days · extension {settings.deals.extensionDays} days · decision within {settings.deals.approvalSlaHours} working hours · certificate gate {settings.deals.requireCertificate ? 'on' : 'off'} · CRM mirror {settings.crm.enabled ? 'on' : 'off'}
+              Protection {settings.deals.protectionDays} days · an extension up to {settings.deals.extensionDays} days · decision within {settings.deals.approvalSlaHours} working hours · certificate gate {settings.deals.requireCertificate ? 'on' : 'off'} · CRM mirror {settings.crm.enabled ? 'on' : 'off'}
               {owed ? ` · ${owed} CRM job${owed === 1 ? '' : 's'} waiting` : ''} · {settings.staff.length} staff listed.
             </p>
             <p className="more">

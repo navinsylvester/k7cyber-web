@@ -11,23 +11,24 @@ import { SubmitButton } from '@/components/partner/SubmitButton.client'
 import { Crumbs } from '@/components/support/Parts'
 import { objectAudit } from '@/lib/partner/audit'
 import { findConflicts, findDealByNumber, K7_DEALS } from '@/lib/partner/deals'
-import { formatInr, k7MayAmend, mayAddNote } from '@/lib/partner/deals-model'
+import { closeLine, extensionsGranted, extensionWindow, formatInr, k7MayAmend, mayAddNote } from '@/lib/partner/deals-model'
 import { CrmFacts } from '@/components/partner/Dashboard'
 import { outboxOf } from '@/lib/partner/mirror'
 import { requireK7Role } from '@/lib/partner/session'
 import { getPartnerSettings } from '@/lib/partner/settings'
 import { readingFor } from '@/lib/partner/sla'
 import { dealClock } from '@/lib/partner/sla-model'
-import { canDecideDeal, DEAL_DECISION_LABEL, type DealDecision } from '@/lib/partner/status'
+import { canDecideDeal, DEAL_DECISION_LABEL, isProtectedStatus, type DealDecision } from '@/lib/partner/status'
 import { dmy, dmyHm, relative } from '@/lib/support/format'
 
-import { amendDealAction, decideDealAction, decideExtensionAction, k7NoteAction, runDealOutboxAction, syncNowAction } from '../actions'
+import { amendDealAction, decideCloseAction, decideDealAction, decideExtensionAction, k7NoteAction, runDealOutboxAction, syncNowAction } from '../actions'
 
 export const metadata: Metadata = { title: 'Deal' }
 
 /* One deal for the Deal Desk Approver (FR-DEAL-04 to 07, FR-DEAL-09): the conflicts live, the filed facts, the protection, the
    thread with K7's note form, the record; in the side column the decision panel (approve, approve with changes, request
-   information, reject), the extension decision, the amendment form once approved, and the CRM job with Run / Retry. */
+   information, reject), the extension decision (to the date asked or an earlier one), the close report to confirm or send back,
+   the amendment form once approved, and the CRM job with Run / Retry. */
 export default async function K7DealPage({ params, searchParams }: { params: Promise<{ dealId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const [{ dealId }, sp] = await Promise.all([params, searchParams])
   const me = await requireK7Role(['dealDeskApprover'], `${K7_DEALS}/${dealId}`)
@@ -38,6 +39,9 @@ export default async function K7DealPage({ params, searchParams }: { params: Pro
   const job = jobs[0]
   const clock = dealClock(deal)
   const base = `${K7_DEALS}/${deal.dealId}`
+  const win = deal.protectionEnds ? extensionWindow(deal.protectionEnds, deal.closeDate, settings.deals.extensionDays) : null
+  const asked = deal.extension.until && win && deal.extension.until <= win.max ? deal.extension.until : win?.max
+  const granted = extensionsGranted(deal)
   const changeFields = (prefix: string) => (
     <>
       <Field id={`${prefix}-expectedValue`} label="Expected value (₹)">
@@ -168,7 +172,9 @@ export default async function K7DealPage({ params, searchParams }: { params: Pro
               <div className="decide">
                 <h2>Extension</h2>
                 <p className="hint" style={{ margin: '0 0 16px' }}>
-                  {deal.extension.requestedBy} asked on {deal.extension.requestedAt ? dmy(deal.extension.requestedAt) : '—'}: “{deal.extension.reason}”. Granting adds {settings.deals.extensionDays} days to the current end ({deal.protectionEnds ? dmy(deal.protectionEnds) : '—'}); one extension per deal.
+                  {deal.extension.requestedBy} asked on {deal.extension.requestedAt ? dmy(deal.extension.requestedAt) : '—'}
+                  {deal.extension.until ? ` to protect the deal until ${dmy(deal.extension.until)}` : ''}. Reason: {deal.extension.reason} The protection ends {deal.protectionEnds ? dmy(deal.protectionEnds) : '—'}; the expected closure is {deal.closeDate ? dmy(deal.closeDate) : '—'}
+                  {granted ? `; extended ${granted === 1 ? 'once' : `${granted} times`} before` : ''}.
                 </p>
                 <form action={decideExtensionAction} className="form-grid" style={{ gap: 16 }}>
                   <input type="hidden" name="dealId" value={deal.dealId} />
@@ -180,7 +186,7 @@ export default async function K7DealPage({ params, searchParams }: { params: Pro
                       <label>
                         <input type="radio" name="decision" value="grant" defaultChecked required />
                         <span className="t">Grant</span>
-                        <span className="d">The window grows; the partner is told the new end.</span>
+                        <span className="d">The protection runs to the date below; the partner is told.</span>
                       </label>
                       <label>
                         <input type="radio" name="decision" value="decline" required />
@@ -189,6 +195,11 @@ export default async function K7DealPage({ params, searchParams }: { params: Pro
                       </label>
                     </div>
                   </fieldset>
+                  {win && (
+                    <Field id="ext-until" label="Protect until" span hint={deal.extension.until ? 'The date asked for; grant it or an earlier one.' : `This request named no date; up to ${dmy(win.max)}.`}>
+                      <input id="ext-until" name="until" type="date" min={win.min} max={asked} defaultValue={asked} />
+                    </Field>
+                  )}
                   <Field id="ext-note" label="Note to the partner" span hint="Required to decline.">
                     <textarea id="ext-note" name="note" rows={3} />
                   </Field>
@@ -196,6 +207,56 @@ export default async function K7DealPage({ params, searchParams }: { params: Pro
                     <SubmitButton>Record the decision →</SubmitButton>
                   </div>
                 </form>
+              </div>
+            )}
+            {deal.status === 'closeReported' && (
+              <div className="decide" id="close">
+                <h2>Close reported</h2>
+                <p className="hint" style={{ margin: '0 0 12px' }}>
+                  {deal.close.reportedBy} reported on {deal.close.reportedAt ? dmy(deal.close.reportedAt) : '—'}: <strong>{closeLine(deal.close)}</strong>. Their files are in the thread.
+                </p>
+                <p className="hint" style={{ margin: '0 0 16px' }}>
+                  Confirming closes the registration and ends the protection. It does not touch the CRM: record the {deal.close.outcome === 'won' ? 'win' : 'loss'} on {deal.crm.opportunityNo || 'the opportunity'} there; the dashboard follows the CRM.
+                </p>
+                <form action={decideCloseAction} className="form-grid" style={{ gap: 16 }}>
+                  <input type="hidden" name="dealId" value={deal.dealId} />
+                  <fieldset className="field span-2" style={{ border: 0, padding: 0, margin: 0 }}>
+                    <legend className="label" style={{ marginBottom: 10 }}>
+                      Decision
+                    </legend>
+                    <div className="choice">
+                      <label>
+                        <input type="radio" name="decision" value="confirm" defaultChecked required />
+                        <span className="t">Confirm {deal.close.outcome === 'won' ? 'won' : 'lost'}</span>
+                        <span className="d">The deal closes as {deal.close.outcome === 'won' ? 'won' : 'lost'}; the partner is told.</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="decision" value="sendBack" required />
+                        <span className="t">Send back</span>
+                        <span className="d">The deal is approved again (or expires if the protection has run out); the partner reads your reason.</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <Field id="close-note" label="Note to the partner" span hint="Required to send back.">
+                    <textarea id="close-note" name="note" rows={3} />
+                  </Field>
+                  <div className="form-actions span-2">
+                    <SubmitButton>Record the decision →</SubmitButton>
+                  </div>
+                </form>
+              </div>
+            )}
+            {deal.close.decidedAt && deal.status !== 'closeReported' && (
+              <div>
+                <h2>Close</h2>
+                <dl className="meta-rows label">
+                  <dt>Reported</dt>
+                  <dd className="sans">{deal.close.reportedAt ? `${dmy(deal.close.reportedAt)} by ${deal.close.reportedBy}` : '—'}</dd>
+                  <dt>Outcome</dt>
+                  <dd className="sans">{closeLine(deal.close)}</dd>
+                  <dt>Decision</dt>
+                  <dd className="sans">{`${deal.close.confirmed ? 'Confirmed' : 'Sent back'} ${dmy(deal.close.decidedAt)} by ${deal.close.decidedBy}${deal.close.note ? ` · ${deal.close.note}` : ''}`}</dd>
+                </dl>
               </div>
             )}
             {k7MayAmend(deal.status) && (
@@ -223,7 +284,7 @@ export default async function K7DealPage({ params, searchParams }: { params: Pro
               <dl className="meta-rows label">
                 <dt>Opportunity</dt>
                 <dd className="sans">
-                  {deal.crm.opportunityNo || (job ? (job.state === 'done' ? 'Created' : job.state === 'pending' ? (settings.crm.enabled ? 'Queued' : 'Queued; the mirror is off in settings') : job.state === 'skipped' ? `Skipped: ${job.lastError}` : `Failed: ${job.lastError}`) : deal.status === 'approved' || deal.status === 'extensionRequested' ? 'No job' : 'On approval')}
+                  {deal.crm.opportunityNo || (job ? (job.state === 'done' ? 'Created' : job.state === 'pending' ? (settings.crm.enabled ? 'Queued' : 'Queued; the mirror is off in settings') : job.state === 'skipped' ? `Skipped: ${job.lastError}` : `Failed: ${job.lastError}`) : isProtectedStatus(deal.status) || deal.status === 'won' || deal.status === 'lost' ? 'No job' : 'On approval')}
                   {job && job.state !== 'done' && settings.crm.enabled && (
                     <form action={runDealOutboxAction} style={{ marginTop: 8 }}>
                       <input type="hidden" name="dealId" value={deal.dealId} />

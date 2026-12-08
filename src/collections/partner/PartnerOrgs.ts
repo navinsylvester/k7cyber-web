@@ -36,6 +36,7 @@ export const PartnerOrgs: CollectionConfig = {
       ],
     },
     { type: 'row', fields: [{ name: 'website', type: 'text', admin: { width: '50%' } }, { name: 'regions', type: 'text', hasMany: true, admin: { width: '50%', description: 'Region codes from the settings.' } }] },
+    { name: 'territory', type: 'textarea', admin: { description: 'The countries, states or cities the partner covers, in words (tester round, 2026-12-07): the applicant’s answer at approval, then the Channel Manager’s. Read by people, not by the rules; the region decides collateral and schemes.' } },
     {
       name: 'crm',
       type: 'group',
@@ -54,6 +55,7 @@ export const PartnerOrgs: CollectionConfig = {
     },
     { type: 'row', fields: [{ name: 'waiverUntil', type: 'date', admin: { width: '50%', description: 'The Channel Manager may let an uncertified organisation register deals until this date (decision 8).' } }, { name: 'suspendedAt', type: 'date', admin: { width: '50%' } }] },
     { name: 'suspendedReason', type: 'textarea', admin: { description: 'Why the Channel Manager suspended it (M3); every user of the organisation reads it.' } },
+    { name: 'waiverRequest', type: 'json', admin: { description: 'A partner’s request for a certificate waiver (tester round, 2026-12-07): at, byName, byEmail, until, reason. Cleared when the Channel Manager sets the waiver or declines; null when none.' } },
     { name: 'pendingLegalEdit', type: 'json', admin: { description: 'A legal-identity edit (legal name, GSTIN, PAN) awaiting K7 re-approval (FR-REG-07, M3): the proposed values, who proposed them, when, why. Written by the portal; null when none.' } },
   ],
   timestamps: true,

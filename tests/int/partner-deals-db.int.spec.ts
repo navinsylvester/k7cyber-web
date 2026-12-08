@@ -2,7 +2,7 @@ import configPromise from '@payload-config'
 import { getPayload, type Payload, type Where } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { addDealNote, decideDeal, decideExtension, findConflicts, findDealByNumber, listDeals, listDealsK7, loadDeal, requestExtension, resubmitDeal, submitDeal, sweepDeals, withdrawDeal } from '@/lib/partner/deals'
+import { addDealNote, decideClose, decideDeal, decideExtension, findConflicts, findDealByNumber, listDeals, listDealsK7, loadDeal, reportClose, requestExtension, resubmitDeal, submitDeal, sweepDeals, withdrawDeal } from '@/lib/partner/deals'
 import { EMPTY_DEAL_INPUT } from '@/lib/partner/deals-model'
 import { orgRel } from '@/lib/partner/scope'
 import type { K7Context, PartnerContext } from '@/lib/partner/session'
@@ -11,7 +11,8 @@ import { toOrg, toUser } from '@/lib/partner/users'
 /* Deals against the local Postgres (docs/partner-portal/04-portal-guide.md M4): two organisations; A registers a deal with a
    number, K7 asks for information, A resubmits, K7 approves with a changed value (protection set, the opportunity job queued
    but never run: Dataverse writes are off for the run), B's registration for the same customer shows A's as a conflict that B
-   never reads, A asks for the extension and K7 grants it, the sweep expires a window that has run out, B never reads A's deal
+   never reads, A asks for an extension to a date and K7 grants an earlier one, then declines a second, the sweep expires a
+   window that has run out, a third deal is reported won, sent back and confirmed (tester round, 2026-12-07), B never reads A's deal
    by number. Both organisations carry a certificate waiver, so the run does not depend on deals.requireCertificate (the gate
    itself is tested in partner-deals and partner-certificates-db). Runs only with PARTNER_DB_TESTS=1; rows are removed again. No
    mail leaves: no SMTP_URL in tests. */
@@ -132,28 +133,78 @@ describe.skipIf(!enabled)('deal registration (database)', () => {
     expect(r2.deal.conflicts.map((c) => [c.dealId, c.orgPartnerId, c.matchedOn])).toEqual([[a2.dealId, A.org.partnerId, ['name', 'domain']]])
     expect((await findConflicts({ id: r2.deal.id, customerKey: r2.deal.customerKey, emailDomain: r2.deal.emailDomain, customer: { email: r2.deal.customer.email } })).map((c) => c.dealId)).toEqual([a2.dealId])
 
-    // Notes go on while live; a withdrawal closes B's; the extension is one per deal.
+    // Notes go on while live; a withdrawal closes B's; an extension names a date (tester round, 2026-12-07).
     expect((await addDealNote({ side: 'partner', actor: A.actor, name: A.user.name, email: A.user.email, orgId: A.scope.orgId }, a2, 'PO expected.')).ok).toBe(true)
     const gone = await withdrawDeal(B, r2.deal, 'Lost it')
     expect(gone.ok && gone.deal.status).toBe('withdrawn')
-    expect((await requestExtension(A, a2, 'x')).ok).toBe(false)
-    const ext = await requestExtension(A, a2, 'Customer budget slips to the next quarter.')
+    const endDay = a2.protectionEnds!.slice(0, 10)
+    const plus = (n: number) => new Date(Date.parse(`${endDay}T00:00:00.000Z`) + n * 86400000).toISOString().slice(0, 10)
+    expect((await requestExtension(A, a2, plus(60), 'x')).ok).toBe(false)
+    expect((await requestExtension(A, a2, endDay, 'Customer budget slips.')).ok).toBe(false)
+    expect((await requestExtension(A, a2, plus(5000), 'Customer budget slips.')).ok).toBe(false)
+    const ext = await requestExtension(A, a2, plus(60), 'Customer budget slips to the next quarter.')
     expect(ext.ok).toBe(true)
     if (!ext.ok) return
     expect(ext.deal.status).toBe('extensionRequested')
-    expect((await requestExtension(A, ext.deal, 'again')).ok).toBe(false)
-    const granted = await decideExtension(ext.deal, true, '', k7)
+    expect(ext.deal.extension.until).toBe(plus(60))
+    expect((await requestExtension(A, ext.deal, plus(30), 'again')).ok).toBe(false)
+    // The approver grants at most what was asked: later is refused, earlier is granted to that day.
+    expect((await decideExtension(ext.deal, true, plus(61), '', k7)).ok).toBe(false)
+    const granted = await decideExtension(ext.deal, true, plus(45), '', k7)
     expect(granted.ok).toBe(true)
     if (!granted.ok) return
     expect(granted.deal.status).toBe('approved')
-    expect(new Date(granted.deal.protectionEnds!).getTime()).toBeGreaterThan(new Date(a2.protectionEnds!).getTime())
+    expect(granted.deal.protectionEnds!.slice(0, 10)).toBe(plus(45))
     expect(granted.deal.extension.granted).toBe(true)
-    expect((await requestExtension(A, granted.deal, 'once more')).ok).toBe(false)
+    // Another request once that one is decided; a decline needs a reason and leaves the end where it was.
+    const ext2 = await requestExtension(A, granted.deal, plus(90), 'Board meets in March.')
+    expect(ext2.ok).toBe(true)
+    if (!ext2.ok) return
+    expect((await decideExtension(ext2.deal, false, '', '', k7)).ok).toBe(false)
+    const declined = await decideExtension(ext2.deal, false, '', 'Register it again if it revives.', k7)
+    expect(declined.ok && declined.deal.status).toBe('approved')
+    if (!declined.ok) return
+    expect(declined.deal.protectionEnds!.slice(0, 10)).toBe(plus(45))
 
-    // The sweep: a window that has run out expires the deal.
+    // The sweep: a window that has run out expires the deal; a close report on it is refused.
     await payload.update({ collection: 'partner-deals', id: granted.deal.id, overrideAccess: true, data: { protectionEnds: '2020-01-01T00:00:00.000Z' } as never })
     const swept = await sweepDeals()
     expect(swept.expired).toContain(a2.dealId)
+    const expired = await loadDeal(A.scope, a2.dealId)
+    expect(expired?.status).toBe('expired')
+    expect((await reportClose(A, expired!, { outcome: 'lost', orderValue: null, orderDate: '', poNumber: '', reason: 'Budget cut', lostTo: '' }, [])).ok).toBe(false)
+
+    // How it closed (tester round, 2026-12-07): A reports a third deal won; the Deal Desk sends it back once, then confirms.
+    const r3 = await submitDeal(A, input(`PP-TEST Closer ${stamp} Ltd`, `it@closer-${stamp}.in`))
+    expect(r3.ok).toBe(true)
+    if (!r3.ok) return
+    const a3 = await decideDeal(r3.deal, 'approve', '', {}, k7)
+    expect(a3.ok).toBe(true)
+    if (!a3.ok) return
+    const bad = await reportClose(A, a3.deal, { outcome: 'won', orderValue: null, orderDate: '', poNumber: '', reason: '', lostTo: '' }, [])
+    expect(bad.ok).toBe(false)
+    if (!bad.ok) expect(Object.keys(bad.errors).sort()).toEqual(['orderDate', 'orderValue'])
+    const today = new Date().toISOString().slice(0, 10)
+    const won = await reportClose(A, a3.deal, { outcome: 'won', orderValue: 480000, orderDate: today, poNumber: 'PO-4471', reason: '', lostTo: '' }, [])
+    expect(won.ok).toBe(true)
+    if (!won.ok) return
+    expect(won.deal.status).toBe('closeReported')
+    expect(won.deal.close).toMatchObject({ outcome: 'won', orderValue: 480000, orderDate: today, poNumber: 'PO-4471', confirmed: false })
+    expect((await requestExtension(A, won.deal, plus(10), 'Too late')).ok).toBe(false)
+    expect((await decideClose(won.deal, false, '', k7)).ok).toBe(false)
+    const back = await decideClose(won.deal, false, 'The PO is not signed yet.', k7)
+    expect(back.ok && back.deal.status).toBe('approved')
+    if (!back.ok) return
+    const again2 = await reportClose(A, back.deal, { outcome: 'won', orderValue: 480000, orderDate: today, poNumber: 'PO-4471', reason: 'Signed today.', lostTo: '' }, [])
+    expect(again2.ok).toBe(true)
+    if (!again2.ok) return
+    const confirmed = await decideClose(again2.deal, true, '', k7)
+    expect(confirmed.ok && confirmed.deal.status).toBe('won')
+    if (!confirmed.ok) return
+    expect(confirmed.deal.thread.filter((t) => t.kind === 'close').map((t) => t.title)).toEqual(['Reported won', 'Close report sent back', 'Reported won', 'Confirmed won'])
+    const twice = await decideClose(confirmed.deal, true, '', k7)
+    expect(twice.ok && twice.already).toBeTruthy()
+    expect((await withdrawDeal(A, confirmed.deal, 'no')).ok).toBe(false)
     expect((await findDealByNumber(a2.dealId))?.status).toBe('expired')
   })
 })

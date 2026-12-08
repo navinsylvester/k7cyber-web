@@ -12,7 +12,9 @@ import { isApplicationNumber, nextId } from './ids'
 import { enqueueOutbox } from './mirror'
 import { notify } from './notify'
 import { appVars } from './notify-model'
-import { clarificationNote, EMPTY_COMPANY, indianIds, normaliseWebsite, readyToSubmit, type Application, type Company, type Contact, type DecisionRow } from './registration-model'
+import { APPLICATION_FILE_COUNT, APPLICATION_FILE_MAX } from '@/collections/partner/PartnerApplicationFiles'
+
+import { applicationFileProblem, clarificationNote, EMPTY_COMPANY, indianIds, normaliseWebsite, readyToSubmit, replyText, type Application, type ApplicationFile, type Company, type Contact, type DecisionRow } from './registration-model'
 import type { K7Context } from './session'
 import { getPartnerSettings, PARTNER_TYPE_LABEL, PARTNER_TYPES, type PartnerType } from './settings'
 import { alreadyLine, APPLICATION_STATUS_LABEL, canMoveApplication, decisionPath, DECISION_TO, isRepeatedDecision, type ApplicationStatus, type Decision } from './status'
@@ -183,27 +185,87 @@ const describe = (a: Application): string => `${a.company.legalName || 'Unnamed 
 
 /** Step 4: terms accepted, everything verified → Submitted (first time or after a clarification). Gives the number on the first
     submission, tells the Channel Managers, and emails the applicant the link they resume from. */
-export const submitApplication = async (a: Application, termsVersion: string): Promise<{ ok: true; app: Application } | { ok: false; errors: Record<string, string> }> => {
+export const submitApplication = async (a: Application, termsVersion: string, reply = ''): Promise<{ ok: true; app: Application } | { ok: false; errors: Record<string, string> }> => {
   const errors = readyToSubmit(a)
   if (Object.keys(errors).length) return { ok: false, errors }
   if (!canMoveApplication(a.status, 'submitted')) return { ok: false, errors: { status: `An application that is ${APPLICATION_STATUS_LABEL[a.status].toLowerCase()} cannot be submitted.` } }
   const resubmit = a.status === 'clarification'
   const number = a.number || (await nextId('application'))
   const now = new Date().toISOString()
-  const decision: DecisionRow = { to: 'submitted', byName: a.contact.name, byEmail: a.contact.email, at: now, comment: resubmit ? 'Resubmitted after clarification' : '' }
+  const answer = replyText(reply)
+  const decision: DecisionRow = { to: 'submitted', byName: a.contact.name, byEmail: a.contact.email, at: now, comment: resubmit ? answer || 'Resubmitted after clarification' : answer }
+  const docs = await applicationFiles(a.id)
   const app = await update(a.id, { number, status: 'submitted', submittedAt: now, terms: { version: termsVersion, acceptedAt: now }, decisions: [...a.decisions, decision], assignee: resubmit ? a.assignee : { email: '', name: '' } })
   const actor: Actor = { kind: 'partner', name: app.contact.name, email: app.contact.email }
-  await audit({ actor, object: 'partner-applications', objectId: app.id, objectLabel: app.number, action: resubmit ? 'application.resubmitted' : 'application.submitted', from: a.status, to: 'submitted', comment: `Terms ${termsVersion} accepted` })
+  await audit({ actor, object: 'partner-applications', objectId: app.id, objectLabel: app.number, action: resubmit ? 'application.resubmitted' : 'application.submitted', from: a.status, to: 'submitted', comment: [`Terms ${termsVersion} accepted`, docs.length ? `${docs.length} document${docs.length === 1 ? '' : 's'}` : '', answer].filter(Boolean).join(' · ') })
   await notify({
     event: resubmit ? 'application.resubmitted' : 'application.submitted',
     vars: appVars(app, PARTNER_TYPE_LABEL[app.type]),
     subject: `${resubmit ? 'Resubmitted' : 'New'} application ${app.number}: ${app.company.legalName}`,
-    body: `${describe(app)}. ${resubmit ? 'The applicant answered the clarification.' : 'Waiting for a Channel Manager to review it.'}`,
+    body: `${describe(app)}. ${resubmit ? `The applicant answered the clarification${answer ? `: ${answer}` : '.'}` : 'Waiting for a Channel Manager to review it.'}${docs.length ? ` ${docs.length} supporting document${docs.length === 1 ? '' : 's'} attached.` : ''}`,
     href: `${K7_APPLICATIONS}/${app.number}`,
     to: { kind: 'staff', role: 'channelManager' },
   })
   await applicantMail(app, `Application ${app.number} received`, `Thank you. We have your application for ${app.company.legalName} to join the K7 Partner Programme as a ${PARTNER_TYPE_LABEL[app.type]}.\n\nA Channel Manager will review it and we will email you at every step. Keep this message: the link below shows the status and lets you edit the application if we ask for something.`)
   return { ok: true, app }
+}
+
+/* ---------- Supporting documents (tester round, 2026-12-07) ---------- */
+
+const toFile = (x: Doc): ApplicationFile => ({ id: s(x.id), name: s(x.filename), mime: s(x.mimeType), size: typeof x.filesize === 'number' ? x.filesize : 0, label: s(x.label), uploadedBy: s(x.uploadedBy), createdAt: s(x.createdAt) })
+
+/** The documents on an application, oldest first. */
+export const applicationFiles = async (applicationId: string): Promise<ApplicationFile[]> => {
+  if (!applicationId) return []
+  const payload = await db()
+  const r = await payload.find({ collection: 'partner-application-files', where: { applicationId: { equals: applicationId } }, sort: 'createdAt', limit: 50, depth: 0, overrideAccess: true })
+  return (r.docs as unknown as Doc[]).map(toFile)
+}
+
+/** One document with the application it belongs to, for the K7 route's check. */
+export const applicationFileById = async (id: string): Promise<(ApplicationFile & { applicationId: string }) | null> => {
+  if (!/^\d+$/.test(id)) return null
+  try {
+    const payload = await db()
+    const doc = (await payload.findByID({ collection: 'partner-application-files', id: Number(id), depth: 0, overrideAccess: true })) as unknown as Doc
+    return { ...toFile(doc), applicationId: s(doc.applicationId) }
+  } catch {
+    return null
+  }
+}
+
+export type UploadedDoc = { name: string; mime: string; bytes: Buffer }
+
+/** The applicant attaches documents while the application is theirs to edit (a draft, or sent back for clarification): at most
+    APPLICATION_FILE_COUNT on the application, each checked before any is stored. */
+export const addApplicationFiles = async (a: Application, files: UploadedDoc[], label: string): Promise<{ ok: true; added: number } | { ok: false; error: string }> => {
+  if (!editable(a)) return { ok: false, error: 'Documents are added while the application is a draft or sent back to you.' }
+  if (!files.length) return { ok: false, error: 'Choose a file to attach.' }
+  const have = await applicationFiles(a.id)
+  if (have.length + files.length > APPLICATION_FILE_COUNT) return { ok: false, error: `At most ${APPLICATION_FILE_COUNT} documents on one application; remove one first.` }
+  for (const f of files) {
+    const bad = applicationFileProblem({ name: f.name, mime: f.mime, size: f.bytes.length }, APPLICATION_FILE_MAX)
+    if (bad) return { ok: false, error: bad }
+  }
+  const payload = await db()
+  const by = a.contact.name || a.contact.email
+  const what = label.trim().slice(0, 120)
+  for (const f of files) {
+    await payload.create({ collection: 'partner-application-files', data: { applicationId: a.id, uploadedBy: by, label: what }, file: { data: f.bytes, mimetype: f.mime || 'application/octet-stream', name: f.name.replace(/[^\w.\- ()]+/g, '_').slice(0, 120), size: f.bytes.length }, overrideAccess: true })
+  }
+  await audit({ actor: { kind: 'partner', name: a.contact.name, email: a.contact.email }, object: 'partner-applications', objectId: a.id, objectLabel: a.number || 'draft', action: 'application.document-added', comment: `${files.map((f) => f.name).join(', ')}${what ? ` (${what})` : ''}` })
+  return { ok: true, added: files.length }
+}
+
+/** The applicant removes one of their documents while the application is theirs to edit. */
+export const removeApplicationFile = async (a: Application, fileId: string): Promise<{ ok: true } | { ok: false; error: string }> => {
+  if (!editable(a)) return { ok: false, error: 'Documents are removed while the application is a draft or sent back to you.' }
+  const f = await applicationFileById(fileId)
+  if (!f || f.applicationId !== a.id) return { ok: false, error: 'That document is not on this application.' }
+  const payload = await db()
+  await payload.delete({ collection: 'partner-application-files', id: Number(f.id), overrideAccess: true })
+  await audit({ actor: { kind: 'partner', name: a.contact.name, email: a.contact.email }, object: 'partner-applications', objectId: a.id, objectLabel: a.number || 'draft', action: 'application.document-removed', comment: f.name })
+  return { ok: true }
 }
 
 /* ---------- The K7 queue ---------- */
@@ -323,6 +385,7 @@ export const approveApplication = async (a: Application, comment: string, me: K7
       pin: a.company.pin,
       website: a.company.website,
       regions,
+      territory: a.territory,
     } as never,
   })
   const orgId = String(orgDoc.id)
