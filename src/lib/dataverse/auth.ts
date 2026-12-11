@@ -1,4 +1,5 @@
 import 'server-only'
+import { randomUUID } from 'node:crypto'
 import { readFile, rename, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -100,11 +101,22 @@ export const devProbeEnabled = (): boolean => notProduction() && (process.env.SU
 export const devAgentDoorEnabled = (): boolean => notProduction() && process.env.SUPPORT_DEV_AGENT === 'probe'
 
 let probeMemo: AgentTokens | null = null
+let probeLoading: Promise<AgentTokens> | null = null
 
-/** The developer's own delegated token from the probe's cache, refreshed (and written back) when within five minutes of expiry. */
+/** The developer's own delegated token from the probe's cache, refreshed (and written back) when within five minutes of expiry.
+    One load at a time per process: the watch's steps ask for the token together, and when it was near expiry each refreshed it and
+    wrote the cache at once, through the same temporary file (2026-12-07, -08 and -10: a stray `}` after the JSON, every
+    probe-backed call refused until the file was trimmed by hand). Callers that arrive during a load wait for it. */
 export const probeToken = async (): Promise<AgentTokens> => {
   if (!devProbeEnabled()) throw new NotAuthenticated('SUPPORT_DEV_AGENT=probe is off.')
   if (probeMemo && Date.now() / 1000 < probeMemo.expiresAt - 300) return probeMemo
+  probeLoading ??= loadProbeToken().finally(() => {
+    probeLoading = null
+  })
+  return probeLoading
+}
+
+const loadProbeToken = async (): Promise<AgentTokens> => {
   let cache: { access_token?: string; refresh_token?: string; exp?: number } = {}
   try {
     cache = JSON.parse(await readFile(probeCachePath(), 'utf8'))
@@ -126,8 +138,9 @@ export const probeToken = async (): Promise<AgentTokens> => {
   if (!t.access_token) throw new NotAuthenticated(`Probe token refresh failed${t.error ? ` (${t.error})` : ''}; sign in with the probe again.`)
   const exp = Date.now() / 1000 + (t.expires_in ?? 3600)
   // Written to a temporary file and renamed over the cache: the servers and the python scripts all refresh this one file, and two
-  // in-place writes at once left stray bytes after the JSON (2026-11-28 to 2026-12-02, every probe-backed call refused).
-  const tmp = `${probeCachePath()}.${process.pid}.tmp`
+  // in-place writes at once left stray bytes after the JSON (2026-11-28 to 2026-12-02, every probe-backed call refused). The name
+  // is unique per write, not per process, so no two writes ever share one.
+  const tmp = `${probeCachePath()}.${process.pid}.${randomUUID()}.tmp`
   await writeFile(tmp, JSON.stringify({ access_token: t.access_token, refresh_token: t.refresh_token ?? cache.refresh_token, exp }), { mode: 0o600 })
   await rename(tmp, probeCachePath())
   probeMemo = { accessToken: t.access_token, refreshToken: t.refresh_token ?? cache.refresh_token, expiresAt: exp }
